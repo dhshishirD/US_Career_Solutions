@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   },
   title: "Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)",
   description: "Browse US jobs with visa sponsorship: H-1B, cap-exempt university roles and Schedule A nursing. Each listing links to the employer's own page.",
+  openGraph: {
+    type: "website",
+    url: "https://www.uscareersolutions.online/landing/visa-sponsorship-jobs",
+    siteName: "US Career Solutions",
+    title: "Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)",
+    description: "Browse US jobs with visa sponsorship: H-1B, cap-exempt university roles and Schedule A nursing. Each listing links to the employer's own page.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)",
+    description: "Browse US jobs with visa sponsorship: H-1B, cap-exempt university roles and Schedule A nursing.",
+  },
 };
 
 export default function VisaSponsorshipJobsLandingPage() {
@@ -44,6 +56,16 @@ export default function VisaSponsorshipJobsLandingPage() {
         </p>
       </div>
 
+      {/* How to use this page */}
+      <div className="max-w-3xl mx-auto mb-12 text-sm text-slate-600 leading-relaxed space-y-3">
+        <p>
+          Visa sponsorship is an employer&apos;s decision, not a guarantee. This page groups US openings by the visa route an employer has used or advertised, so you can decide where to apply first. Each card links to the employer&apos;s own posting. Always confirm the role, the visa language and the deadline there before you apply.
+        </p>
+        <p>
+          Start with cap-exempt employers (universities, affiliated non-profits and non-profit research organizations) because they can file H-1B petitions at any time of year without waiting for the annual lottery.
+        </p>
+      </div>
+
       {/* 3 Major Visa Categories */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
@@ -72,7 +94,7 @@ export default function VisaSponsorshipJobsLandingPage() {
           </span>
           <h3 className="text-lg font-bold text-slate-900">Schedule A EB-3 for Nurses</h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Direct Permanent Residency fast-track for certified Registered Nurses (NCLEX-RN) with zero labor certification delays.
+            Under current rules, Registered Nurses who have passed the NCLEX-RN can skip the PERM labor certification step. The Department of Labor has proposed eliminating Schedule A, so confirm the current status before you rely on this route.
           </p>
         </div>
       </div>
@@ -125,13 +147,30 @@ export default function VisaSponsorshipJobsLandingPage() {
         ))}
       </div>
 
+      {/* Sources */}
+      <div className="mb-12 max-w-3xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <h2 className="text-base font-bold text-slate-900 mb-2">Official sources behind this page</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>
+            Cap-exempt H-1B employers: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">8 CFR 214.2(h)(8)(iii)(F)</a>
+          </li>
+          <li>
+            Schedule A (nurses and physical therapists): <a href="https://www.uscis.gov/policy-manual/volume-6-part-e-chapter-7" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS Policy Manual, Vol. 6, Part E, Ch. 7</a>
+          </li>
+          <li>
+            Proposed elimination of Schedule A (not final at the time of writing): <a href="https://www.ahcancal.org/News-and-Communications/Blog/Pages/DOL-Proposes-Eliminating-Schedule-A-.aspx" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">AHCA/NCAL summary of the DOL proposal</a>
+          </li>
+        </ul>
+        <p className="mt-3 text-slate-500">This page is general information, not legal advice. Immigration rules change; check the linked sources or an immigration attorney before you act.</p>
+      </div>
+
       {/* Consultation Banner */}
       <div className="bg-gradient-to-r from-indigo-900 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center">
         <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
           Need 1-on-1 Guidance on US Visa Pathways & Interviews?
         </h2>
         <p className="text-slate-300 text-xs sm:text-base max-w-2xl mx-auto mt-3">
-          Book a private 45-minute video call with our career team (\$45 USD) or get your resume converted into the official 1-Page US ATS format (\$29 USD).
+          Book a private 45-minute video call with our career team ($45 USD) or get your resume converted into the official 1-Page US ATS format ($29 USD).
         </p>
         <div className="mt-8 flex items-center justify-center gap-4 flex-wrap">
           <Link
