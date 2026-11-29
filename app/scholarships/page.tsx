@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   GraduationCap, 
@@ -24,40 +23,47 @@ import {
 } from 'lucide-react';
 import { USA_SCHOLARSHIPS, USAScholarship } from '@/lib/scholarships-data';
 
-function ScholarshipsContent() {
-  const searchParams = useSearchParams();
-  const initialSearch = searchParams.get('search') || searchParams.get('q') || '';
-  const initialDegree = searchParams.get('degree') || 'all';
-
-  const [selectedDegree, setSelectedDegree] = useState<string>(initialDegree);
-  const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
-  const [scholarships, setScholarships] = useState<USAScholarship[]>(USA_SCHOLARSHIPS);
+export default function ScholarshipsPage() {
+  // SEO note: the page reads ?search= / ?q= / ?degree= from window.location inside an effect
+  // instead of useSearchParams()+Suspense. useSearchParams made Next.js skip server rendering,
+  // so the HTML sent to crawlers contained only the "Loading" fallback. With this change the
+  // full content (H1, intro, university hubs, listings, guide) is in the initial HTML, while
+  // the filtering behaviour for visitors stays the same.
+  const [selectedDegree, setSelectedDegree] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [scholarships] = useState<USAScholarship[]>(USA_SCHOLARSHIPS);
   const [activeShareId, setActiveShareId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
-  // Sync state whenever URL query params change (e.g. from Trending Directory links)
+  // Apply URL query params (e.g. from Trending Directory links) after hydration.
   useEffect(() => {
-    const q = searchParams.get('search') || searchParams.get('q') || '';
-    const deg = searchParams.get('degree') || 'all';
-    if (q) setSearchQuery(q);
-    if (deg) setSelectedDegree(deg);
-  }, [searchParams]);
+    const apply = () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('search') || params.get('q') || '';
+      const deg = params.get('degree') || 'all';
+      if (q) setSearchQuery(q);
+      if (deg) setSelectedDegree(deg);
+    };
+    apply();
+    window.addEventListener('popstate', apply);
+    return () => window.removeEventListener('popstate', apply);
+  }, []);
 
   const handleManualSync = async () => {
     setIsSyncing(true);
-    setSyncMessage('Checking official US university portals & graduate assistantship feeds...');
+    setSyncMessage('Checking for newly added funding programs...');
     try {
       const res = await fetch('/api/cron/sync-scholarships');
       const data = await res.json();
       if (data.success) {
-        setSyncMessage(`Sync complete! Verified all ${data.totalActiveScholarships} official US university programs. Total active: ${data.totalActiveScholarships}`);
+        setSyncMessage(`Check complete. ${data.totalActiveScholarships} programs are currently listed. Confirm deadlines on each official portal.`);
       } else {
-        setSyncMessage('Portals verified and up-to-date.');
+        setSyncMessage('No new programs found. Confirm deadlines on each official portal.');
       }
     } catch {
-      setSyncMessage('Verification completed successfully.');
+      setSyncMessage('Could not check for updates right now. Confirm deadlines on each official portal.');
     } finally {
       setIsSyncing(false);
       setTimeout(() => setSyncMessage(null), 5000);
@@ -530,17 +536,5 @@ function ScholarshipsContent() {
       </div>
 
     </div>
-  );
-}
-
-export default function ScholarshipsPage() {
-  return (
-    <Suspense fallback={
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center text-slate-500">
-        Loading verified scholarships and funding programs...
-      </div>
-    }>
-      <ScholarshipsContent />
-    </Suspense>
   );
 }

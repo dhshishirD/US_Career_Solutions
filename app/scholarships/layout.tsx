@@ -12,6 +12,42 @@ export const metadata: Metadata = {
     url: "https://www.uscareersolutions.online/scholarships",
     siteName: "US Career Solutions",
     type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Graduate Assistantships & Funded Scholarships in the USA",
+    description: "Find US graduate assistantships and scholarships for international students: tuition waivers, stipends and how to apply. Updated for Fall 2026."
+  }
+};
+
+const UNIVERSITY_HUBS = [
+  { name: "Purdue University", slug: "purdue-university" },
+  { name: "Stanford University", slug: "stanford-university" },
+  { name: "Massachusetts Institute of Technology", slug: "massachusetts-institute-of-technology" },
+  { name: "Georgia Tech", slug: "georgia-tech" },
+  { name: "University of Illinois Urbana-Champaign", slug: "uiuc" },
+  { name: "Texas A&M University", slug: "texas-am-university" },
+  { name: "UC Berkeley", slug: "uc-berkeley" },
+  { name: "University of Michigan", slug: "university-of-michigan" },
+  { name: "Columbia University", slug: "columbia-university" },
+  { name: "Johns Hopkins University", slug: "johns-hopkins-university" },
+  { name: "Caltech", slug: "caltech" },
+  { name: "Harvard University", slug: "harvard-university" }
+];
+
+const collectionJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Graduate Assistantships & Funded Scholarships in the USA",
+  "url": "https://www.uscareersolutions.online/scholarships",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": UNIVERSITY_HUBS.map((u, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": `${u.name} funded graduate assistantships`,
+      "url": `https://www.uscareersolutions.online/scholarships/university/${u.slug}`
+    }))
   }
 };
 
@@ -56,6 +92,10 @@ export default function ScholarshipsLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       {children}
     </>
