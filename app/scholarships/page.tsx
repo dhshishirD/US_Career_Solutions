@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { 
   GraduationCap, 
@@ -23,12 +24,19 @@ import {
 } from 'lucide-react';
 import { USA_SCHOLARSHIPS, USAScholarship } from '@/lib/scholarships-data';
 
+function SearchParamsSync({ onChange }: { onChange: (params: URLSearchParams) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onChange(new URLSearchParams(searchParams.toString()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+  return null;
+}
+
 export default function ScholarshipsPage() {
-  // SEO note: the page reads ?search= / ?q= / ?degree= from window.location inside an effect
-  // instead of useSearchParams()+Suspense. useSearchParams made Next.js skip server rendering,
-  // so the HTML sent to crawlers contained only the "Loading" fallback. With this change the
-  // full content (H1, intro, university hubs, listings, guide) is in the initial HTML, while
-  // the filtering behaviour for visitors stays the same.
+  // SEO note: useSearchParams() lives in the tiny <SearchParamsSync> child below, wrapped in its own
+  // Suspense boundary. When the page itself called it, Next.js skipped server rendering and crawlers
+  // received only a "Loading" fallback. Now the full content is in the initial HTML.
   const [selectedDegree, setSelectedDegree] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [scholarships] = useState<USAScholarship[]>(USA_SCHOLARSHIPS);
@@ -37,19 +45,13 @@ export default function ScholarshipsPage() {
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
-  // Apply URL query params (e.g. from Trending Directory links) after hydration.
-  useEffect(() => {
-    const apply = () => {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get('search') || params.get('q') || '';
-      const deg = params.get('degree') || 'all';
-      if (q) setSearchQuery(q);
-      if (deg) setSelectedDegree(deg);
-    };
-    apply();
-    window.addEventListener('popstate', apply);
-    return () => window.removeEventListener('popstate', apply);
-  }, []);
+  // Apply URL query params (including in-page navigation from the Trending Directory links).
+  const applySearchParams = (params: URLSearchParams) => {
+    const q = params.get('search') || params.get('q') || '';
+    const deg = params.get('degree') || 'all';
+    setSearchQuery(q);
+    setSelectedDegree(deg);
+  };
 
   const handleManualSync = async () => {
     setIsSyncing(true);
@@ -96,7 +98,10 @@ export default function ScholarshipsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={applySearchParams} />
+      </Suspense>
+
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10">
         <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
