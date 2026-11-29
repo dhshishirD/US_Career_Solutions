@@ -44,7 +44,7 @@ export default function USRemoteJobsLandingPage() {
         <div className="flex-grow">
           <h3 className="text-lg font-bold text-slate-900">How Does Working for US Companies Remotely Work Legally?</h3>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-            Under US IRS tax rules, non-US citizens working outside the United States submit a simple 1-page form called **W-8BEN**. The US employer does not pay US payroll taxes or require visa sponsorship. You receive 100% of your gross USD earnings via direct ACH into your <a href="https://wise.prf.hn/click/camref:1011l5QMmm" target="_blank" rel="noopener noreferrer sponsored" className="text-blue-600 font-bold underline hover:text-blue-800">Wise Multi-Currency USD Account</a> with zero local bank wire cuts.
+            Under US IRS tax rules, non-US citizens working outside the United States submit a simple 1-page form called <strong>W-8BEN</strong>. The US employer does not pay US payroll taxes or require visa sponsorship. You receive 100% of your gross USD earnings via direct ACH into your <a href="https://wise.prf.hn/click/camref:1011l5QMmm" target="_blank" rel="noopener noreferrer sponsored" className="text-blue-600 font-bold underline hover:text-blue-800">Wise Multi-Currency USD Account</a> without relying on slow local bank wires (Wise&apos;s own fees apply; this is an affiliate link, so we may earn a commission at no cost to you).
           </p>
         </div>
         <div className="shrink-0">
@@ -84,7 +84,7 @@ export default function USRemoteJobsLandingPage() {
             Applying to US Remote Roles? Make Sure Your CV Passes the ATS Scanner!
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            US recruiters receive thousands of global applications. Test your resume match score against the job description for free or get our 1-on-1 US Makeover for \$29 USD.
+            US recruiters receive thousands of global applications. Test your resume match score against the job description for free or get our 1-on-1 US Makeover for $29 USD.
           </p>
         </div>
 
