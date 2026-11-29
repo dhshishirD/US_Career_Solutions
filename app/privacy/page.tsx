@@ -48,6 +48,9 @@ export default function PrivacyPolicyPage() {
               <li>Users may opt out of personalized advertising by visiting the <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold underline">Google Ads Settings</a> page.</li>
               <li>Alternatively, users can opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold underline">www.aboutads.info</a>.</li>
             </ul>
+            <p className="mt-3">
+              We may also show banner advertisements from third-party ad networks such as <strong>Adsterra</strong>. These networks may use cookies or similar technologies to deliver and measure ads. Ads are labelled &quot;Advertisement&quot; and are not endorsements. You can limit ad tracking through your browser settings or the opt-out links above.
+            </p>
           </section>
 
           <section className="space-y-2">

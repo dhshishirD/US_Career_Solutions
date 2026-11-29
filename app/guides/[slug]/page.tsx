@@ -1,3 +1,4 @@
+import AdSlot from '@/components/AdSlot';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -215,6 +216,8 @@ export default async function GuideDetailPage({ params }: Props) {
               {guide.relatedTool.buttonText}
             </Link>
           </div>
+
+          <AdSlot />
 
           {/* Interactive Share, FAQ Accordion & Community Features */}
           <GuideInteractiveFeatures 
