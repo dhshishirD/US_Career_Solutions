@@ -20,33 +20,35 @@ import JobCard from '@/components/JobCard';
 import { JobPosting, VisaSponsorshipType, JobCategory } from '@/lib/types';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 
-function JobsContent() {
+function SearchParamsSync({ onChange }: { onChange: (params: URLSearchParams) => void }) {
   const searchParams = useSearchParams();
-  const initialQ = searchParams.get('q') || '';
-  const initialSponsorship = searchParams.get('sponsorship') || 'all';
-  const initialRemote = searchParams.get('remote') === 'true';
+  useEffect(() => {
+    onChange(new URLSearchParams(searchParams.toString()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+  return null;
+}
 
-  const [searchQuery, setSearchQuery] = useState(initialQ);
-  const [selectedSponsorship, setSelectedSponsorship] = useState<string>(initialSponsorship);
+// SEO note: useSearchParams() lives only in <SearchParamsSync> inside its own Suspense boundary.
+// When the page component called it directly, Next.js skipped server rendering and crawlers
+// received only the "Loading US Jobs..." fallback instead of the heading and job list.
+function JobsContent() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSponsorship, setSelectedSponsorship] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [remoteOnly, setRemoteOnly] = useState<boolean>(initialRemote);
+  const [remoteOnly, setRemoteOnly] = useState<boolean>(false);
   const [minSalary, setMinSalary] = useState<number>(0);
   const [jobs, setJobs] = useState<JobPosting[]>(INITIAL_JOBS);
   const [isLoading, setIsLoading] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   // Sync state whenever URL query params change (e.g. from Trending Directory links)
-  useEffect(() => {
-    const qParam = searchParams.get('q') || '';
-    const sponsorParam = searchParams.get('sponsorship') || 'all';
-    const remoteParam = searchParams.get('remote') === 'true';
-    const catParam = searchParams.get('category') || 'all';
-
-    setSearchQuery(qParam);
-    setSelectedSponsorship(sponsorParam);
-    setRemoteOnly(remoteParam);
-    setSelectedCategory(catParam);
-  }, [searchParams]);
+  const applySearchParams = (params: URLSearchParams) => {
+    setSearchQuery(params.get('q') || '');
+    setSelectedSponsorship(params.get('sponsorship') || 'all');
+    setRemoteOnly(params.get('remote') === 'true');
+    setSelectedCategory(params.get('category') || 'all');
+  };
 
   const fetchJobs = async (query = searchQuery, sponsor = selectedSponsorship, cat = selectedCategory, remote = remoteOnly, salary = minSalary) => {
     setIsLoading(true);
@@ -84,14 +86,16 @@ function JobsContent() {
     try {
       const res = await fetch('/api/cron/sync-jobs');
       const data = await res.json();
-      if (data.success) {
+      if (!res.ok) {
+        setSyncMessage('Could not sync right now. Please try again later.');
+      } else if (data.success) {
         setSyncMessage(`Sync complete! ${data.newlyIngested} fresh opportunities added. Total active: ${data.totalActiveJobs}`);
         fetchJobs();
       } else {
-        setSyncMessage('Feed sync complete.');
+        setSyncMessage('No new opportunities found.');
       }
     } catch {
-      setSyncMessage('Sync finished.');
+      setSyncMessage('Could not sync right now. Please try again later.');
     }
     setTimeout(() => setSyncMessage(null), 5000);
   };
@@ -108,6 +112,9 @@ function JobsContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={applySearchParams} />
+      </Suspense>
       
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
@@ -514,9 +521,5 @@ function JobsContent() {
 }
 
 export default function JobsPage() {
-  return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading US Jobs...</div>}>
-      <JobsContent />
-    </Suspense>
-  );
+  return <JobsContent />;
 }

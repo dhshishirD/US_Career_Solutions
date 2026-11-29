@@ -859,7 +859,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
     tableOfContents: [
       { id: 'the-real-cost', title: '1. The Hidden Cost of Applying to US Universities' },
       { id: '5-waiver-methods', title: '2. The 5 Legitimate Ways to Get Application Fees Waived' },
-      { id: 'top-universities-list', title: '3. Top 35+ US Universities Offering Application Fee Waivers' },
+      { id: 'top-universities-list', title: '3. US Universities Offering Application Fee Waivers (Examples + Full Directory)' },
       { id: 'email-templates', title: '4. Copy-Paste Fee Waiver Email Templates to Graduate Coordinators' },
       { id: 'gre-waiver-tips', title: '5. How to Leverage GRE/GMAT Test Waivers' }
     ],
@@ -874,11 +874,12 @@ export const MASTER_GUIDES: GuideArticle[] = [
         <li><strong>Method 1: Attend Graduate Virtual Info Sessions:</strong> Over 60% of top universities (e.g. Northeastern, Stevens, Case Western) offer automated \$75–\$100 fee waiver coupon codes sent to all attendees of their official virtual webinars.</li>
         <li><strong>Method 2: Direct Faculty Sponsorship:</strong> When a professor agrees to interview you for a Graduate Research Assistantship (GRA), they can contact the admissions committee to request a departmental fee waiver code on your behalf.</li>
         <li><strong>Method 3: Financial Need & International Hardship Waivers:</strong> Submitting a concise financial hardship declaration demonstrating currency devaluation or local banking restrictions.</li>
-        <li><strong>Method 4: Priority Priority Application Deadlines:</strong> Many institutions waive fees completely if you submit during their early priority recruitment window (typically September to November).</li>
+        <li><strong>Method 4: Early Priority Application Deadlines:</strong> Many institutions waive fees completely if you submit during their early priority recruitment window (typically September to November).</li>
         <li><strong>Method 5: Diversity & STEM Recruitment Pipeline Programs:</strong> Participation in international research symposia, IEEE/ACM student chapters, or national merit fellowships.</li>
       </ul>
 
-      <h2 id="top-universities-list">3. Top 35+ US Universities Offering Application Fee Waivers</h2>
+      <h2 id="top-universities-list">3. US Universities Offering Application Fee Waivers (Examples + Full Directory)</h2>
+      <p>The table below shows five examples. For the full searchable list with waiver type, GRE policy, funding and deadlines for each university, use the <a href="/scholarships/fee-waiver-directory"><strong>Fall 2026 Application Fee Waiver Directory</strong></a>. Waiver policies change every admissions cycle, so confirm the current rules on the university's own graduate admissions page before you apply.</p>
       <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px;">
         <thead>
           <tr style="background: rgba(15, 23, 42, 0.8); border-bottom: 2px solid rgba(255,255,255,0.1);">

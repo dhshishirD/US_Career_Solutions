@@ -156,7 +156,7 @@ Sincerely,
         name: 'What is a Graduate Teaching or Research Assistantship (GTA/GRA)?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'A Graduate Assistantship provides 100% full tuition coverage (tuition remission) plus a monthly living stipend ($2,200 - $3,800/month) in exchange for 20 hours per week of teaching or laboratory research assistance.'
+          text: 'A Graduate Assistantship provides 100% full tuition coverage (tuition remission) plus a monthly living stipend ($2,100 - $4,200/month) in exchange for 20 hours per week of teaching or laboratory research assistance.'
         }
       }
     ]
@@ -200,7 +200,7 @@ Sincerely,
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-              Stop paying <strong className="text-white">$75 to $120</strong> per application. Search verified US institutions offering <strong>100% Free Application Codes</strong>, <strong>GRE Waivers</strong>, and <strong>Full-Ride Graduate Assistantships (GTA/GRA)</strong> with $2,400+ monthly stipends.
+              Stop paying <strong className="text-white">$75 to $120</strong> per application. Search verified US institutions offering <strong>100% Free Application Codes</strong>, <strong>GRE Waivers</strong>, and <strong>Full-Ride Graduate Assistantships (GTA/GRA)</strong> with monthly stipends from $2,100.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300">
@@ -546,7 +546,7 @@ Sincerely,
             <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800">
               <h3 className="text-base font-bold text-emerald-400 mb-2">4. Target STEM Graduate Assistantships (GTA/GRA)</h3>
               <p className="text-slate-400 text-xs sm:text-sm">
-                Securing a Teaching or Research Assistantship automatically covers 100% of out-of-state tuition plus provides a monthly living stipend ($2,200 - $3,800/mo), converting your degree into a fully funded education.
+                Securing a Teaching or Research Assistantship automatically covers 100% of out-of-state tuition plus provides a monthly living stipend ($2,100 - $4,200/mo), converting your degree into a fully funded education.
               </p>
             </div>
           </div>
@@ -618,7 +618,7 @@ Sincerely,
             <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800">
               <h3 className="text-base font-bold text-white mb-2">What is a Graduate Teaching or Research Assistantship (GTA/GRA)?</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
-                A Graduate Assistantship provides 100% full tuition coverage (tuition remission) plus a monthly living stipend ($2,200 - $3,800/month) in exchange for 20 hours per week of teaching or laboratory research assistance.
+                A Graduate Assistantship provides 100% full tuition coverage (tuition remission) plus a monthly living stipend ($2,100 - $4,200/month) in exchange for 20 hours per week of teaching or laboratory research assistance.
               </p>
             </div>
           </div>
