@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'Candidate Account & Profile Management | US Career Solutions',
   description: 'Manage your candidate profile, review saved opportunities, and track your personalized US career solutions roadmap.',
   openGraph: {
