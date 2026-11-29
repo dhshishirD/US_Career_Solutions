@@ -59,7 +59,9 @@ export default function ScholarshipsPage() {
     try {
       const res = await fetch('/api/cron/sync-scholarships');
       const data = await res.json();
-      if (data.success) {
+      if (!res.ok) {
+        setSyncMessage('Could not check for updates right now. Confirm deadlines on each official portal.');
+      } else if (data.success) {
         setSyncMessage(`Check complete. ${data.totalActiveScholarships} programs are currently listed. Confirm deadlines on each official portal.`);
       } else {
         setSyncMessage('No new programs found. Confirm deadlines on each official portal.');

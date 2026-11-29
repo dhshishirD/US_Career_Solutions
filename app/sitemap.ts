@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { MASTER_GUIDES } from '@/lib/guides-data';
 import { US_STATES_DATA } from '@/lib/states-data';
+import { getJobsForState } from '@/lib/state-jobs';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -233,7 +234,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const stateRoutes: MetadataRoute.Sitemap = Object.values(US_STATES_DATA).map(state => ({
+  const stateRoutes: MetadataRoute.Sitemap = Object.values(US_STATES_DATA).filter(state => getJobsForState(state).length > 0).map(state => ({
     url: `${baseUrl}/jobs/states/${state.slug}`,
     lastModified: currentDate,
     changeFrequency: 'daily',

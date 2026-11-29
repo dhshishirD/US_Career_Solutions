@@ -18,7 +18,7 @@ import {
   Info
 } from 'lucide-react';
 import { US_STATES_DATA } from '@/lib/states-data';
-import { INITIAL_JOBS } from '@/lib/jobs-data';
+import { getJobsForState } from '@/lib/state-jobs';
 import JobCard from '@/components/JobCard';
 
 interface Props {
@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://www.uscareersolutions.online/jobs/states/${slug}`,
     },
+    // A state page with no active openings is a thin page: keep it out of the index until jobs exist.
+    ...(getJobsForState(state).length === 0 ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${state.name} Visa Sponsorship Jobs & Salary Guide 2026`,
       description: state.metaDescription,
@@ -58,10 +60,7 @@ export default async function StateDetailPage({ params }: Props) {
   }
 
   // Filter jobs belonging to this state or remote with this state origin
-  const matchingJobs = INITIAL_JOBS.filter(job => 
-    job.state?.toUpperCase() === state.code.toUpperCase() || 
-    (job.location && job.location.includes(state.name))
-  );
+  const matchingJobs = getJobsForState(state);
 
   // FAQ Schema
   const faqSchema = {
@@ -197,12 +196,12 @@ export default async function StateDetailPage({ params }: Props) {
               <DollarSign className="w-5 h-5" />
             </div>
             <h2 className="text-2xl font-bold text-white">
-              {state.name} Net Take-Home Pay Analysis ($150,000 Base)
+              {state.name} Net Take-Home Pay Analysis (${state.taxAnalysis.grossSalary.toLocaleString()} Base)
             </h2>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
               <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
                 <span className="text-xs text-slate-400 block font-medium">Gross Annual Salary</span>
                 <span className="text-2xl font-bold text-white">${state.taxAnalysis.grossSalary.toLocaleString()}</span>
@@ -215,6 +214,16 @@ export default async function StateDetailPage({ params }: Props) {
                 <span className="text-xs text-slate-400 block font-medium">State Income Tax</span>
                 <span className="text-2xl font-bold text-rose-400">
                   {state.taxAnalysis.stateTax === 0 ? '$0 (Exempt)' : `-$${state.taxAnalysis.stateTax.toLocaleString()}`}
+                </span>
+              </div>
+              <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                <span className="text-xs text-slate-400 block font-medium">
+                  {(state.taxAnalysis.grossSalary - state.taxAnalysis.federalTax - state.taxAnalysis.stateTax - state.taxAnalysis.netTakeHome) === state.taxAnalysis.ficaTax
+                    ? 'Payroll Tax (FICA)'
+                    : 'Payroll (FICA) & Local Taxes'}
+                </span>
+                <span className="text-2xl font-bold text-rose-400">
+                  -${(state.taxAnalysis.grossSalary - state.taxAnalysis.federalTax - state.taxAnalysis.stateTax - state.taxAnalysis.netTakeHome).toLocaleString()}
                 </span>
               </div>
               <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">

@@ -86,14 +86,16 @@ function JobsContent() {
     try {
       const res = await fetch('/api/cron/sync-jobs');
       const data = await res.json();
-      if (data.success) {
+      if (!res.ok) {
+        setSyncMessage('Could not sync right now. Please try again later.');
+      } else if (data.success) {
         setSyncMessage(`Sync complete! ${data.newlyIngested} fresh opportunities added. Total active: ${data.totalActiveJobs}`);
         fetchJobs();
       } else {
-        setSyncMessage('Feed sync complete.');
+        setSyncMessage('No new opportunities found.');
       }
     } catch {
-      setSyncMessage('Sync finished.');
+      setSyncMessage('Could not sync right now. Please try again later.');
     }
     setTimeout(() => setSyncMessage(null), 5000);
   };
