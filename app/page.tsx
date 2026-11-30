@@ -224,7 +224,7 @@ export default function HomePage() {
                   <Stethoscope className="w-3 h-3 text-rose-600" />
                   20 CFR § 656.5
                 </span>
-                <span className="text-xs font-bold text-rose-600">Direct Green Card</span>
+                <span className="text-xs font-bold text-rose-600">PERM-Exempt Route</span>
               </div>
               <h3 className="text-lg font-black text-slate-900 group-hover:text-rose-600 transition-colors">
                 Schedule A Nurse & Healthcare Hub

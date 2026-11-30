@@ -441,7 +441,7 @@ export default function VisaSimulatorPage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100">
-                      Direct Green Card
+                      PERM-Exempt Route
                     </span>
                     <span className="text-sm font-black text-emerald-600">{results.scheduleANurse}% Match</span>
                   </div>
@@ -449,7 +449,7 @@ export default function VisaSimulatorPage() {
                     Schedule A Nurse Direct EB-3
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                    US hospitals sponsor international NCLEX-passed nurses directly for permanent residency, skipping the 1-year PERM labor certification process.
+                    US hospitals sponsor international NCLEX-passed nurses directly for permanent residency, skipping the PERM labor certification step under current rules (DOL has proposed eliminating Schedule A; not final, so confirm before relying on it).
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
                     <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${results.scheduleANurse}%` }} />
