@@ -78,27 +78,29 @@ export default function SalaryTaxCalculatorPage() {
     const gross = annualSalary;
     const grossMonthly = gross / 12;
 
-    // Standard deduction 2026
-    const standardDeduction = filingStatus === 'single' ? 14600 : 29200;
+    // Tax year 2026 (IRS Rev. Proc. 2025-32): standard deduction and brackets
+    const standardDeduction = filingStatus === 'single' ? 16100 : 32200;
     const taxableIncome = Math.max(0, gross - standardDeduction);
 
-    // Progressive Federal Tax Brackets
+    // Progressive federal brackets, by filing status (upper limits of each bracket)
+    const bracketLimits = filingStatus === 'single'
+      ? [12400, 50400, 105700, 201775, 256225, 640600, Infinity]
+      : [24800, 100800, 211400, 403550, 512450, 768700, Infinity];
+    const bracketRates = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
     let fedTax = 0;
-    if (taxableIncome > 0) {
-      if (taxableIncome <= 11600) fedTax = taxableIncome * 0.10;
-      else if (taxableIncome <= 47150) fedTax = 1160 + (taxableIncome - 11600) * 0.12;
-      else if (taxableIncome <= 100525) fedTax = 5426 + (taxableIncome - 47150) * 0.22;
-      else if (taxableIncome <= 191950) fedTax = 17168.50 + (taxableIncome - 100525) * 0.24;
-      else if (taxableIncome <= 243725) fedTax = 39110.50 + (taxableIncome - 191950) * 0.32;
-      else fedTax = 55678.50 + (taxableIncome - 243725) * 0.35;
+    let lower = 0;
+    for (let i = 0; i < bracketRates.length && taxableIncome > lower; i++) {
+      const upper = bracketLimits[i];
+      fedTax += (Math.min(taxableIncome, upper) - lower) * bracketRates[i];
+      lower = upper;
     }
 
     // State Tax
     const stateInfo = STATE_TAX_RATES[selectedState] || STATE_TAX_RATES['TX'];
     const stateTax = taxableIncome * stateInfo.rate;
 
-    // FICA (Social Security 6.2% up to $168,600 + Medicare 1.45%)
-    const socialSecurity = Math.min(gross, 168600) * 0.062;
+    // FICA 2026 (Social Security 6.2% up to the $184,500 wage base + Medicare 1.45%)
+    const socialSecurity = Math.min(gross, 184500) * 0.062;
     const medicare = gross * 0.0145;
     const standardFica = socialSecurity + medicare;
 
@@ -451,7 +453,7 @@ export default function SalaryTaxCalculatorPage() {
               1. Federal Income Tax Calculation
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Federal tax is computed progressively using IRS standard deductions ($14,600 Single, $29,200 Married). As income rises through the brackets (10% up to 37%), our <strong>federal income tax calculator</strong> computes your exact marginal and effective tax liability.
+              Federal tax is computed progressively using 2026 IRS standard deductions ($16,100 Single, $32,200 Married Filing Jointly). As income rises through the brackets (10% up to 37%), our <strong>federal income tax calculator</strong> computes your exact marginal and effective tax liability.
             </p>
           </div>
 
@@ -491,7 +493,38 @@ export default function SalaryTaxCalculatorPage() {
                 Form W-8BEN establishes your foreign non-resident status with US employers. If you perform work 100% outside the US or reside in a country with a US Double Taxation Treaty (e.g. Bangladesh, India, UK, Philippines), 0% US tax is withheld.
               </p>
             </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+              <strong className="text-slate-900 font-bold block">Worked example: what is the take-home pay on a $100,000 salary?</strong>
+              <p className="leading-relaxed">
+                For a single filer in a state with no income tax (for example Texas), the 2026 standard deduction of $16,100 leaves $83,900 of taxable income. Federal tax comes to about $13,170 and FICA to $7,650, so net pay is roughly $79,180 a year, or about $6,600 a month. Married filing jointly, the same salary gives about $84,710 a year. Your real paycheck also depends on 401(k), health insurance and local taxes.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+              <strong className="text-slate-900 font-bold block">Does the F-1 FICA exemption apply to everyone on OPT?</strong>
+              <p className="leading-relaxed">
+                It applies while you are a nonresident alien for tax purposes, which is generally the first five calendar years on an F-1 visa. Once you meet the substantial presence test you become a resident for tax purposes and FICA applies. Nonresident students also generally cannot claim the standard deduction (students from India are a known exception), so your federal figure may differ from this estimate. Ask your employer&apos;s payroll team or a tax professional to confirm your status.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+              <strong className="text-slate-900 font-bold block">How accurate is the state tax estimate?</strong>
+              <p className="leading-relaxed">
+                State tax uses a single estimated rate per state applied to your federally taxable income. Real state systems use their own brackets, deductions and local taxes, so treat the state line as a planning estimate, not a withholding figure.
+              </p>
+            </div>
           </div>
+        </div>
+
+        <div className="pt-6 border-t border-slate-100 text-xs text-slate-500 leading-relaxed space-y-2">
+          <h3 className="text-sm font-bold text-slate-900">Tax year 2026 assumptions and sources</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Federal brackets and standard deduction: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">IRS tax inflation adjustments for 2026 (Rev. Proc. 2025-32)</a></li>
+            <li>Social Security wage base of $184,500 and the 6.2% rate: <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">SSA contribution and benefit base</a>. Medicare is 1.45% on all wages.</li>
+            <li>Not modeled: the 0.9% Additional Medicare Tax on high earners, pre-tax deductions, tax credits, and separate local taxes (the New York option uses one blended estimated rate).</li>
+          </ul>
+          <p>This calculator gives an estimate for planning and is not tax advice. Last reviewed against 2026 figures in November 2026.</p>
         </div>
       </div>
 
