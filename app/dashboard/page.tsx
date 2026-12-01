@@ -814,7 +814,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
         {/* Speedy Navigation Tabs (Strict Light Mode, 100% Emoji-Free) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 flex items-center gap-2 overflow-x-auto py-2">
           {[
-            { id: 'jobs', label: 'Browse Sponsor Jobs (100+)', icon: Briefcase },
+            { id: 'jobs', label: 'Browse Sponsor Jobs (40+)', icon: Briefcase },
             { id: 'studio', label: 'CV & Cover Letter Studio', icon: FileText },
             { id: 'tracker', label: `My Applications (${trackedApps.length})`, icon: CheckSquare },
             { id: 'outputs', label: `Saved AI Outputs (${savedOutputs.length})`, icon: FolderOpen },
@@ -980,7 +980,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                 className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5"
               >
                 <Search className="w-3.5 h-3.5" />
-                <span>Browse 100+ Verified Jobs</span>
+                <span>Browse 40+ Verified Jobs</span>
               </button>
             </div>
           </div>
@@ -993,7 +993,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
             >
               <div className="flex items-center justify-between text-xs font-bold mb-1">
                 <span>1. Target Sponsor Job</span>
-                <span className="text-[10px] bg-blue-600 text-white font-bold px-1.5 py-0.2 rounded-full">100+ Live</span>
+                <span className="text-[10px] bg-blue-600 text-white font-bold px-1.5 py-0.2 rounded-full">40+ Live</span>
               </div>
               <p className="text-[11px] text-slate-500 leading-tight">
                 {dossier.targetRole ? `Targeting: ${dossier.targetRole}` : 'Browse pre-vetted sponsor roles to target.'}
@@ -1042,7 +1042,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
         </div>
 
         {/* =====================================================================
-            TAB 0: BROWSE VERIFIED U.S. SPONSOR JOBS (100+ Live)
+            TAB 0: BROWSE VERIFIED U.S. SPONSOR JOBS (40+ Live)
         ===================================================================== */}
         {activeTab === 'jobs' && (
           <div className="space-y-6 animate-in fade-in duration-150">
@@ -1060,7 +1060,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                     </span>
                   </div>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-1">
-                    Browse 100+ Verified U.S. Sponsor & Global Remote Jobs
+                    Browse 40+ Verified U.S. Sponsor & Global Remote Jobs
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Select any opportunity below and click <strong>&quot;Target Job & Auto-Tailor CV + Letter&quot;</strong> to generate an ATS-optimized resume and tailored cover letter referencing your specific visa authorization.
@@ -1294,7 +1294,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-xl transition-all"
                 >
                   <Search className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Browse 100+ Live Jobs to Target</span>
+                  <span>Browse 40+ Live Jobs to Target</span>
                 </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

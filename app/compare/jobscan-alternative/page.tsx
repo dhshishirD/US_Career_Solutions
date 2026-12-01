@@ -73,7 +73,7 @@ export default function JobscanAlternativePage() {
           The #1 Free Jobscan & Resume.io Alternative
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Why Pay \$50/Month for Jobscan When You Can Get AI ATS Scoring <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">100% Free?</span>
+          Why Pay a Monthly Subscription for Jobscan When You Can Get AI ATS Scoring <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">Free?</span>
         </h1>
         <p className="mt-4 text-base text-slate-600 leading-relaxed">
           Stop getting blocked by expensive subscription paywalls. <strong>US Career Solutions</strong> gives you unlimited AI ATS match scoring, daily verified US remote jobs (W-8BEN), and fully-funded university scholarships—all in one place.
@@ -152,7 +152,7 @@ export default function JobscanAlternativePage() {
           </div>
           <h3 className="text-lg font-bold text-slate-900">Zero Subscription Traps</h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Legacy ATS tools charge recurring \$50/month credit card charges that are hard to cancel. We believe core career tooling and job feeds should be 100% free forever.
+            Many ATS tools charge a recurring monthly subscription. We believe core career tooling, like a basic resume scan and a job feed, should be free to start.
           </p>
         </div>
 
@@ -162,7 +162,7 @@ export default function JobscanAlternativePage() {
           </div>
           <h3 className="text-lg font-bold text-slate-900">Built for Global & US Talent</h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Jobscan only scans resumes. We pair our AI scanner directly with **verified US remote jobs (W-8BEN)** and **no-lottery Cap-Exempt visas** so you have immediate roles to apply for.
+            Jobscan only scans resumes. We pair our AI scanner directly with <strong>US remote jobs (W-8BEN)</strong> and <strong>no-lottery Cap-Exempt employers</strong> so you have immediate roles to apply for.
           </p>
         </div>
 
@@ -172,7 +172,7 @@ export default function JobscanAlternativePage() {
           </div>
           <h3 className="text-lg font-bold text-slate-900">Education-to-Career Pipeline</h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Discover top US university assistantships providing 100% tuition waivers and \$35,000/yr living salaries, complete with 1-click professor cold email outreach templates.
+            Explore US university assistantships that can include tuition waivers and stipends (amounts vary by university and funding is not guaranteed), with ready-made professor outreach email templates.
           </p>
         </div>
       </div>

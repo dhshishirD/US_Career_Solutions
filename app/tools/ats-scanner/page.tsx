@@ -123,13 +123,21 @@ Client Support Associate | Global SaaS Hub (2020 - 2022)
   }
 ];
 
-function ATSScannerContent() {
+// Reads the URL query in a tiny isolated component, so the rest of the page can be
+// rendered on the server (a page-level useSearchParams would leave only a loading
+// fallback in the HTML that search engines see).
+function SearchParamsSync({ onChange }: { onChange: (params: URLSearchParams) => void }) {
   const searchParams = useSearchParams();
-  const queryTitle = searchParams.get('jobTitle') || '';
-  const queryDesc = searchParams.get('desc') || '';
+  useEffect(() => {
+    onChange(new URLSearchParams(searchParams.toString()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+  return null;
+}
 
-  const [jobTitle, setJobTitle] = useState(queryTitle);
-  const [jobDescription, setJobDescription] = useState(queryDesc);
+function ATSScannerContent() {
+  const [jobTitle, setJobTitle] = useState('');
+  const [jobDescription, setJobDescription] = useState('');
   const [resumeText, setResumeText] = useState('');
   const [attachedFileName, setAttachedFileName] = useState<string | null>(null);
   const [attachedFileSize, setAttachedFileSize] = useState<string | null>(null);
@@ -142,8 +150,18 @@ function ATSScannerContent() {
   const [isDownloadingDocx, setIsDownloadingDocx] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
+  const applySearchParams = (params: URLSearchParams) => {
+    const desc = params.get('desc');
+    if (desc) {
+      setJobTitle(params.get('jobTitle') || '');
+      setJobDescription(desc);
+    }
+  };
+
   useEffect(() => {
-    if (!resumeText && !jobDescription) {
+    // Load the sample unless the URL already carries a job description.
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('desc')) {
       loadPreset(SAMPLE_PRESETS[0]);
     }
   }, []);
@@ -278,6 +296,9 @@ function ATSScannerContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={applySearchParams} />
+      </Suspense>
       
       {/* Header with High-Volume SEO Keywords ($4 - $18 CPC) */}
       <div className="max-w-3xl mb-8">
@@ -687,8 +708,6 @@ function ATSScannerContent() {
 
 export default function ATSScannerPage() {
   return (
-    <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-16 text-center text-slate-400">Loading ATS Resume Builder...</div>}>
-      <ATSScannerContent />
-    </Suspense>
+    <ATSScannerContent />
   );
 }
