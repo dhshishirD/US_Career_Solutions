@@ -556,7 +556,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
           <li><strong>Zero Lottery Risk:</strong> 100% filing eligibility without lottery dependence.</li>
           <li><strong>Year-Round Filing:</strong> Petitions can be submitted 365 days a year.</li>
           <li><strong>Instant Portability:</strong> Easily transfer between different cap-exempt institutions.</li>
-          <li><strong>15-Day Expedited Processing:</strong> Guaranteed USCIS adjudication with Premium Processing.</li>
+          <li><strong>15-Business-Day Expedited Processing:</strong> With Premium Processing, USCIS must act on most H-1B petitions within 15 business days.</li>
         </ul>
       </div>
 
@@ -633,7 +633,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
     `,
     relatedTool: {
       name: 'Visa Sponsor Radar',
-      description: 'Filter over 150+ verified Cap-Exempt Universities, Hospitals, and Research Non-Profits.',
+      description: 'Filter a curated list of Cap-Exempt Universities, Hospitals, and Research Non-Profits.',
       link: '/tools/visa-checker',
       buttonText: 'Search Cap-Exempt Sponsors'
     }
@@ -1875,7 +1875,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
     category: 'Visa & Green Cards',
     readTime: '22 min read',
     publishedDate: '2026-09-13T00:00:00.000Z',
-    updatedDate: '2026-09-22T00:00:00.000Z',
+    updatedDate: '2026-12-01T00:00:00.000Z',
     excerpt: 'Master roadmap for transitioning from H-1B to Employment-Based Green Card (EB-2 / EB-3). Master Prevailing Wage Determinations (Form ETA-9141), recruitment ads, DOL Form ETA-9089 audits, Texas/Nebraska Service Center I-140 processing times, and AC21 180-day portability rules.',
     author: {
       name: 'US Career Solutions Editorial Team',
@@ -1891,7 +1891,9 @@ export const MASTER_GUIDES: GuideArticle[] = [
       { id: 'service-center-processing-times', title: '5.1 Texas vs. Nebraska Service Center Processing Benchmarks & EB-2 India Movement' },
       { id: 'stage-5-adjustment-of-status', title: '6. Stage 5: Form I-485 (Adjustment of Status) & 6-Year H-1B Beyond-Cap Extensions' },
       { id: 'ac21-portability-job-changes', title: '7. Changing Jobs on H-1B: AC21 180-Day Portability & Priority Date Retention' },
-      { id: 'faq', title: '8. Frequently Asked Questions (FAQ)' }
+      { id: 'eb2-priority-date-india', title: '8. EB-2 Priority Date India & Retrogression Survival Playbook' },
+      { id: 'faq', title: '9. Frequently Asked Questions (FAQ)' },
+      { id: 'sources', title: '10. Sources and Last Review' }
     ],
     contentHtml: `
       <p class="lead text-lg sm:text-xl text-slate-300 font-medium leading-relaxed">
@@ -1904,6 +1906,13 @@ export const MASTER_GUIDES: GuideArticle[] = [
         </h3>
         <p class="text-slate-300 text-sm leading-relaxed">
           The standard corporate Green Card process consists of three distinct phases: <strong>(1) DOL PERM Labor Certification</strong> (proving no qualified U.S. workers are available), <strong>(2) USCIS Form I-140 Immigrant Petition</strong> (proving employer ability to pay and locking your Priority Date), and <strong>(3) Form I-485 Adjustment of Status</strong> (granting actual Permanent Residency when your Visa Bulletin Priority Date becomes current).
+        </p>
+      </div>
+
+      <div class="bg-amber-950/40 border border-amber-500/40 rounded-2xl p-5 my-8">
+        <h3 class="text-amber-300 font-bold text-base mb-2">⚠️ November 2026 update: DOL has proposed major changes to PERM</h3>
+        <p class="text-slate-200 text-sm leading-relaxed">
+          In November 2026 the Department of Labor published a <strong>proposed rule</strong> (docket ETA-2026-0133) that would overhaul the PERM process. As proposed, it would end Schedule A, replace the current recruitment menu with a single set of electronic recruitment requirements, bar employers that laid off U.S. workers in the same occupation within the previous two years from filing, and require electronic filing for prevailing wage and PERM applications. Comments were due 60 days after publication. <strong>It is not final, and the rules described in this guide remain the current rules until a final rule takes effect.</strong> If you are planning a PERM filing, ask your employer's immigration attorney how the proposal could affect your timeline.
         </p>
       </div>
 
@@ -1946,7 +1955,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
           <li><strong>SOC Occupational Code:</strong> The Standard Occupational Classification code (e.g., 15-1252 for Software Developers).</li>
           <li><strong>Geographic Area of Intended Employment (MSA):</strong> Prevailing wages vary drastically by metropolitan area (e.g., San Jose MSA vs. Dallas MSA).</li>
           <li><strong>Wage Level Assignment (Level I to IV):</strong> Determined by the education, experience, supervisory duties, and special skills required for the job.</li>
-          <li><strong>Current DOL Processing Time:</strong> Form ETA-9141 currently takes approximately <strong>5 to 7 months</strong> to receive an official determination.</li>
+          <li><strong>DOL Processing Time:</strong> As of October 31, 2026, the DOL was processing PERM prevailing wage requests filed in August 2026 (OEWS-based) and July 2026 (non-OEWS), which is roughly three months. These times change every month, so check the DOL FLAG processing-times page before you plan.</li>
         </ul>
       </div>
 
@@ -1991,25 +2000,25 @@ export const MASTER_GUIDES: GuideArticle[] = [
           <thead>
             <tr class="bg-slate-800 text-slate-200 border-b border-slate-700">
               <th class="p-3">Adjudication Outcome</th>
-              <th class="p-3">Current Processing Time</th>
+              <th class="p-3">Processing Time (as of Oct 31, 2026)</th>
               <th class="p-3">Next Action Required</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
             <tr>
               <td class="p-3 font-bold text-emerald-400">Certified (Clean Approval)</td>
-              <td class="p-3">~12 to 14 months</td>
+              <td class="p-3">About 10 months: DOL was adjudicating PERM cases filed in January 2026</td>
               <td class="p-3 text-slate-300">Proceed immediately to file USCIS Form I-140 within 180 days of certified PERM issuance.</td>
             </tr>
             <tr>
               <td class="p-3 font-bold text-amber-400">DOL Audit Issued</td>
-              <td class="p-3">+5 to 8 additional months</td>
+              <td class="p-3">Adds several months; check the DOL FLAG page for the current audit queue</td>
               <td class="p-3 text-slate-300">Employer must submit the complete Recruitment Audit File (resumes, interview logs, tear sheets) within 30 days.</td>
             </tr>
             <tr>
               <td class="p-3 font-bold text-rose-400">Targeted Audit Triggers</td>
               <td class="p-3">N/A</td>
-              <td class="p-3 text-rose-300 text-xs">Triggered by: foreign language requirements, company layoffs in the same SOC code within 180 days, or familial relationship with ownership.</td>
+              <td class="p-3 text-rose-300 text-xs">Triggered by: foreign language requirements, company layoffs in the same or a related occupation within the six months before filing, or familial relationship with ownership.</td>
             </tr>
           </tbody>
         </table>
@@ -2036,7 +2045,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
       </div>
 
       <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 my-4">
-        <p class="text-indigo-200 text-sm"><strong>⚡ Premium Processing Available:</strong> Form I-140 is eligible for USCIS Premium Processing (Form I-907, $2,805 fee), guaranteeing an official adjudication decision within <strong>15 calendar days</strong>.</p>
+        <p class="text-indigo-200 text-sm"><strong>⚡ Premium Processing Available:</strong> Form I-140 is eligible for USCIS Premium Processing (Form I-907). Since March 1, 2026 the fee is $2,965, and USCIS must act on the petition within <strong>15 business days</strong> for most categories (45 business days for EB-1C and EB-2 NIW). The action can be an approval, a request for evidence or a denial.</p>
       </div>
 
       <h2 id="service-center-processing-times">5.1 Texas vs. Nebraska Service Center Processing Benchmarks & EB-2 India Movement</h2>
@@ -2057,29 +2066,31 @@ export const MASTER_GUIDES: GuideArticle[] = [
               <td class="p-3 font-sans font-bold text-white">Texas Service Center (TSC)</td>
               <td class="p-3 text-amber-300">2.5 – 4.5 Months</td>
               <td class="p-3 text-blue-300">5.5 – 8.5 Months</td>
-              <td class="p-3 text-emerald-400 font-bold">15 Calendar Days ($2,805)</td>
+              <td class="p-3 text-emerald-400 font-bold">15 Business Days ($2,965)</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="p-3 font-sans font-bold text-white">Nebraska Service Center (NSC)</td>
               <td class="p-3 text-amber-300">3.0 – 5.0 Months</td>
               <td class="p-3 text-blue-300">6.0 – 9.0 Months</td>
-              <td class="p-3 text-emerald-400 font-bold">15 Calendar Days ($2,805)</td>
+              <td class="p-3 text-emerald-400 font-bold">15 Business Days ($2,965)</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="p-3 font-sans font-bold text-white">California Service Center (CSC)</td>
               <td class="p-3 text-amber-300">2.0 – 4.0 Months</td>
               <td class="p-3 text-blue-300">N/A (Direct Jurisdiction Routing)</td>
-              <td class="p-3 text-emerald-400 font-bold">15 Calendar Days ($2,805)</td>
+              <td class="p-3 text-emerald-400 font-bold">15 Business Days ($2,965)</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="p-3 font-sans font-bold text-white">Vermont Service Center (VSC)</td>
               <td class="p-3 text-amber-300">3.5 – 5.5 Months</td>
               <td class="p-3 text-blue-300">N/A (Specialty Adjudications)</td>
-              <td class="p-3 text-emerald-400 font-bold">15 Calendar Days ($2,805)</td>
+              <td class="p-3 text-emerald-400 font-bold">15 Business Days ($2,965)</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <p class="text-slate-400 text-xs my-3">The month ranges above are approximate planning estimates, not USCIS-published figures. Check the official <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">USCIS Case Processing Times tool</a> for your form and office.</p>
 
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 my-6">
         <h3 class="text-white font-bold text-base mb-2">📌 Strategic Note on EB-2 India Priority Date Retrogression</h3>
@@ -2187,7 +2198,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
             What happens if my company undergoes layoffs during my PERM process?
           </h4>
           <p class="text-slate-700 text-sm mt-3 leading-relaxed">
-            Under <strong>20 CFR § 656.10(c)(10)</strong>, if an employer laid off any U.S. workers in the same or similar occupation within the geographic area of intended employment in the 6 months prior to filing PERM, the employer must notify and consider all qualified laid-off U.S. workers before filing Form ETA-9089. In practice, many employers temporarily pause PERM filings in affected job families during layoff cycles.
+            Under <strong>20 CFR § 656.17(k)</strong>, if an employer laid off any U.S. workers in the same or similar occupation within the geographic area of intended employment in the 6 months prior to filing PERM, the employer must notify and consider all qualified laid-off U.S. workers before filing Form ETA-9089. In practice, many employers temporarily pause PERM filings in affected job families during layoff cycles.
           </p>
         </div>
 
@@ -2201,6 +2212,18 @@ export const MASTER_GUIDES: GuideArticle[] = [
           </p>
         </div>
       </div>
+
+      <h2 id="sources">10. Sources and Last Review</h2>
+      <p class="text-sm text-slate-300">This guide was last reviewed on December 1, 2026. Rules, fees and processing times change; confirm the figures below on the official pages before you act.</p>
+      <ul class="list-disc list-inside space-y-2 text-slate-300 text-sm my-4">
+        <li><a href="https://flag.dol.gov/processingtimes" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">DOL FLAG: PERM and prevailing wage processing times</a></li>
+        <li><a href="https://public-inspection.federalregister.gov/2026-23370.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">Federal Register (public inspection): DOL proposed rule on PERM, 20 CFR Part 656</a></li>
+        <li><a href="https://www.federalregister.gov/documents/2026/01/12/2026-00321/adjustment-to-premium-processing-fees" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">Federal Register: USCIS premium processing fees effective March 1, 2026</a></li>
+        <li><a href="https://uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">USCIS: How do I request premium processing?</a></li>
+        <li><a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">USCIS Case Processing Times</a></li>
+        <li><a href="https://www.law.cornell.edu/cfr/text/20/656.5" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">20 CFR 656.5 (Schedule A)</a></li>
+      </ul>
+      <p class="text-slate-500 text-xs">This guide is general information, not legal advice. Talk to the employer's immigration attorney about your own case.</p>
     `,
     relatedTool: {
       name: 'Live H-1B LCA Prevailing Wage Search Engine',
@@ -2356,7 +2379,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
         <ul class="list-disc pl-6 space-y-2 text-slate-700">
           <li><strong>Form I-140 (Immigrant Petition for Alien Worker):</strong> Filed under the EB-3 Professional / Skilled Worker category.</li>
           <li><strong>Form ETA-9089 in Duplicate:</strong> Signed by both the hospital authorized official and the foreign nurse, with Schedule A Group I indicated on the application.</li>
-          <li><strong>Premium Processing (Form I-907):</strong> Sponsoring hospitals can request 15-calendar-day expedited adjudication from USCIS.</li>
+          <li><strong>Premium Processing (Form I-907):</strong> Sponsoring hospitals can request 15-business-day expedited action from USCIS.</li>
           <li><strong>National Visa Center (NVC) & DS-260:</strong> Once Form I-140 is approved and the priority date is current under the Department of State Visa Bulletin, the case transitions to the NVC for document submission, medical exam, and final US Embassy consular interview.</li>
         </ul>
       </div>
@@ -3083,7 +3106,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
         <ol class="list-decimal pl-6 space-y-3 text-slate-700 text-sm">
           <li><strong>Secure Offer from Secondary Employer:</strong> Obtain an offer detailing part-time duties, specialty occupation requirements, and hourly compensation.</li>
           <li><strong>Submit DOL LCA Form ETA-9035:</strong> Secondary employer files an LCA specifying SOC code and prevailing wage (processed in 7 business days).</li>
-          <li><strong>File Form I-129 with USCIS:</strong> Select Part 2, Item 2: "Concurrent employment". Attach Form I-907 for 15-day Premium Processing.</li>
+          <li><strong>File Form I-129 with USCIS:</strong> Select Part 2, Item 2: "Concurrent employment". Attach Form I-907 for 15-business-day Premium Processing.</li>
           <li><strong>Commence Work via AC21 Portability (INA § 214(n)):</strong> Under AC21 portability provisions, you may begin working for the secondary employer immediately upon receipt of the official Form I-797C Notice of Action receipt.</li>
         </ol>
       </div>

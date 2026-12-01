@@ -57,11 +57,11 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     },
     premiumProcessing: {
       available: true,
-      timeframe: '15 Calendar Days',
-      fee: 2805,
-      rule: '8 CFR § 106.4(c)(1) — 15 calendar days guaranteed adjudication or full refund of premium fee.'
+      timeframe: '15 Business Days',
+      fee: 2965,
+      rule: '8 CFR § 106.4 — USCIS must take action (approval, request for evidence, notice of intent to deny or denial) within 15 business days of receiving the petition and Form I-907.'
     },
-    notes: 'Texas Service Center (SRC) currently processes standard H-1B extensions faster than Vermont (EAC).'
+    notes: 'Standard processing varies by service center and changes often. Check the official USCIS tool for your receipt number.'
   },
   {
     formId: 'I-129-O1',
@@ -76,9 +76,9 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     },
     premiumProcessing: {
       available: true,
-      timeframe: '15 Calendar Days',
-      fee: 2805,
-      rule: '8 CFR § 106.4(c)(1) — Form I-907 premium processing clock starts on date USCIS physical receipt is logged.'
+      timeframe: '15 Business Days',
+      fee: 2965,
+      rule: '8 CFR § 106.4 — the premium processing clock starts when USCIS receives the petition together with Form I-907 and the correct fee.'
     },
     notes: 'California and Texas service centers handle high-volume AI and tech venture O-1 petitions.'
   },
@@ -96,8 +96,8 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     premiumProcessing: {
       available: true,
       timeframe: '45 Business Days',
-      fee: 2805,
-      rule: '8 CFR § 106.4(e) — 45 calendar/business days for EB-2 NIW and EB-1C multinational manager petitions.'
+      fee: 2965,
+      rule: '8 CFR § 106.4 — 45 business days for EB-2 NIW and EB-1C multinational manager petitions.'
     },
     notes: 'Texas and Nebraska are the exclusive adjudication hubs for Form I-140 NIW self-petitions.'
   },
@@ -114,11 +114,11 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     },
     premiumProcessing: {
       available: true,
-      timeframe: '15 Calendar Days',
-      fee: 2805,
-      rule: '8 CFR § 106.4(c)(1) — 15 calendar day adjudication window.'
+      timeframe: '15 Business Days',
+      fee: 2965,
+      rule: '8 CFR § 106.4 — 15 business day action window.'
     },
-    notes: 'Filing with Premium Processing triggers initial decision (Approval or RFE) within exactly 15 calendar days.'
+    notes: 'With premium processing, USCIS must act on the petition within 15 business days. An approval, a request for evidence or a denial all count as action, and a response to an RFE starts a new clock.'
   },
   {
     formId: 'I-140-PERM',
@@ -133,8 +133,8 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     },
     premiumProcessing: {
       available: true,
-      timeframe: '15 Calendar Days',
-      fee: 2805,
+      timeframe: '15 Business Days',
+      fee: 2965,
       rule: 'Requires original certified Form ETA-9089 attached.'
     },
     notes: 'Direct hire filings with DOL certified prevailing wages proceed rapidly through Nebraska and Texas.'
@@ -152,9 +152,9 @@ const BENCHMARKS: ProcessingBenchmark[] = [
     },
     premiumProcessing: {
       available: true,
-      timeframe: '30 Calendar Days',
-      fee: 1685,
-      rule: '8 CFR § 106.4(c)(2) — 30 calendar days for Form I-765 F-1 OPT and STEM extensions.'
+      timeframe: '30 Business Days',
+      fee: 1780,
+      rule: '8 CFR § 106.4 — 30 business days for eligible Form I-765 F-1 OPT and STEM OPT requests.'
     },
     notes: 'STEM OPT applicants benefit from an automatic 180-day employment authorization extension while I-765 is pending.'
   },
@@ -209,13 +209,24 @@ export default function ProcessingTimesPage() {
         <div className="text-center max-w-4xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
             <Clock className="w-3.5 h-3.5" />
-            Official Adjudication Timelines & Form I-907 Benchmarks (2026)
+            Processing Benchmarks & Premium Processing Deadlines (2026)
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-6">
             USCIS Service Center <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">Processing Times</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl mx-auto">
-            Live statutory adjudication timelines across Texas (SRC), Nebraska (LIN), California (WAC), and Vermont (EAC) service centers. Calculate 15-day and 45-day Premium Processing deadlines and 180-day automatic extension rules.
+            Planning ranges across the Texas (SRC), Nebraska (LIN), California (WAC) and Vermont (EAC) service centers, plus the 15- and 45-business-day premium processing deadlines, fees and automatic work-authorization extension rules.
+          </p>
+        </div>
+
+        {/* How to read these numbers */}
+        <div className="max-w-4xl mx-auto mb-10 bg-slate-900/60 border border-amber-500/30 rounded-2xl p-5 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
+          <div className="flex items-center gap-2 font-bold text-amber-300">
+            <Info className="w-4 h-4" />
+            How to read these numbers
+          </div>
+          <p>
+            The month ranges below are approximate planning estimates compiled by US Career Solutions. USCIS does not publish them in this format, and real times change often and differ by case. For the current time for your own case, use the official <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS Case Processing Times tool</a>. Premium processing deadlines and fees below follow USCIS rules; the fee changed on March 1, 2026. Last reviewed: December 2026.
           </p>
         </div>
 
@@ -399,7 +410,7 @@ export default function ProcessingTimesPage() {
               When Can You File an "Outside Normal Processing Times" e-Request?
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Under USCIS Policy, you may submit a formal service inquiry (e-Request) only when your receipt date is <strong>earlier than the 93rd percentile inquiry date</strong> calculated by USCIS for your specific form and service center.
+              You can usually submit a case inquiry (e-Request) only when your case is <strong>outside normal processing time</strong>, meaning your receipt date is earlier than the case-inquiry date that the USCIS Case Processing Times tool shows for your form and office.
             </p>
             <p className="text-xs text-slate-400 leading-relaxed">
               If your case is pending beyond standard benchmarks, you can also contact the <strong>USCIS Ombudsman’s Office (DHS Form 7001)</strong> for statutory administrative assistance after submitting an e-Request.
@@ -419,6 +430,31 @@ export default function ProcessingTimesPage() {
               <li><strong>STEM OPT 24-Month Extension:</strong> Automatic 180 days of continued employment authorization while Form I-765 is adjudicated (8 CFR § 214.2(f)(11)).</li>
             </ul>
           </div>
+        </div>
+
+        {/* Premium processing FAQ and sources */}
+        <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 space-y-5 mb-16">
+          <h2 className="text-lg font-bold text-white">Premium processing: common questions</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300 leading-relaxed">
+            <div className="space-y-1">
+              <h3 className="font-bold text-white">Calendar days or business days?</h3>
+              <p>Business days. USCIS changed premium processing from 15 calendar days to 15 business days on April 1, 2024, and the 30- and 45-day periods are business days too.</p>
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-bold text-white">What does premium processing cost in 2026?</h3>
+              <p>For Form I-129 (H-1B, O-1, TN and most other classifications) and Form I-140, the fee rose from $2,805 to $2,965 for requests postmarked on or after March 1, 2026. The fee is in addition to the normal filing fees.</p>
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-bold text-white">Does it guarantee approval?</h3>
+              <p>No. USCIS must act within the deadline, but the action can be an approval, a request for evidence or a denial. If USCIS sends an RFE, the clock restarts after your response.</p>
+            </div>
+          </div>
+          <ul className="text-xs text-slate-400 list-disc pl-5 space-y-1">
+            <li><a href="https://uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS: How do I request premium processing?</a></li>
+            <li><a href="https://www.federalregister.gov/documents/2026/01/12/2026-00321/adjustment-to-premium-processing-fees" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">Federal Register: Adjustment to premium processing fees (effective March 1, 2026)</a></li>
+            <li><a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS Case Processing Times tool</a></li>
+          </ul>
+          <p className="text-[11px] text-slate-500">General information, not legal advice. Fees and rules change; confirm on the USCIS site before you file.</p>
         </div>
 
       </div>

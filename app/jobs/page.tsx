@@ -502,7 +502,7 @@ function JobsContent() {
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/jobs/cap-exempt-directory" className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
-              Browse 100+ Cap-Exempt Employers →
+              Browse Cap-Exempt Employers →
             </Link>
             <span className="text-slate-300">•</span>
             <Link href="/jobs/nursing-schedule-a-directory" className="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1">

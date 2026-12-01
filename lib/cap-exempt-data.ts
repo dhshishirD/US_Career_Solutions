@@ -9,7 +9,7 @@ export interface CapExemptEmployer {
   careersUrl: string;
   annualH1BVolume: string;
   topFields: string[];
-  statutoryBasis: 'INA § 214(g)(5)(A) Higher Ed' | 'INA § 214(g)(5)(B) Affiliated Non-Profit' | 'INA § 214(g)(5)(C) Research Org';
+  statutoryBasis: 'INA § 214(g)(5)(A) Higher Ed' | 'INA § 214(g)(5)(A) Affiliated Non-Profit' | 'INA § 214(g)(5)(B) Research Org';
   notes: string;
 }
 
@@ -53,7 +53,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://sjobs.brassring.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=6495&siteid=5226',
     annualH1BVolume: '450+ Petitions/yr',
     topFields: ['Clinical Research', 'Bioinformatics', 'Registered Nursing', 'Translational Medicine'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Major medical research hospital. High green card transition rate for research fellows.'
   },
   {
@@ -81,7 +81,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.lbl.gov/',
     annualH1BVolume: '220+ Petitions/yr',
     topFields: ['Supercomputing', 'Clean Energy Storage', 'Genomics & JGI', 'Materials Science'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'DOE National Laboratory managed by the University of California.'
   },
   {
@@ -109,7 +109,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.cityofhope.org/careers',
     annualH1BVolume: '180+ Petitions/yr',
     topFields: ['Immunotherapy', 'Hematology', 'Clinical Informatics', 'Laboratory Sciences'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'NCI-designated comprehensive cancer center with dedicated international visa sponsorship.'
   },
   {
@@ -123,7 +123,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.scripps.edu/careers/',
     annualH1BVolume: '200+ Petitions/yr',
     topFields: ['Chemical Biology', 'Immunology', 'Drug Discovery', 'Structural Biology'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'World-renowned non-profit biomedical research institute with top H-1B approval metrics.'
   },
   {
@@ -137,7 +137,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.salk.edu/about/careers/',
     annualH1BVolume: '110+ Petitions/yr',
     topFields: ['Neuroscience', 'Plant Biology', 'Gene Expression', 'Cancer Biology'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Independent non-profit research institution established by Jonas Salk.'
   },
   {
@@ -179,7 +179,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.broadinstitute.org/careers',
     annualH1BVolume: '320+ Petitions/yr',
     topFields: ['Genomic Sequencing', 'CRISPR Technology', 'Software Engineering', 'Computational Biology'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Non-profit biomedical genomic institute jointly founded by MIT and Harvard.'
   },
   {
@@ -193,7 +193,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://careers.dana-farber.org/',
     annualH1BVolume: '280+ Petitions/yr',
     topFields: ['Oncology Trials', 'Biostatistics', 'Molecular Genetics', 'Health IT'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Harvard Medical School teaching affiliate with year-round H-1B and EB-2 sponsorship.'
   },
   {
@@ -207,7 +207,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.massgeneralbrigham.org/en/about/careers',
     annualH1BVolume: '550+ Petitions/yr',
     topFields: ['Clinical Medicine', 'Neurobiology', 'Medical AI & Imaging', 'Clinical Informatics'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Largest hospital-based research program in the United States.'
   },
   {
@@ -221,7 +221,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.childrenshospital.org/career-opportunities',
     annualH1BVolume: '190+ Petitions/yr',
     topFields: ['Pediatric Research', 'Gene Therapy', 'Stem Cell Biology', 'Healthcare Data Analytics'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: '#1 ranked pediatric teaching hospital with prominent international physician/scientist program.'
   },
   {
@@ -263,7 +263,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://careers.mskcc.org/',
     annualH1BVolume: '460+ Petitions/yr',
     topFields: ['Computational Oncology', 'Immunology', 'Biostatistics', 'Software Engineering'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'World-renowned cancer institution with exceptional track record in green card sponsorships.'
   },
   {
@@ -305,7 +305,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.bnl.gov/',
     annualH1BVolume: '190+ Petitions/yr',
     topFields: ['Nuclear Physics (RHIC)', 'Synchrotron Light Source (NSLS-II)', 'Quantum Information'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'DOE multipurpose national laboratory located on Long Island.'
   },
   {
@@ -319,7 +319,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.cshl.edu/about-us/careers/',
     annualH1BVolume: '95+ Petitions/yr',
     topFields: ['Genetics & Genomics', 'Neuroscience', 'Plant Biology', 'Bioinformatics'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Historic private non-profit biomedical research institution.'
   },
   {
@@ -347,7 +347,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.mdanderson.org/about-md-anderson/careers.html',
     annualH1BVolume: '580+ Petitions/yr',
     topFields: ['Cancer Immunology', 'Genomics', 'Biostatistics', 'Clinical Operations', 'Nursing'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: '#1 ranked cancer hospital in the world. Extremely active in H-1B and Green Card sponsorships.'
   },
   {
@@ -375,7 +375,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.houstonmethodistcareers.org/',
     annualH1BVolume: '230+ Petitions/yr',
     topFields: ['Cardiovascular Research', 'Translational Medicine', 'Registered Nursing (EB-3)', 'Health IT'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Top ranked hospital network affiliated with Weill Cornell Medicine & Texas A&M.'
   },
   {
@@ -389,7 +389,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.utsouthwestern.edu/',
     annualH1BVolume: '360+ Petitions/yr',
     topFields: ['Molecular Biology', 'Biomedical Imaging', 'Clinical Trials', 'Neuroscience'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Prominent medical center with 6 Nobel laureates in faculty history.'
   },
   {
@@ -417,7 +417,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.anl.gov/careers',
     annualH1BVolume: '260+ Petitions/yr',
     topFields: ['Exascale Supercomputing (Aurora)', 'Battery Science', 'Advanced Photon Source', 'AI'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'DOE multidisciplinary lab operated by UChicago Argonne LLC.'
   },
   {
@@ -431,7 +431,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.fnal.gov/',
     annualH1BVolume: '140+ Petitions/yr',
     topFields: ['Particle Physics', 'Neutrino Research (DUNE)', 'Quantum Computing', 'Cryogenics'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'America\'s premier particle physics and accelerator laboratory.'
   },
   {
@@ -487,7 +487,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.fredhutch.org/en/careers.html',
     annualH1BVolume: '210+ Petitions/yr',
     topFields: ['Immunotherapy', 'Viral Oncology', 'Computational Biology', 'Vaccine Development'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Independent non-profit research institution pioneering bone marrow transplantation.'
   },
   {
@@ -501,7 +501,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.pnnl.gov/careers',
     annualH1BVolume: '180+ Petitions/yr',
     topFields: ['Power Grid Cybersecurity', 'Atmospheric Science', 'Nuclear Chemistry', 'Data Analytics'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'DOE national lab managed by Battelle Memorial Institute.'
   },
   {
@@ -515,7 +515,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://alleninstitute.org/careers/',
     annualH1BVolume: '90+ Petitions/yr',
     topFields: ['Allen Institute for AI (AI2)', 'Brain Mapping', 'Cell Biology', 'Open Science Tools'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Founded by Paul G. Allen. Home to the Allen Institute for Artificial Intelligence (AI2).'
   },
   {
@@ -557,7 +557,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.hhmi.org/careers',
     annualH1BVolume: '130+ Petitions/yr',
     topFields: ['Neuroscience', 'Optical Microscopy', 'Structural Biology', 'Biomedical Computation'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'Leading non-profit medical research organization and research philanthropy.'
   },
   {
@@ -599,7 +599,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.join.pitt.edu/',
     annualH1BVolume: '510+ Petitions/yr',
     topFields: ['Transplantation Immunology', 'Pharmacology', 'Biomedical Informatics', 'Nursing'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'Massive healthcare enterprise (UPMC) partnering with the University of Pittsburgh.'
   },
   {
@@ -641,7 +641,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://www.rti.org/careers',
     annualH1BVolume: '140+ Petitions/yr',
     topFields: ['Global Health Solutions', 'Environmental Engineering', 'Statistical Analysis', 'Survey Research'],
-    statutoryBasis: 'INA § 214(g)(5)(C) Research Org',
+    statutoryBasis: 'INA § 214(g)(5)(B) Research Org',
     notes: 'One of the world\'s leading non-profit research institutes with 6,000+ staff.'
   },
   {
@@ -683,7 +683,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.mayoclinic.org/',
     annualH1BVolume: '780+ Petitions/yr',
     topFields: ['Clinical Specialties', 'Artificial Intelligence in Medicine', 'Genomics', 'Registered Nursing (EB-3)'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: '#1 hospital in the nation. Operates one of the largest cap-exempt visa programs in the US.'
   },
   {
@@ -711,7 +711,7 @@ export const CAP_EXEMPT_EMPLOYERS: CapExemptEmployer[] = [
     careersUrl: 'https://jobs.clevelandclinic.org/',
     annualH1BVolume: '620+ Petitions/yr',
     topFields: ['Cardiology & Thoracic Surgery', 'Genomic Medicine', 'Clinical Data Analytics', 'Nursing'],
-    statutoryBasis: 'INA § 214(g)(5)(B) Affiliated Non-Profit',
+    statutoryBasis: 'INA § 214(g)(5)(A) Affiliated Non-Profit',
     notes: 'World-renowned medical center with dedicated foreign medical graduate sponsorship.'
   },
   {
