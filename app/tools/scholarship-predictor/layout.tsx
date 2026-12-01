@@ -4,19 +4,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.uscareersolutions.online/tools/scholarship-predictor",
   },
-  title: 'USA University 100% Scholarship Predictor & Professor Pitch AI [2026 Free Tool]',
-  description: 'Calculate your probability for a 100% tuition waiver plus $2,400–$3,500/month Graduate Assistantship (GRA/TA), and generate high-reply cold outreach emails to US faculty.',
+  title: 'USA Scholarship & Assistantship Predictor + Professor Email Tool [2026]',
+  description: 'Estimate how competitive your profile is for graduate assistantship funding (GRA/TA, with tuition waiver and stipend that vary by university) and draft a short outreach email to US faculty.',
   openGraph: {
-    title: 'USA University 100% Scholarship Predictor & Professor Pitch AI [2026 Free Tool]',
-    description: 'Calculate your probability for a 100% tuition waiver plus $2,400–$3,500/month Graduate Assistantship (GRA/TA), and generate high-reply cold outreach emails to US faculty.',
+    title: 'USA Scholarship & Assistantship Predictor + Professor Email Tool [2026]',
+    description: 'Estimate how competitive your profile is for graduate assistantship funding (GRA/TA, with tuition waiver and stipend that vary by university) and draft a short outreach email to US faculty.',
     url: 'https://www.uscareersolutions.online/tools/scholarship-predictor',
     siteName: 'US Career Solutions',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'USA University 100% Scholarship Predictor & Professor Pitch AI [2026 Free Tool]',
-    description: 'Calculate your probability for a 100% tuition waiver plus $2,400–$3,500/month Graduate Assistantship (GRA/TA), and generate high-reply cold outreach emails to US faculty.',
+    title: 'USA Scholarship & Assistantship Predictor + Professor Email Tool [2026]',
+    description: 'Estimate how competitive your profile is for graduate assistantship funding (GRA/TA, with tuition waiver and stipend that vary by university) and draft a short outreach email to US faculty.',
   },
 };
 

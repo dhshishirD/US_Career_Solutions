@@ -103,7 +103,7 @@ export default function HomePage() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl shadow-lg shadow-blue-500/20 transition-all hover:scale-[1.02]"
           >
             <Sparkles className="w-5 h-5 text-blue-200" />
-            <span>Browse 100+ Verified Jobs (5 Free / Mo)</span>
+            <span>Browse 40+ Verified Jobs (5 Free / Mo)</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
@@ -674,7 +674,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Full access to 100+ verified listings</span>
+                  <span>Full access to 40+ verified listings</span>
                 </li>
               </ul>
             </div>

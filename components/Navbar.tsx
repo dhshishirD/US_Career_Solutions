@@ -251,7 +251,7 @@ export default function Navbar() {
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-blue-900 group-hover:text-blue-700 flex items-center gap-1">
-                          <span className="truncate">Browse 100+ Jobs</span>
+                          <span className="truncate">Browse 40+ Jobs</span>
                           <ArrowRight className="w-3 h-3 text-blue-600" />
                         </div>
                         <div className="text-[11px] text-blue-600 line-clamp-1 mt-0.5">Direct 1-click ATS applications</div>
@@ -694,7 +694,7 @@ export default function Navbar() {
                 US Remote Hub (W-8BEN 0% Tax)
               </Link>
               <Link href="/jobs" onClick={closeAll} className="block py-2 text-sm font-bold text-blue-600">
-                Browse All 100+ Live Jobs →
+                Browse All 40+ Live Jobs →
               </Link>
             </div>
           </div>

@@ -193,7 +193,7 @@ Best regards,
               <label className="block text-xs font-bold text-slate-700 mb-2">Target Degree Level:</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'phd', label: 'PhD / Doctorate (99% Funded)' },
+                  { id: 'phd', label: 'PhD / Doctorate (most often funded)' },
                   { id: 'ms', label: 'Master\'s MS (High GRA/GTA)' },
                   { id: 'bs', label: 'Undergrad BS (Need-Blind)' },
                 ].map((d) => (
@@ -456,7 +456,7 @@ Best regards,
               1. 100% Tuition Waivers via GRA/GTA
             </h3>
             <p className="text-slate-600 leading-relaxed">
-              When appointed as a Graduate Assistant, US universities waive 100% of out-of-state tuition fees and pay a bi-weekly living salary (\$2,200 to \$3,800/month), fully funding your graduate degree and living expenses.
+              Many US universities fund graduate assistants with a tuition waiver (full or partial) and a regular stipend. Amounts vary widely by university, program and year, and funding is not guaranteed, so check each department's own funding page.
             </p>
           </div>
 

@@ -285,6 +285,8 @@ export const MASTER_GUIDES: GuideArticle[] = [
       <p>After finishing a degree, F-1 students can apply for up to 12 months of post-completion OPT. Graduates with a degree on the DHS STEM Designated Degree Program list may apply for a further 24-month STEM OPT extension, for a total of up to 36 months. The STEM extension requires an employer enrolled in E-Verify and a completed Form I-983 training plan. Your DSO recommends OPT and STEM OPT in SEVIS, and USCIS decides the work permit.</p>
       <p>Note also that the well-known NSF Graduate Research Fellowship is for US citizens, nationals and permanent residents, so international students should look at university assistantships and other funding instead.</p>
 
+      <p>To compare funding by university, browse our <a href="/scholarships">graduate funding and scholarship hub</a>, which links to each university's own funding pages. Always check the department's page for the current deadline and funding policy.</p>
+
       <h2 id="common-mistakes">8. Common mistakes</h2>
       <ul>
         <li>Applying after the department's funding deadline.</li>
@@ -303,6 +305,9 @@ export const MASTER_GUIDES: GuideArticle[] = [
       </ul>
     `,
     faqs: [
+      { question: 'What does "fully funded" mean for a graduate program?', answer: 'It usually means the program covers tuition (or a tuition waiver) and pays a stipend for a stated period, often through an assistantship or fellowship. The exact meaning differs by university, so ask the department what is covered, for how many years, and whether it is guaranteed in writing.' },
+      { question: 'What is tuition remission?', answer: 'Tuition remission, also called a tuition waiver, means the university does not charge you all or part of your tuition as part of your assistantship or fellowship. Your offer letter states how much is covered. Fees and health insurance may be charged separately.' },
+      { question: 'Is an assistantship the same as a scholarship?', answer: 'No. An assistantship is a paid part-time job with duties, usually about 20 hours a week. A scholarship is an award that does not require work. Some students receive both.' },
       { question: 'Can international students get a graduate assistantship in the USA?', answer: 'Yes. Many universities award assistantships to international students, most often in research-based PhD programs. Funding depends on the program and its budget, and it is not guaranteed.' },
       { question: 'How many hours can an F-1 student work on an assistantship?', answer: 'On-campus work, including assistantships, is limited to 20 hours per week while school is in session, and full time during official breaks, according to ICE.' },
       { question: 'Does an assistantship always cover full tuition?', answer: 'No. Some offers cover full tuition, some cover part, and some include only a stipend. The offer letter states exactly what is covered.' },
@@ -1810,7 +1815,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
       <div class="p-5 bg-gradient-to-r from-blue-950/40 to-slate-900 border border-blue-500/30 rounded-2xl my-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="text-blue-400 font-bold text-sm">Need Cap-Exempt employers with immediate Green Card policies?</div>
-          <div class="text-xs text-slate-400">Explore 100+ universities and research labs with zero H-1B lottery risk.</div>
+          <div class="text-xs text-slate-400">Explore 50+ universities and research labs with zero H-1B lottery risk.</div>
         </div>
         <a href="/guides/top-cap-exempt-h1b-sponsors-list-2026" class="inline-flex items-center gap-1 text-xs font-bold px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white shrink-0 transition-colors shadow-sm">
           View Top Cap-Exempt Sponsors →
@@ -2173,7 +2178,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
       <div class="p-5 bg-gradient-to-r from-blue-950/40 to-slate-900 border border-blue-500/30 rounded-2xl my-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="text-blue-400 font-bold text-sm">Need Cap-Exempt employers with immediate Green Card policies?</div>
-          <div class="text-xs text-slate-400">Explore 100+ universities and research labs with zero H-1B lottery risk.</div>
+          <div class="text-xs text-slate-400">Explore 50+ universities and research labs with zero H-1B lottery risk.</div>
         </div>
         <a href="/guides/top-cap-exempt-h1b-sponsors-list-2026" class="inline-flex items-center gap-1 text-xs font-bold px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white shrink-0 transition-colors shadow-sm">
           View Top Cap-Exempt Sponsors →
