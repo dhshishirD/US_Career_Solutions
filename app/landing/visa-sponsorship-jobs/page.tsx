@@ -152,7 +152,7 @@ export default function VisaSponsorshipJobsLandingPage() {
         <h2 className="text-base font-bold text-slate-900 mb-2">Official sources behind this page</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li>
-            Cap-exempt H-1B employers: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">8 CFR 214.2(h)(8)(iii)(F)</a>
+            Cap-exempt H-1B employers: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">8 CFR 214.2(h)(8)(ii)(F)</a>
           </li>
           <li>
             Schedule A (nurses and physical therapists): <a href="https://www.uscis.gov/policy-manual/volume-6-part-e-chapter-7" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS Policy Manual, Vol. 6, Part E, Ch. 7</a>

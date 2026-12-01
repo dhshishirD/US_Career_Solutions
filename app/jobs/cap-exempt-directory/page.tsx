@@ -104,10 +104,10 @@ Sincerely,
           USCIS INA § 214(g)(5) Statutory Database
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          100+ Cap-Exempt H-1B Employers & University Directory
+          {CAP_EXEMPT_EMPLOYERS.length} Cap-Exempt H-1B Employers & University Directory
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Bypass the annual 85,000 H-1B lottery cap. Explore accredited U.S. universities, non-profit research institutes, and hospital networks offering <strong>year-round H-1B visa filings with 99% approval rates</strong>.
+          Bypass the annual 85,000 H-1B lottery cap. Explore accredited U.S. universities, non-profit research institutes, and hospital networks that can file <strong>H-1B petitions year-round, with no lottery registration</strong>. This is a curated starting list, not a complete or guaranteed list of sponsors.
         </p>
       </div>
 
@@ -124,10 +124,10 @@ Sincerely,
           </div>
           <div className="space-y-1.5">
             <div className="text-blue-400 font-bold flex items-center gap-1.5">
-              <span>⚡</span> 15-Day Premium Processing
+              <span>⚡</span> 15-Business-Day Premium Processing
             </div>
             <p className="text-slate-300 text-xs leading-relaxed">
-              Employers can file Form I-907 for guaranteed 15 calendar day USCIS adjudication, enabling rapid onboarding for expiring F-1 OPT candidates.
+              Employers can pay for premium processing (Form I-907), which commits USCIS to act on most H-1B petitions within 15 business days. This can help onboard candidates whose F-1 OPT is about to expire.
             </p>
           </div>
           <div className="space-y-1.5">
@@ -210,7 +210,7 @@ Sincerely,
 
       {/* Directory Results Counter */}
       <div className="flex items-center justify-between text-xs text-slate-500 mb-4 px-1">
-        <span>Showing <strong>{filtered.length}</strong> verified Cap-Exempt institutions</span>
+        <span>Showing <strong>{filtered.length}</strong> curated Cap-Exempt institutions</span>
         <span>Statutory Authority: <strong>8 CFR § 214.2(h)(8)</strong></span>
       </div>
 
@@ -300,6 +300,23 @@ Sincerely,
           </button>
         </div>
       )}
+
+      {/* How this list works + sources */}
+      <div className="mt-12 max-w-3xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-3">
+        <h2 className="text-base font-bold text-slate-900">Who counts as cap-exempt, and how to use this list</h2>
+        <p>
+          Under INA § 214(g)(5), H-1B petitions are exempt from the annual cap for people employed at institutions of higher education, nonprofits related to or affiliated with them, nonprofit research organizations and governmental research organizations. Hospitals and national laboratories on this list qualify only when they meet one of those tests, for example through a formal affiliation with a university. Always confirm with the employer&apos;s international office or immigration counsel.
+        </p>
+        <p>
+          Being on this list does not mean an employer has an open job or will sponsor you. Use the careers link on each card, then ask the hiring team about H-1B sponsorship before you apply.
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Statutory categories: <a href="https://nafsa.org/professional-resources/browse-by-interest/uscis-memo-h-1b-cap-exemption-under-ac21" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">NAFSA summary of the USCIS cap-exemption guidance (AC21)</a></li>
+          <li>Premium processing times: <a href="https://www.uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS: How do I request premium processing?</a></li>
+          <li>Regulation: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">8 CFR 214.2(h)(8)(ii)(F)</a></li>
+        </ul>
+        <p className="text-slate-500">General information, not legal advice. Employer details can change; check each employer&apos;s own site.</p>
+      </div>
 
       {/* Outreach Pitch Copy Tool */}
       <div className="mt-12 bg-slate-900 text-white rounded-2xl p-8 shadow-lg space-y-4">

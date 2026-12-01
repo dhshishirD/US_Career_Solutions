@@ -193,7 +193,7 @@ export default function HomePage() {
                 Cap-Exempt H-1B Directory
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                File Form I-129 year-round with 100+ accredited U.S. universities, academic research hospitals, and federally funded scientific centers without lottery caps.
+                File Form I-129 year-round with accredited U.S. universities, academic research hospitals, and federally funded scientific centers without lottery caps.
               </p>
               <div className="pt-2 space-y-1.5 text-xs text-slate-700">
                 <div className="flex items-center gap-1.5 font-bold">

@@ -49,7 +49,7 @@ const TOOLS = [
     description: 'Track official adjudication times across Texas (SRC), Nebraska (LIN), California (WAC), and Vermont (EAC) service centers for H-1B, O-1, EB-2, and OPT.',
     icon: Clock,
     iconBg: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    features: ['Texas vs. Nebraska Benchmarks', '15-Day Premium Clock Estimator', 'Automatic 180/240 Day Extension Rules', 'Outside Normal Processing e-Request Guide']
+    features: ['Texas vs. Nebraska Benchmarks', '15-Business-Day Premium Clock Guide', 'Automatic 180/240 Day Extension Rules', 'Outside Normal Processing e-Request Guide']
   },
   {
     title: 'J-1 Visa 2-Year Rule (212e) Waiver Advisor',
