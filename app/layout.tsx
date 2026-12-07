@@ -3,6 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AdSlot from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uscareersolutions.online"),
@@ -109,6 +110,7 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
+        <AdSlot />
         <Footer />
         <GoogleAnalytics gaId="G-NF718ZBKTR" />
       </body>
