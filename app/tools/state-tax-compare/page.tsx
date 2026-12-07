@@ -105,7 +105,7 @@ export default function StateTaxComparePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema) }}
@@ -113,45 +113,45 @@ export default function StateTaxComparePage() {
 
       <div className="max-w-6xl mx-auto">
         {/* Navigation */}
-        <nav className="flex items-center gap-2 text-sm text-slate-400 mb-8 font-medium">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 font-medium">
+          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/jobs" className="hover:text-white transition-colors">Jobs</Link>
+          <Link href="/jobs" className="hover:text-slate-900 transition-colors">Jobs</Link>
           <span>/</span>
-          <Link href="/jobs/states" className="hover:text-white transition-colors">States</Link>
+          <Link href="/jobs/states" className="hover:text-slate-900 transition-colors">States</Link>
           <span>/</span>
-          <span className="text-blue-400">State Tax & Relocation Comparison</span>
+          <span className="text-blue-600">State Tax & Relocation Comparison</span>
         </nav>
 
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-sm font-semibold mb-6">
             <ArrowLeftRight className="w-4 h-4" />
             <span>Interactive US Relocation & Tax Simulator</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 mb-4">
             US State Tax & Take-Home <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
               Salary Comparison Tool
             </span>
           </h1>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Compare actual net take-home pay, state tax rates (e.g. 0% in Texas vs 13.3% in California), median rent, and enterprise H-1B sponsors side-by-side.
           </p>
         </div>
 
         {/* Controls Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-10 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-10 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
             {/* State A Select */}
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                 State A (Base Location)
               </label>
               <select
                 value={stateACode}
                 onChange={(e) => setStateACode(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold focus:outline-none focus:border-blue-500 transition-colors"
               >
                 {statesList.map(s => (
                   <option key={s.slug} value={s.slug}>
@@ -163,13 +163,13 @@ export default function StateTaxComparePage() {
 
             {/* State B Select */}
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                 State B (Comparison Location)
               </label>
               <select
                 value={stateBCode}
                 onChange={(e) => setStateBCode(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-bold focus:outline-none focus:border-blue-500 transition-colors"
               >
                 {statesList.map(s => (
                   <option key={s.slug} value={s.slug}>
@@ -181,7 +181,7 @@ export default function StateTaxComparePage() {
 
             {/* Annual Salary Input */}
             <div>
-              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                 Annual Gross Salary ($ USD)
               </label>
               <div className="relative">
@@ -193,7 +193,7 @@ export default function StateTaxComparePage() {
                   max="1000000"
                   value={salaryInput}
                   onChange={(e) => setSalaryInput(Number(e.target.value) || 0)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-4 py-3 text-white font-bold focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-4 py-3 text-slate-900 font-bold focus:outline-none focus:border-blue-500 transition-colors"
                 />
               </div>
             </div>
@@ -203,13 +203,13 @@ export default function StateTaxComparePage() {
         {/* Comparison Result Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           {/* Card State A */}
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
             <div className="flex justify-between items-start mb-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-800 text-slate-300">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-600">
                   {stateA.code}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white mt-2">{stateA.name}</h2>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">{stateA.name}</h2>
               </div>
               <span 
                 className="text-xs font-bold px-3 py-1 rounded-full border"
@@ -219,9 +219,9 @@ export default function StateTaxComparePage() {
               </span>
             </div>
 
-            <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 mb-6">
-              <span className="text-xs text-slate-400 font-medium block">Net Annual Take-Home</span>
-              <span className="text-3xl sm:text-4xl font-black text-emerald-400">
+            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
+              <span className="text-xs text-slate-500 font-medium block">Net Annual Take-Home</span>
+              <span className="text-3xl sm:text-4xl font-black text-emerald-700">
                 ${Math.round(comparison.netA).toLocaleString()}
               </span>
               <span className="text-xs text-slate-500 block mt-1">
@@ -230,32 +230,32 @@ export default function StateTaxComparePage() {
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Estimated State Income Tax</span>
-                <span className="font-bold text-rose-400">
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Estimated State Income Tax</span>
+                <span className="font-bold text-rose-600">
                   {comparison.taxA === 0 ? '$0 (Exempt)' : `-$${Math.round(comparison.taxA).toLocaleString()}`}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Federal Tax + FICA</span>
-                <span className="font-bold text-slate-300">
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Federal Tax + FICA</span>
+                <span className="font-bold text-slate-600">
                   -${Math.round(comparison.fedTax + comparison.ficaTax).toLocaleString()}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Median Monthly Rent</span>
-                <span className="font-bold text-white">{stateA.stats.medianRent}</span>
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Median Monthly Rent</span>
+                <span className="font-bold text-slate-900">{stateA.stats.medianRent}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-slate-400">Top Tech Hub</span>
-                <span className="font-bold text-blue-400">{stateA.keyHubs[0]}</span>
+                <span className="text-slate-500">Top Tech Hub</span>
+                <span className="font-bold text-blue-600">{stateA.keyHubs[0]}</span>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800">
+            <div className="mt-6 pt-4 border-t border-slate-200">
               <Link 
                 href={`/jobs/states/${stateA.slug}`}
-                className="text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
               >
                 <span>View Full {stateA.name} Visa Guide</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -264,13 +264,13 @@ export default function StateTaxComparePage() {
           </div>
 
           {/* Card State B */}
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
             <div className="flex justify-between items-start mb-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-800 text-slate-300">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-600">
                   {stateB.code}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white mt-2">{stateB.name}</h2>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">{stateB.name}</h2>
               </div>
               <span 
                 className="text-xs font-bold px-3 py-1 rounded-full border"
@@ -280,9 +280,9 @@ export default function StateTaxComparePage() {
               </span>
             </div>
 
-            <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 mb-6">
-              <span className="text-xs text-slate-400 font-medium block">Net Annual Take-Home</span>
-              <span className="text-3xl sm:text-4xl font-black text-emerald-400">
+            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
+              <span className="text-xs text-slate-500 font-medium block">Net Annual Take-Home</span>
+              <span className="text-3xl sm:text-4xl font-black text-emerald-700">
                 ${Math.round(comparison.netB).toLocaleString()}
               </span>
               <span className="text-xs text-slate-500 block mt-1">
@@ -291,32 +291,32 @@ export default function StateTaxComparePage() {
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Estimated State Income Tax</span>
-                <span className="font-bold text-rose-400">
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Estimated State Income Tax</span>
+                <span className="font-bold text-rose-600">
                   {comparison.taxB === 0 ? '$0 (Exempt)' : `-$${Math.round(comparison.taxB).toLocaleString()}`}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Federal Tax + FICA</span>
-                <span className="font-bold text-slate-300">
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Federal Tax + FICA</span>
+                <span className="font-bold text-slate-600">
                   -${Math.round(comparison.fedTax + comparison.ficaTax).toLocaleString()}
                 </span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-800">
-                <span className="text-slate-400">Median Monthly Rent</span>
-                <span className="font-bold text-white">{stateB.stats.medianRent}</span>
+              <div className="flex justify-between py-2 border-b border-slate-200">
+                <span className="text-slate-500">Median Monthly Rent</span>
+                <span className="font-bold text-slate-900">{stateB.stats.medianRent}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-slate-400">Top Tech Hub</span>
-                <span className="font-bold text-blue-400">{stateB.keyHubs[0]}</span>
+                <span className="text-slate-500">Top Tech Hub</span>
+                <span className="font-bold text-blue-600">{stateB.keyHubs[0]}</span>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800">
+            <div className="mt-6 pt-4 border-t border-slate-200">
               <Link 
                 href={`/jobs/states/${stateB.slug}`}
-                className="text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
               >
                 <span>View Full {stateB.name} Visa Guide</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -328,24 +328,24 @@ export default function StateTaxComparePage() {
         {/* Key Takeaway Verdict Box */}
         <div className="bg-gradient-to-r from-blue-900/30 via-indigo-900/30 to-purple-900/30 border border-blue-500/30 rounded-3xl p-8 mb-12 shadow-xl">
           <div className="flex items-start gap-4">
-            <div className="p-3 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex-shrink-0">
+            <div className="p-3 rounded-2xl bg-blue-500/20 text-blue-600 border border-blue-500/30 flex-shrink-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white mb-2">Relocation Financial Verdict</h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                On a <strong className="text-white">${salaryInput.toLocaleString()}</strong> salary, moving from <strong className="text-blue-400">{stateA.name}</strong> to <strong className="text-emerald-400">{stateB.name}</strong> results in:
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Relocation Financial Verdict</h3>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                On a <strong className="text-slate-900">${salaryInput.toLocaleString()}</strong> salary, moving from <strong className="text-blue-600">{stateA.name}</strong> to <strong className="text-emerald-700">{stateB.name}</strong> results in:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <div>
-                  <span className="text-xs text-slate-400 block font-medium">Net Take-Home Difference</span>
-                  <span className={`text-lg font-bold ${comparison.netDifference >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  <span className="text-xs text-slate-500 block font-medium">Net Take-Home Difference</span>
+                  <span className={`text-lg font-bold ${comparison.netDifference >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
                     {comparison.netDifference >= 0 ? `+ $${Math.round(comparison.netDifference).toLocaleString()} / year in ${stateB.name}` : `- $${Math.round(Math.abs(comparison.netDifference)).toLocaleString()} / year in ${stateB.name}`}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-slate-400 block font-medium">Annual Rent Savings</span>
-                  <span className={`text-lg font-bold ${comparison.rentDifferenceAnnual <= 0 ? 'text-emerald-400' : 'text-slate-300'}`}>
+                  <span className="text-xs text-slate-500 block font-medium">Annual Rent Savings</span>
+                  <span className={`text-lg font-bold ${comparison.rentDifferenceAnnual <= 0 ? 'text-emerald-700' : 'text-slate-600'}`}>
                     {comparison.rentDifferenceAnnual < 0 ? `Save $${Math.round(Math.abs(comparison.rentDifferenceAnnual)).toLocaleString()} / yr in ${stateB.name}` : `+$${Math.round(comparison.rentDifferenceAnnual).toLocaleString()} / yr higher rent in ${stateB.name}`}
                   </span>
                 </div>

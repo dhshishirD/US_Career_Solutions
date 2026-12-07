@@ -263,9 +263,9 @@ export default async function StateDetailPage({ params }: Props) {
                   <th className="px-6 py-4">Green Card Policy</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200">
                 {state.topSponsors.map((sponsor, idx) => (
-                  <tr key={idx} className="hover:bg-slate-850/50 transition-colors">
+                  <tr key={idx} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4 font-bold text-slate-900">{sponsor.name}</td>
                     <td className="px-6 py-4 text-slate-500">{sponsor.industry}</td>
                     <td className="px-6 py-4 font-semibold text-purple-600">{sponsor.h1bApprovals}</td>

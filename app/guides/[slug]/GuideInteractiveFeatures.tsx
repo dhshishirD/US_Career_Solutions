@@ -161,14 +161,14 @@ export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }
       )}
 
       {/* 4. Interactive Feedback & Telegram Community Box */}
-      <div className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 my-10 border border-indigo-900/50 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-slate-50 text-slate-900 rounded-2xl p-6 sm:p-8 my-10 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider mb-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
             Verified Intelligence Hub
           </div>
-          <h4 className="text-xl font-black text-white mb-2">
-            Never Miss Cap-Exempt & Scholarship Drops
+          <h4 className="text-xl font-bold text-slate-900 mb-2">
+            Never Miss Cap-Exempt &amp; Scholarship Drops
           </h4>
           <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed">
             Join over 2,000+ international professionals receiving daily verified US visa openings and full tuition funding alerts directly on Telegram.

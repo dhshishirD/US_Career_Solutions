@@ -157,7 +157,7 @@ export default function SalaryTaxCalculatorPage() {
             onClick={() => setCalcMode(tab.id as any)}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               calcMode === tab.id
-                ? 'bg-slate-900 text-white shadow-md ring-2 ring-blue-600/20'
+                ? 'bg-white text-slate-900 shadow-md ring-2 ring-blue-600/20'
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
@@ -191,7 +191,7 @@ export default function SalaryTaxCalculatorPage() {
                   onChange={(e) => setHourlyRate(Number(e.target.value))}
                   className="w-full accent-blue-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
                   <span>$15/hr (Entry Remote)</span>
                   <span>$50/hr (Mid Senior)</span>
                   <span>$150/hr (Staff/Architect)</span>
@@ -245,7 +245,7 @@ export default function SalaryTaxCalculatorPage() {
                   onChange={(e) => setAnnualSalary(Number(e.target.value))}
                   className="w-full accent-blue-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
                   <span>$40k (Entry)</span>
                   <span>$120k (Prevailing L2)</span>
                   <span>$250k+ (Staff Lead)</span>
@@ -336,30 +336,30 @@ export default function SalaryTaxCalculatorPage() {
         <div className="lg:col-span-6 space-y-5">
           
           {/* Main Take-Home Card */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-700">
+          <div className="bg-gradient-to-br from-white via-slate-800 to-blue-50 rounded-2xl p-6 sm:p-8 text-slate-900 shadow-xl border border-slate-200">
             <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-emerald-400 text-slate-950 tracking-wider">
               ★ Estimated Net Take-Home Pay
             </span>
 
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-3xl sm:text-5xl font-black text-emerald-400">
+              <span className="text-3xl sm:text-5xl font-black text-emerald-700">
                 ${Math.round(calculations.netMonthly).toLocaleString()}
               </span>
-              <span className="text-xs sm:text-sm text-slate-400 font-semibold">/ month net cash</span>
+              <span className="text-xs sm:text-sm text-slate-500 font-semibold">/ month net cash</span>
             </div>
 
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               Annual Net Earnings: <strong>${Math.round(calculations.netAnnual).toLocaleString()} USD</strong>
             </p>
 
-            <div className="mt-6 pt-6 border-t border-slate-700/80 grid grid-cols-2 gap-4 text-xs">
+            <div className="mt-6 pt-6 border-t border-slate-200 grid grid-cols-2 gap-4 text-xs">
               <div>
-                <span className="text-slate-400">Gross Monthly:</span>
-                <p className="font-bold text-white text-sm">${Math.round(calculations.grossMonthly).toLocaleString()}</p>
+                <span className="text-slate-500">Gross Monthly:</span>
+                <p className="font-bold text-slate-900 text-sm">${Math.round(calculations.grossMonthly).toLocaleString()}</p>
               </div>
               <div>
-                <span className="text-slate-400">Effective Tax Rate:</span>
-                <p className="font-bold text-amber-400 text-sm">{calculations.effectiveTaxRate.toFixed(1)}%</p>
+                <span className="text-slate-500">Effective Tax Rate:</span>
+                <p className="font-bold text-amber-700 text-sm">{calculations.effectiveTaxRate.toFixed(1)}%</p>
               </div>
             </div>
           </div>

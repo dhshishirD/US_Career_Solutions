@@ -790,7 +790,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               onClick={() => setShowUpgradeModal(true)}
               className="px-3.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-sm transition-all flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-white" />
+              <Sparkles className="w-3.5 h-3.5 text-slate-900" />
               <span>Upgrade Package</span>
             </button>
 
@@ -803,7 +803,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
             <button
               onClick={handleLogout}
-              className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl border border-slate-200 transition-colors"
+              className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl border border-slate-200 transition-colors"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -1075,7 +1075,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               {/* Live Search & Filter Bar */}
               <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-2 border-t border-slate-100">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={jobSearchQuery}
@@ -1086,7 +1086,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                   {jobSearchQuery && (
                     <button
                       onClick={() => setJobSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1150,11 +1150,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         </h3>
                         <div className="flex items-center gap-3 mt-1 text-xs text-slate-600 flex-wrap">
                           <span className="font-bold text-slate-800 flex items-center gap-1">
-                            <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                            <Building2 className="w-3.5 h-3.5 text-slate-500" />
                             {job.company}
                           </span>
                           <span className="flex items-center gap-1 text-slate-500">
-                            <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                            <MapPin className="w-3.5 h-3.5 text-slate-500" />
                             {job.location}
                           </span>
                           {job.salaryMin && (
@@ -1182,7 +1182,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                             </span>
                           ))}
                           {job.skills.length > 4 && (
-                            <span className="text-[10px] text-slate-400 font-medium">
+                            <span className="text-[10px] text-slate-500 font-medium">
                               +{job.skills.length - 4} more
                             </span>
                           )}
@@ -1206,7 +1206,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           href={job.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all"
+                          className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all"
                           title="Open Official Job Source"
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -1218,7 +1218,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         onClick={() => handleTargetJobAndTailor(job)}
                         className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-1.5"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-white" />
+                        <Sparkles className="w-3.5 h-3.5 text-slate-900" />
                         <span>Target Job & Auto-Tailor CV</span>
                       </button>
                     </div>
@@ -1227,7 +1227,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
             ) : (
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm space-y-3">
-                <Search className="w-10 h-10 text-slate-300 mx-auto" />
+                <Search className="w-10 h-10 text-slate-600 mx-auto" />
                 <h3 className="text-base font-black text-slate-800">No matching jobs found</h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Try adjusting your search query or selecting a different category filter.
@@ -1284,8 +1284,8 @@ Verified U.S. Equivalency & Institutional Credentials`;
             {/* Target Role & Employer Meta Inputs */}
             <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
               <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <div className="text-xs font-extrabold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-slate-400" />
+                <div className="text-xs font-extrabold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
+                  <Building2 className="w-4 h-4 text-slate-500" />
                   <span>Target Role & Employer Settings</span>
                 </div>
                 <button
@@ -1412,11 +1412,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           onChange={handleReadyCvUpload}
                           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                         />
-                        <Upload className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
+                        <Upload className="w-6 h-6 text-slate-500 mx-auto mb-1.5" />
                         <div className="text-xs font-bold text-slate-700">
                           Upload Ready CV File (.pdf, .docx, .txt)
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[11px] text-slate-500 mt-0.5">
                           {dossier.readyCvFileName ? `Attached: ${dossier.readyCvFileName}` : 'Click or drop your pre-formatted resume file'}
                         </div>
                       </div>
@@ -1427,7 +1427,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           <label className="text-xs font-bold text-slate-700">
                             Ready CV Content / Paste:
                           </label>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-slate-500">
                             {(dossier.readyCvText || '').length} characters
                           </span>
                         </div>
@@ -1509,11 +1509,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           onChange={handleReadyCoverLetterUpload}
                           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                         />
-                        <Upload className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
+                        <Upload className="w-6 h-6 text-slate-500 mx-auto mb-1.5" />
                         <div className="text-xs font-bold text-slate-700">
                           Upload Ready Cover Letter (.pdf, .docx, .txt)
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[11px] text-slate-500 mt-0.5">
                           {dossier.readyCoverLetterFileName ? `Attached: ${dossier.readyCoverLetterFileName}` : 'Click or drop your pre-formatted letter'}
                         </div>
                       </div>
@@ -1524,7 +1524,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           <label className="text-xs font-bold text-slate-700">
                             Ready Cover Letter Content / Paste:
                           </label>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-slate-500">
                             {(dossier.readyCoverLetter || '').length} characters
                           </span>
                         </div>
@@ -1610,11 +1610,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         onChange={handleFileUpload}
                         className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                       />
-                      <Upload className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
+                      <Upload className="w-6 h-6 text-slate-500 mx-auto mb-1.5" />
                       <div className="text-xs font-bold text-slate-700">
                         Upload CV Document (.pdf, .docx, .txt)
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
+                      <div className="text-[11px] text-slate-500 mt-0.5">
                         {dossier.cvFileName ? `Loaded: ${dossier.cvFileName}` : 'Drag & drop or click to browse'}
                       </div>
                     </div>
@@ -1753,18 +1753,18 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-blue-900 via-blue-50 to-slate-50 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full border border-blue-500/30">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-700 px-2.5 py-0.5 rounded-full border border-blue-500/30">
                     Multi-Dimensional CRM Hub
                   </span>
-                  <span className="text-xs text-slate-300 font-medium">Have custom external jobs, emails & contacts?</span>
+                  <span className="text-xs text-slate-600 font-medium">Have custom external jobs, emails & contacts?</span>
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-white">
+                <h3 className="text-base sm:text-lg font-black text-slate-900">
                   Multi-Dimensional Job CRM with Ready Document Submissions
                 </h3>
-                <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
                   Import jobs from LinkedIn or Indeed, log direct recruiter emails, attach pre-formatted CVs & cover letters, and download your full job search pipeline as CSV anytime.
                 </p>
               </div>
@@ -1786,7 +1786,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         <span className="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-blue-50 text-blue-700 border-blue-200">
                           {app.status}
                         </span>
-                        <span className="text-xs text-slate-400 flex items-center gap-1 font-medium">
+                        <span className="text-xs text-slate-500 flex items-center gap-1 font-medium">
                           <Calendar className="w-3 h-3" />
                           {app.appliedDate || 'Dispatched'}
                         </span>
@@ -1819,7 +1819,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                       <div>
                         <h3 className="text-base font-black text-slate-900">{app.jobTitle}</h3>
                         <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5 mt-0.5">
-                          <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                          <Building2 className="w-3.5 h-3.5 text-slate-500" />
                           <span>{app.company}</span>
                         </p>
                       </div>
@@ -1864,11 +1864,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                       </div>
                       <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-center">
                         <div className="text-xs font-bold text-slate-700">2. Recruiter Screen</div>
-                        <div className="text-[10px] text-slate-400">Day 2-4 (Read Beacon)</div>
+                        <div className="text-[10px] text-slate-500">Day 2-4 (Read Beacon)</div>
                       </div>
                       <div className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-center">
                         <div className="text-xs font-bold text-slate-700">3. Interview Loop</div>
-                        <div className="text-[10px] text-slate-400">Day 5-10 (Decision)</div>
+                        <div className="text-[10px] text-slate-500">Day 5-10 (Decision)</div>
                       </div>
                     </div>
                   </div>
@@ -1876,7 +1876,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
             ) : (
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
-                <CheckSquare className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <CheckSquare className="w-12 h-12 text-slate-600 mx-auto mb-3" />
                 <h3 className="text-base font-black text-slate-800">No applications dispatched yet</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                   Browse our verified jobs directory or prepare your CV in the Studio tab to dispatch your first application.
@@ -1909,7 +1909,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                   Every ATS resume scan, tailored cover letter, and cold outreach draft generated across the site.
                 </p>
               </div>
-              <span className="text-xs font-bold text-slate-400">
+              <span className="text-xs font-bold text-slate-500">
                 {savedOutputs.length} Items Archived
               </span>
             </div>
@@ -1923,7 +1923,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
                           {out.type.replace('_', ' ')}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500">
                           {out.createdAt.split('T')[0]}
                         </span>
                       </div>
@@ -1950,7 +1950,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                           deleteSavedOutput(out.id);
                           setSavedOutputs(getSavedOutputs());
                         }}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                        className="p-1.5 text-slate-500 hover:text-rose-600 rounded-lg hover:bg-rose-50"
                         title="Delete"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1961,7 +1961,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
             ) : (
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
-                <FolderOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <FolderOpen className="w-12 h-12 text-slate-600 mx-auto mb-3" />
                 <h3 className="text-base font-black text-slate-800">No saved outputs yet</h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                   When you generate tailored cover letters, ATS resume scans, or cold pitches, they are automatically stored here for your reference.
@@ -2015,7 +2015,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                     <p className="text-xs font-bold text-slate-600">{conn.role} • {conn.organization}</p>
                     {conn.email && (
                       <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                        <Mail className="w-3.5 h-3.5 text-slate-400" />
+                        <Mail className="w-3.5 h-3.5 text-slate-500" />
                         <span>{conn.email}</span>
                       </p>
                     )}
@@ -2039,7 +2039,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         <span>View LinkedIn</span>
                       </a>
                     ) : (
-                      <span className="text-xs text-slate-400 font-medium">Direct Email Contact</span>
+                      <span className="text-xs text-slate-500 font-medium">Direct Email Contact</span>
                     )}
 
                     <button
@@ -2047,7 +2047,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
                         deleteConnection(conn.id);
                         setConnections(getConnections());
                       }}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                      className="p-1.5 text-slate-500 hover:text-rose-600 rounded-lg hover:bg-rose-50"
                       title="Remove"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -2174,7 +2174,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
       {/* Add Connection Modal */}
       {showAddConnModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <h3 className="text-base font-black text-slate-900">
               Add New Professional Contact
@@ -2248,7 +2248,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
       {/* Job Details Modal */}
       {selectedJobForModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -2265,11 +2265,11 @@ Verified U.S. Equivalency & Institutional Credentials`;
                 </h3>
                 <div className="flex items-center gap-3 mt-1 text-xs text-slate-600 flex-wrap">
                   <span className="font-bold text-slate-800 flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                    <Building2 className="w-3.5 h-3.5 text-slate-500" />
                     {selectedJobForModal.company}
                   </span>
                   <span className="flex items-center gap-1 text-slate-500">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
                     {selectedJobForModal.location}
                   </span>
                   {selectedJobForModal.salaryMin && (
@@ -2283,7 +2283,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               <button
                 type="button"
                 onClick={() => setSelectedJobForModal(null)}
-                className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 shrink-0"
+                className="p-2 text-slate-500 hover:text-slate-600 rounded-xl hover:bg-slate-100 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2291,7 +2291,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
             {/* Description */}
             <div className="space-y-1.5">
-              <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">Role Overview</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Role Overview</h4>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 {selectedJobForModal.description}
               </p>
@@ -2300,7 +2300,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
             {/* Requirements */}
             {selectedJobForModal.requirements && selectedJobForModal.requirements.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">Key Qualifications</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Key Qualifications</h4>
                 <ul className="space-y-1.5">
                   {selectedJobForModal.requirements.map((req, i) => (
                     <li key={i} className="text-xs text-slate-700 flex items-start gap-2">
@@ -2315,7 +2315,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
             {/* Skills */}
             {selectedJobForModal.skills && selectedJobForModal.skills.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">Required Technical Skills</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Required Technical Skills</h4>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {selectedJobForModal.skills.map((sk, i) => (
                     <span
@@ -2360,7 +2360,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
       {/* Preview Ready Document Modal */}
       {previewModalDoc && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto animate-in zoom-in-95 duration-200 flex flex-col space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -2371,7 +2371,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
               <button
                 onClick={() => setPreviewModalDoc(null)}
-                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-400"
+                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-500"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2405,7 +2405,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
 
               <button
                 onClick={() => setPreviewModalDoc(null)}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 transition-colors"
               >
                 Close Preview
               </button>
@@ -2434,7 +2434,7 @@ export default function DashboardPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-        <div className="text-xs font-bold text-slate-400">Loading Candidate Dashboard...</div>
+        <div className="text-xs font-bold text-slate-500">Loading Candidate Dashboard...</div>
       </div>
     }>
       <DashboardContent />

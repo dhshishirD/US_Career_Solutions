@@ -165,7 +165,7 @@ export default function TalentPage() {
           
           {/* Search Input */}
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -229,7 +229,7 @@ export default function TalentPage() {
               {/* Details line */}
               <div className="mt-2 flex items-center gap-3 text-xs text-slate-500 font-medium flex-wrap">
                 <span className="flex items-center gap-1">
-                  <Briefcase className="w-3.5 h-3.5 text-slate-400" />
+                  <Briefcase className="w-3.5 h-3.5 text-slate-500" />
                   {pitch.experienceYears}
                 </span>
                 <span>•</span>
@@ -279,7 +279,7 @@ export default function TalentPage() {
                 href={`https://wa.me/8801981505761?text=Hi%20Jobs%20in%20USA%2C%20I%20am%20a%20recruiter%20interested%20in%20connecting%20with%20candidate%20${encodeURIComponent(pitch.anonymousHandle)}%20(${encodeURIComponent(pitch.headline)})`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold bg-slate-900 hover:bg-blue-600 text-white px-3.5 py-2 rounded-lg shadow-sm transition-all"
+                className="inline-flex items-center gap-1 text-xs font-bold bg-white hover:bg-blue-600 text-white px-3.5 py-2 rounded-lg shadow-sm transition-all"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 Request Intro
@@ -292,7 +292,7 @@ export default function TalentPage() {
 
       {/* Modal: Publish Your Candidate Pitch */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-8">
             
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -304,7 +304,7 @@ export default function TalentPage() {
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600"
+                className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-600"
               >
                 <X className="w-5 h-5" />
               </button>

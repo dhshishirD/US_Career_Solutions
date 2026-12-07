@@ -392,15 +392,15 @@ export default function VisaSimulatorPage() {
           <div className="space-y-8">
             
             {/* Summary Top Banner */}
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 text-white relative overflow-hidden border border-slate-700">
+            <div className="bg-slate-50 rounded-2xl p-6 text-slate-900 relative overflow-hidden border border-slate-200">
               <div className="relative z-10">
-                <span className="inline-block bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md mb-2 tracking-wider">
+                <span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded-md mb-2 tracking-wider">
                   ✓ Profile Analysis Complete
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-white">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                   Your Top Recommended US Pathway:
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
                   Based on your educational credentials and industry profile, you have high probability pathways that completely <strong>bypass the annual H-1B lottery cap</strong>.
                 </p>
               </div>

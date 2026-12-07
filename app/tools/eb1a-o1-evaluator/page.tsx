@@ -252,23 +252,23 @@ export default function EB1AO1EvaluatorPage() {
   if (meetsStep1Threshold && finalScore >= 80 && strongCount >= 3) {
     tier = 'exceptional';
     tierBadge = 'Exceptional Profile — High Approval Probability (Top 5% of Field)';
-    tierColor = 'text-emerald-400 border-emerald-500/30';
-    tierBg = 'from-emerald-950/40 via-slate-900 to-slate-900 border-emerald-500/30';
+    tierColor = 'text-emerald-700 border-emerald-500/30';
+    tierBg = 'from-emerald-950/40 via-slate-50 to-slate-50 border-emerald-500/30';
   } else if (meetsStep1Threshold && finalScore >= 60) {
     tier = 'strong';
     tierBadge = 'Competitive Profile — Moderate Approval Probability (Needs Kazarian Polish)';
-    tierColor = 'text-blue-400 border-blue-500/30';
-    tierBg = 'from-blue-950/40 via-slate-900 to-slate-900 border-blue-500/30';
+    tierColor = 'text-blue-600 border-blue-500/30';
+    tierBg = 'from-blue-950/40 via-slate-50 to-slate-50 border-blue-500/30';
   } else if (meetsStep1Threshold) {
     tier = 'borderline';
     tierBadge = 'Borderline Case — High Risk of USCIS Request for Evidence (RFE)';
-    tierColor = 'text-amber-400 border-amber-500/30';
-    tierBg = 'from-amber-950/40 via-slate-900 to-slate-900 border-amber-500/30';
+    tierColor = 'text-amber-700 border-amber-500/30';
+    tierBg = 'from-amber-950/40 via-slate-50 to-slate-50 border-amber-500/30';
   } else {
     tier = 'high_risk';
     tierBadge = 'Deficient Case — Fails 8 CFR 3-Prong Minimum Threshold';
-    tierColor = 'text-rose-400 border-rose-500/30';
-    tierBg = 'from-rose-950/40 via-slate-900 to-slate-900 border-rose-500/30';
+    tierColor = 'text-rose-600 border-rose-500/30';
+    tierBg = 'from-rose-950/40 via-slate-50 to-slate-50 border-rose-500/30';
   }
 
   // Generate Action Memo
@@ -323,40 +323,40 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
   };
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto pb-2">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto pb-2">
+          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/tools" className="hover:text-white transition-colors">Tools</Link>
+          <Link href="/tools" className="hover:text-slate-900 transition-colors">Tools</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-blue-400 font-semibold">EB-1A & O-1A Extraordinary Ability Scorer</span>
+          <span className="text-blue-600 font-semibold">EB-1A & O-1A Extraordinary Ability Scorer</span>
         </nav>
 
         {/* Hero Header */}
         <div className="text-center max-w-4xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-semibold uppercase tracking-wider mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             8 CFR § 204.5(h)(3) & § 214.2(o) Regulatory Diagnostic
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-6">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 mb-6">
             EB-1A & O-1A <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400">Extraordinary Ability Scorer</span>
           </h1>
-          <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-3xl mx-auto">
             Evaluate your profile against the 10 statutory criteria under federal immigration regulations. Audit your Kazarian two-step merits risk, identify RFE vulnerabilities, and generate a 1-click legal action filing memo.
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex border-b border-slate-800 mb-8 overflow-x-auto gap-2 sm:gap-4">
+        <div className="flex border-b border-slate-200 mb-8 overflow-x-auto gap-2 sm:gap-4">
           <button
             onClick={() => setActiveTab('wizard')}
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'wizard'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <Award className="w-4 h-4" />
@@ -366,8 +366,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             onClick={() => setActiveTab('kazarian')}
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'kazarian'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <Scale className="w-4 h-4" />
@@ -377,8 +377,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             onClick={() => setActiveTab('memo')}
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'memo'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -388,8 +388,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             onClick={() => setActiveTab('regulations')}
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'regulations'
-                ? 'border-amber-500 text-amber-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-700'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -405,9 +405,9 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             <div className="lg:col-span-8 space-y-6">
               
               {/* Profile Config Bar */}
-              <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                     Target Visa Classification
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -415,8 +415,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                       onClick={() => setVisaType('eb1a')}
                       className={`p-3 rounded-2xl border text-sm font-bold transition-all ${
                         visaType === 'eb1a'
-                          ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                          : 'bg-slate-800/40 border-slate-700 text-slate-400 hover:text-slate-200'
+                          ? 'bg-amber-500/20 border-amber-500/50 text-amber-700'
+                          : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:text-slate-800'
                       }`}
                     >
                       EB-1A (Green Card)
@@ -425,8 +425,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                       onClick={() => setVisaType('o1a')}
                       className={`p-3 rounded-2xl border text-sm font-bold transition-all ${
                         visaType === 'o1a'
-                          ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                          : 'bg-slate-800/40 border-slate-700 text-slate-400 hover:text-slate-200'
+                          ? 'bg-amber-500/20 border-amber-500/50 text-amber-700'
+                          : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:text-slate-800'
                       }`}
                     >
                       O-1A (Work Visa)
@@ -435,14 +435,14 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                     Field / Critical Domain
                   </label>
                   <select
                     value={fieldDomain}
                     onChange={(e) => setFieldDomain(e.target.value as any)}
                     aria-label="Field or Critical Domain"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="ai_ml">Artificial Intelligence & Machine Learning</option>
                     <option value="biomed">Biomedical Engineering & Health Sciences</option>
@@ -456,11 +456,11 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
               </div>
 
               {/* Auxiliary Impact Modifiers */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <label className="text-xs font-bold text-slate-300">Total Scholarly Citations</label>
-                    <span className="text-xs font-mono font-bold text-amber-400">{citations}+ Citations</span>
+                    <label className="text-xs font-bold text-slate-600">Total Scholarly Citations</label>
+                    <span className="text-xs font-mono font-bold text-amber-700">{citations}+ Citations</span>
                   </div>
                   <input
                     type="range"
@@ -469,15 +469,15 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     step="10"
                     value={citations}
                     onChange={(e) => setCitations(parseInt(e.target.value))}
-                    className="w-full accent-amber-500 bg-slate-800 rounded-lg h-2"
+                    className="w-full accent-amber-500 bg-slate-100 rounded-lg h-2"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">High citations corroborate Criterion #5 (Original Contribution).</p>
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <label className="text-xs font-bold text-slate-300">Independent Testimonial Letters</label>
-                    <span className="text-xs font-mono font-bold text-amber-400">{independentLetters} Letters</span>
+                    <label className="text-xs font-bold text-slate-600">Independent Testimonial Letters</label>
+                    <span className="text-xs font-mono font-bold text-amber-700">{independentLetters} Letters</span>
                   </div>
                   <input
                     type="range"
@@ -486,7 +486,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     step="1"
                     value={independentLetters}
                     onChange={(e) => setIndependentLetters(parseInt(e.target.value))}
-                    className="w-full accent-amber-500 bg-slate-800 rounded-lg h-2"
+                    className="w-full accent-amber-500 bg-slate-100 rounded-lg h-2"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">Disinterested experts who have never worked with you.</p>
                 </div>
@@ -495,12 +495,12 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
               {/* 10 Regulatory Criteria Checklist */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-amber-400" />
+                  <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-amber-700" />
                     The 10 Regulatory Evidentiary Criteria (8 CFR § 204.5(h)(3))
                   </h2>
-                  <span className="text-xs font-mono text-slate-400">
-                    Claimed: <strong className="text-amber-400">{totalClaimedProngs}/10</strong> (Min 3 required)
+                  <span className="text-xs font-mono text-slate-500">
+                    Claimed: <strong className="text-amber-700">{totalClaimedProngs}/10</strong> (Min 3 required)
                   </span>
                 </div>
 
@@ -509,39 +509,39 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   return (
                     <div 
                       key={criterion.id}
-                      className={`bg-slate-900/60 border rounded-3xl p-6 transition-all ${
+                      className={`bg-white border rounded-3xl p-6 transition-all ${
                         currentStatus === 'strong' 
-                          ? 'border-emerald-500/40 bg-slate-900/90' 
+                          ? 'border-emerald-500/40 bg-white' 
                           : currentStatus === 'moderate' 
-                            ? 'border-blue-500/40 bg-slate-900/80' 
+                            ? 'border-blue-500/40 bg-white' 
                             : currentStatus === 'weak'
                               ? 'border-amber-500/30'
-                              : 'border-slate-800'
+                              : 'border-slate-200'
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                         <div>
                           <div className="flex items-center gap-2 mb-1.5">
-                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-400 border border-slate-700">
+                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-amber-700 border border-slate-200">
                               Criterion #{criterion.number}
                             </span>
                             <span className="text-[11px] font-mono text-slate-500">
                               {criterion.cfrCitation}
                             </span>
                           </div>
-                          <h3 className="text-base font-bold text-white">
+                          <h3 className="text-base font-bold text-slate-900">
                             {criterion.title}
                           </h3>
                         </div>
 
                         {/* Status Selectors */}
-                        <div className="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 shrink-0">
+                        <div className="flex items-center gap-1.5 bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shrink-0">
                           <button
                             onClick={() => handleStatusChange(criterion.id, 'strong')}
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'strong' 
                                 ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
-                                : 'text-slate-400 hover:text-slate-200'
+                                : 'text-slate-500 hover:text-slate-800'
                             }`}
                           >
                             Strong
@@ -551,7 +551,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'moderate' 
                                 ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/20' 
-                                : 'text-slate-400 hover:text-slate-200'
+                                : 'text-slate-500 hover:text-slate-800'
                             }`}
                           >
                             Moderate
@@ -560,8 +560,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             onClick={() => handleStatusChange(criterion.id, 'weak')}
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'weak' 
-                                ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/20' 
-                                : 'text-slate-400 hover:text-slate-200'
+                                ? 'bg-amber-500 text-slate-900 shadow-lg shadow-amber-500/20' 
+                                : 'text-slate-500 hover:text-slate-800'
                             }`}
                           >
                             Weak
@@ -570,8 +570,8 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             onClick={() => handleStatusChange(criterion.id, 'none')}
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'none' 
-                                ? 'bg-slate-800 text-slate-300' 
-                                : 'text-slate-500 hover:text-slate-300'
+                                ? 'bg-slate-100 text-slate-600' 
+                                : 'text-slate-500 hover:text-slate-600'
                             }`}
                           >
                             None
@@ -579,16 +579,16 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                         </div>
                       </div>
 
-                      <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                      <p className="text-xs text-slate-500 leading-relaxed mb-4">
                         {criterion.description}
                       </p>
 
-                      <div className="bg-slate-950/60 rounded-2xl p-4 border border-slate-800/80 space-y-2">
-                        <div className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+                        <div className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                           Qualifying Evidence Examples:
                         </div>
-                        <ul className="text-xs text-slate-400 space-y-1 list-disc pl-5">
+                        <ul className="text-xs text-slate-500 space-y-1 list-disc pl-5">
                           {criterion.evidenceExamples.map((ex, idx) => (
                             <li key={idx}>{ex}</li>
                           ))}
@@ -608,7 +608,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 {/* Score Header */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                       Statutory Readiness Score
                     </span>
                     <span className={`text-xs font-bold px-3 py-1 rounded-full border ${tierColor}`}>
@@ -616,14 +616,14 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-5xl font-black text-white">{finalScore}</span>
+                    <span className="text-5xl font-black text-slate-900">{finalScore}</span>
                     <span className="text-slate-500 font-bold text-xl">/ 100</span>
                   </div>
                 </div>
 
                 {/* Status Tier Badge */}
-                <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
-                  <div className="text-xs font-bold text-slate-300 mb-1">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div className="text-xs font-bold text-slate-600 mb-1">
                     Adjudication Assessment
                   </div>
                   <div className={`text-sm font-bold ${tierColor.split(' ')[0]}`}>
@@ -632,16 +632,16 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 </div>
 
                 {/* Kazarian Step Breakdown */}
-                <div className="space-y-3 border-t border-slate-800/80 pt-6">
+                <div className="space-y-3 border-t border-slate-200 pt-6">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400">Step 1 Threshold (3 Prongs):</span>
-                    <span className="font-bold text-white">
+                    <span className="text-slate-500">Step 1 Threshold (3 Prongs):</span>
+                    <span className="font-bold text-slate-900">
                       {totalClaimedProngs >= 3 ? (
-                        <span className="text-emerald-400 flex items-center gap-1">
+                        <span className="text-emerald-700 flex items-center gap-1">
                           <Check className="w-3.5 h-3.5" /> Met ({totalClaimedProngs}/3)
                         </span>
                       ) : (
-                        <span className="text-rose-400 flex items-center gap-1">
+                        <span className="text-rose-600 flex items-center gap-1">
                           <AlertTriangle className="w-3.5 h-3.5" /> Short ({totalClaimedProngs}/3)
                         </span>
                       )}
@@ -649,23 +649,23 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400">Strong Prongs (Definite):</span>
-                    <span className="font-bold text-emerald-400">{strongCount}</span>
+                    <span className="text-slate-500">Strong Prongs (Definite):</span>
+                    <span className="font-bold text-emerald-700">{strongCount}</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400">Moderate Prongs (Needs Evidence):</span>
-                    <span className="font-bold text-blue-400">{moderateCount}</span>
+                    <span className="text-slate-500">Moderate Prongs (Needs Evidence):</span>
+                    <span className="font-bold text-blue-600">{moderateCount}</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400">Independent Expert Letters:</span>
-                    <span className="font-bold text-amber-400">{independentLetters} Letters</span>
+                    <span className="text-slate-500">Independent Expert Letters:</span>
+                    <span className="font-bold text-amber-700">{independentLetters} Letters</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-400">Citation Multiplier:</span>
-                    <span className="font-bold text-amber-400">{citations}+</span>
+                    <span className="text-slate-500">Citation Multiplier:</span>
+                    <span className="font-bold text-amber-700">{citations}+</span>
                   </div>
                 </div>
 
@@ -692,61 +692,61 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
         {/* TAB 2: KAZARIAN 2-STEP FRAMEWORK */}
         {activeTab === 'kazarian' && (
           <div className="max-w-4xl mx-auto space-y-8">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8">
+            <div className="bg-white border border-slate-200 rounded-3xl p-8">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-700">
                   <Scale className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-white">
+                  <h2 className="text-2xl font-bold text-slate-900">
                     The Kazarian Two-Part Adjudication Standard
                   </h2>
-                  <p className="text-xs text-slate-400 font-mono">
+                  <p className="text-xs text-slate-500 font-mono">
                     Kazarian v. USCIS, 596 F.3d 1115 (9th Cir. 2010) & USCIS Policy Manual Vol 6, Part F
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
+              <div className="space-y-6 text-sm text-slate-600 leading-relaxed">
                 <p>
                   In 2010, the Ninth Circuit established the mandatory two-step analysis that every USCIS adjudicating officer must follow when evaluating <strong>Form I-140 (EB-1A)</strong> and <strong>Form I-129 (O-1A)</strong> extraordinary ability petitions:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-                    <div className="inline-flex px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold">
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+                    <div className="inline-flex px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-xs font-bold">
                       Step 1: Regulatory Counting
                     </div>
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-900">
                       Objective Evidentiary Threshold
                     </h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-500 leading-relaxed">
                       The officer determines by a preponderance of the evidence whether the petition includes documentation satisfying <strong>at least 3 of the 10 regulatory criteria</strong> under 8 CFR § 204.5(h)(3). At this stage, the officer cannot impose extra-statutory requirements.
                     </p>
                   </div>
 
-                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-                    <div className="inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold">
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+                    <div className="inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-bold">
                       Step 2: Final Merits Determination
                     </div>
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-900">
                       Totality of the Circumstances
                     </h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-500 leading-relaxed">
                       Even if 3 criteria are technically met, the officer conducts a qualitative review of all evidence to decide if you have sustained <strong>national or international acclaim</strong> and rank among <strong>the small percentage at the very top</strong> of your field.
                     </p>
                   </div>
                 </div>
 
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-6 space-y-3">
-                  <h4 className="text-sm font-bold text-amber-400 flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-amber-700 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" />
                     How to Avoid the Fatal "Step 2 Denial"
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Most denials and RFEs happen at Step 2 when petitioners present bare-minimum evidence (e.g., 3 minor peer reviews, 1 small paper, and a standard job title). To win at Step 2:
                   </p>
-                  <ul className="text-xs text-slate-400 space-y-1.5 list-disc pl-5">
+                  <ul className="text-xs text-slate-500 space-y-1.5 list-disc pl-5">
                     <li>Provide 4–6 independent recommendation letters explaining the tangible commercial or scientific impact of your work in plain English.</li>
                     <li>Highlight citations from unaffiliated global researchers who applied your code, algorithm, or methodology in their own high-impact projects.</li>
                     <li>Prove commercial traction using enterprise customer logos, contract values, and venture funding rounds.</li>
@@ -760,14 +760,14 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
         {/* TAB 3: FILING ACTION MEMO */}
         {activeTab === 'memo' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8">
+            <div className="bg-white border border-slate-200 rounded-3xl p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                    <FileText className="w-6 h-6 text-amber-400" />
+                  <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <FileText className="w-6 h-6 text-amber-700" />
                     Statutory Filing Action Memorandum
                   </h2>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Exportable petition strategy document formatted for immigration attorneys and USCIS Form I-140 / I-129 packets.
                   </p>
                 </div>
@@ -780,7 +780,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 </button>
               </div>
 
-              <div className="bg-slate-950 rounded-2xl p-6 border border-slate-800 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+              <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 font-mono text-xs text-slate-600 whitespace-pre-wrap leading-relaxed overflow-x-auto">
                 {generateFilingMemo()}
               </div>
             </div>
@@ -790,27 +790,27 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
         {/* TAB 4: STATUTORY CODE & RFES */}
         {activeTab === 'regulations' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 space-y-6">
-              <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                <BookOpen className="w-6 h-6 text-amber-400" />
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-6">
+              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <BookOpen className="w-6 h-6 text-amber-700" />
                 Statutory Code & Common USCIS RFE Pitfalls
               </h2>
 
               <div className="grid grid-cols-1 gap-6">
-                <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-                  <h3 className="text-base font-bold text-amber-400">
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+                  <h3 className="text-base font-bold text-amber-700">
                     INA § 203(b)(1)(A) — Extraordinary Ability Definition
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed font-mono">
+                  <p className="text-xs text-slate-500 leading-relaxed font-mono">
                     "Visas shall first be made available... to qualified immigrants who have extraordinary ability in the sciences, arts, education, business, or athletics which has been demonstrated by sustained national or international acclaim and whose achievements have been recognized in the field through extensive documentation."
                   </p>
                 </div>
 
-                <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-                  <h3 className="text-base font-bold text-blue-400">
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+                  <h3 className="text-base font-bold text-blue-600">
                     8 CFR § 214.2(o)(3)(iii) — O-1A Nonimmigrant Standard
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-500 leading-relaxed">
                     Unlike EB-1A (which requires green card level sustained acclaim), O-1A classification requires proving that the beneficiary has "a level of expertise indicating that the person is one of the small percentage who have arisen to the very top of the field of endeavor." Venture-backed founders and senior AI engineers frequently qualify for O-1A as a fast-track springboard before filing EB-1A.
                   </p>
                 </div>

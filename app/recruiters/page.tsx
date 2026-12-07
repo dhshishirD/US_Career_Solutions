@@ -40,8 +40,8 @@ export default function RecruitersPage() {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 bg-slate-900 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
-          <Building2 className="w-4 h-4 text-blue-400" />
+        <div className="inline-flex items-center gap-2 bg-white text-slate-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+          <Building2 className="w-4 h-4 text-blue-600" />
           Verified Employer & Recruiter Portal
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -99,11 +99,11 @@ export default function RecruitersPage() {
             </ul>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md">
-            <h4 className="text-base font-bold text-white mb-1.5">
+          <div className="bg-gradient-to-br from-blue-900 to-blue-50 text-slate-900 rounded-2xl p-6 shadow-md">
+            <h4 className="text-base font-bold text-slate-900 mb-1.5">
               Need Dedicated Scouting / Custom Batch Hiring?
             </h4>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               If your company is looking to hire a batch of 5+ customer support specialists, AI annotators, or engineers, we provide dedicated screening and shortlist delivery.
             </p>
             <div className="mt-4">
@@ -256,13 +256,13 @@ export default function RecruitersPage() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 rounded-xl bg-white hover:bg-blue-600 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <span>Submit for Verification & Publication</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center gap-2 text-[11px] text-slate-400 justify-center">
+              <div className="flex items-center gap-2 text-[11px] text-slate-500 justify-center">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span>All listings are screened for corporate legitimacy to protect candidates from scams.</span>
               </div>

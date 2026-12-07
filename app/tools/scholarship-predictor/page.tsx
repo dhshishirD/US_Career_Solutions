@@ -159,22 +159,22 @@ Best regards,
           onClick={() => setActiveTab('calculator')}
           className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
             activeTab === 'calculator'
-              ? 'bg-slate-900 text-white shadow-md ring-2 ring-purple-600/20'
+              ? 'bg-white text-slate-900 shadow-md ring-2 ring-purple-600/20'
               : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-purple-400" />
+          <Sparkles className="w-4 h-4 text-purple-600" />
           100% Tuition Waiver Probability Predictor
         </button>
         <button
           onClick={() => setActiveTab('pitch-gen')}
           className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
             activeTab === 'pitch-gen'
-              ? 'bg-slate-900 text-white shadow-md ring-2 ring-purple-600/20'
+              ? 'bg-white text-slate-900 shadow-md ring-2 ring-purple-600/20'
               : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
           }`}
         >
-          <Send className="w-4 h-4 text-purple-400" />
+          <Send className="w-4 h-4 text-purple-600" />
           Professor Cold Outreach Formulator
         </button>
       </div>
@@ -225,7 +225,7 @@ Best regards,
                 onChange={(e) => setGpa(Number(e.target.value))}
                 className="w-full accent-purple-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+              <div className="flex justify-between text-[10px] text-slate-500 mt-1">
                 <span>2.50 (Minimum)</span>
                 <span>3.40 (Competitive)</span>
                 <span>4.00 (Top Honors)</span>
@@ -277,7 +277,7 @@ Best regards,
           <div className="lg:col-span-6 space-y-5">
             
             {/* Probability Card */}
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl border border-slate-700">
+            <div className="bg-gradient-to-br from-white via-slate-800 to-blue-50 rounded-2xl p-6 sm:p-8 text-slate-900 shadow-xl border border-slate-200">
               <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-purple-400 text-slate-950 tracking-wider">
                 ★ 100% Full Funding Probability
               </span>
@@ -286,16 +286,16 @@ Best regards,
                 <span className="text-4xl sm:text-6xl font-black text-purple-300">
                   {fundingScore}%
                 </span>
-                <span className="text-xs sm:text-sm text-slate-300 font-bold">
+                <span className="text-xs sm:text-sm text-slate-600 font-bold">
                   {fundingScore >= 80 ? 'Exceptional Match' : fundingScore >= 65 ? 'Competitive Candidate' : 'Moderate Pathway'}
                 </span>
               </div>
 
-              <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden mt-4">
+              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-4">
                 <div className="bg-gradient-to-r from-purple-500 to-emerald-400 h-full rounded-full transition-all duration-500" style={{ width: `${fundingScore}%` }} />
               </div>
 
-              <p className="text-xs text-slate-300 mt-4 leading-relaxed">
+              <p className="text-xs text-slate-600 mt-4 leading-relaxed">
                 {fundingScore >= 80 
                   ? 'Your profile is highly competitive for 100% out-of-state tuition waivers + $2,200–$3,500/month Graduate Research/Teaching Assistantships (GRA/GTA).'
                   : 'You have solid eligibility for departmental assistantships and in-state tuition waiver conversions at major US state universities.'}

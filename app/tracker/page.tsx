@@ -472,7 +472,7 @@ export default function TrackerPage() {
       {/* KPI & Funnel Metrics Summary Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
             <span>Total Tracked Jobs</span>
             <Briefcase className="w-3.5 h-3.5 text-blue-600" />
           </div>
@@ -481,7 +481,7 @@ export default function TrackerPage() {
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
             <span>Active Interview Loops</span>
             <TrendingUp className="w-3.5 h-3.5 text-amber-600" />
           </div>
@@ -490,7 +490,7 @@ export default function TrackerPage() {
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
             <span>Response Velocity</span>
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
           </div>
@@ -499,7 +499,7 @@ export default function TrackerPage() {
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
             <span>Ready Docs Attached</span>
             <BookmarkCheck className="w-3.5 h-3.5 text-indigo-600" />
           </div>
@@ -512,7 +512,7 @@ export default function TrackerPage() {
       <div className="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-1">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -524,7 +524,7 @@ export default function TrackerPage() {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="p-2 text-slate-400 hover:text-slate-700 rounded-lg"
+              className="p-2 text-slate-500 hover:text-slate-700 rounded-lg"
               title="Clear search"
             >
               <X className="w-4 h-4" />
@@ -602,7 +602,7 @@ export default function TrackerPage() {
                       setNewStatus(stage);
                       setShowAddModal(true);
                     }}
-                    className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    className="p-1 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                     title={`Add job to ${stage}`}
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -626,7 +626,7 @@ export default function TrackerPage() {
                       />
                     ))
                   ) : (
-                    <div className="p-8 text-center border-2 border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs">
+                    <div className="p-8 text-center border-2 border-dashed border-slate-200 rounded-2xl text-slate-500 text-xs">
                       No jobs in {stage}
                     </div>
                   )}
@@ -660,7 +660,7 @@ export default function TrackerPage() {
                       <td className="p-4">
                         <div className="font-bold text-slate-900 text-sm">{app.jobTitle}</div>
                         <div className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                          <Building2 className="w-3 h-3 text-slate-400" />
+                          <Building2 className="w-3 h-3 text-slate-500" />
                           <span>{app.company}</span>
                           {app.jobUrl && (
                             <a href={app.jobUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline inline-flex items-center ml-1">
@@ -690,7 +690,7 @@ export default function TrackerPage() {
                             {app.salary}
                           </span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-slate-500">—</span>
                         )}
                       </td>
 
@@ -701,7 +701,7 @@ export default function TrackerPage() {
                             <span>{app.recruiterEmail}</span>
                           </span>
                         ) : (
-                          <span className="text-slate-400">Not recorded</span>
+                          <span className="text-slate-500">Not recorded</span>
                         )}
                       </td>
 
@@ -734,7 +734,7 @@ export default function TrackerPage() {
                             </button>
                           )}
                           {!app.readyCvFileName && !app.readyCoverLetterFileName && (
-                            <span className="text-slate-400 text-[11px]">—</span>
+                            <span className="text-slate-500 text-[11px]">—</span>
                           )}
                         </div>
                       </td>
@@ -755,7 +755,7 @@ export default function TrackerPage() {
 
                           <button
                             onClick={() => handleDelete(app.id)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                             title="Delete application"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -766,7 +766,7 @@ export default function TrackerPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="p-12 text-center text-slate-400">
+                    <td colSpan={7} className="p-12 text-center text-slate-500">
                       No matching applications found.
                     </td>
                   </tr>
@@ -791,7 +791,7 @@ export default function TrackerPage() {
           ADD APPLICATION MODAL (3 TABS)
       ===================================================================== */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-200 flex flex-col">
             
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -805,7 +805,7 @@ export default function TrackerPage() {
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700"
+                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -941,7 +941,7 @@ export default function TrackerPage() {
                     <button
                       type="button"
                       onClick={() => setActiveModalTab('ready_docs')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-xl"
                     >
                       <span>Next: Attach Ready Documents</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1065,7 +1065,7 @@ export default function TrackerPage() {
                     <button
                       type="button"
                       onClick={() => setActiveModalTab('outreach')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-xl"
                     >
                       <span>Next: Recruiter Contacts</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1088,7 +1088,7 @@ export default function TrackerPage() {
                       placeholder="e.g. talent-acquisition@company.com or sarah.recruiter@hospital.org"
                       className="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
                     />
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-slate-500 mt-1">
                       Our CRM automatically generates 4 personalized follow-up sequences for this contact.
                     </p>
                   </div>
@@ -1141,7 +1141,7 @@ export default function TrackerPage() {
 
       {/* Preview Document Modal */}
       {previewDocModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto animate-in zoom-in-95 duration-200 flex flex-col space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
@@ -1152,7 +1152,7 @@ export default function TrackerPage() {
               </div>
               <button
                 onClick={() => setPreviewDocModal(null)}
-                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-400"
+                className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-500"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1186,7 +1186,7 @@ export default function TrackerPage() {
 
               <button
                 onClick={() => setPreviewDocModal(null)}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 transition-colors"
               >
                 Close Preview
               </button>
@@ -1284,7 +1284,7 @@ function KanbanCard({
         </div>
         <button
           onClick={() => onDelete(app.id)}
-          className="text-slate-300 hover:text-rose-600 p-0.5 rounded transition-colors shrink-0"
+          className="text-slate-600 hover:text-rose-600 p-0.5 rounded transition-colors shrink-0"
           title="Delete"
         >
           <Trash2 className="w-3.5 h-3.5" />
@@ -1293,7 +1293,7 @@ function KanbanCard({
 
       {/* Company & Source */}
       <div className="flex items-center gap-1.5 text-slate-600 flex-wrap font-medium">
-        <Building2 className="w-3 h-3 text-slate-400 shrink-0" />
+        <Building2 className="w-3 h-3 text-slate-500 shrink-0" />
         <span className="font-bold text-slate-800">{app.company}</span>
         {app.jobUrl && (
           <a
@@ -1315,9 +1315,9 @@ function KanbanCard({
             {app.salary}
           </span>
         ) : (
-          <span className="text-slate-400">Competitive</span>
+          <span className="text-slate-500">Competitive</span>
         )}
-        <span className="text-slate-400 flex items-center gap-1">
+        <span className="text-slate-500 flex items-center gap-1">
           <Calendar className="w-3 h-3" />
           {app.appliedDate || 'Today'}
         </span>
@@ -1378,7 +1378,7 @@ function KanbanCard({
               >
                 Send
               </a>
-              <span className="text-slate-300">|</span>
+              <span className="text-slate-600">|</span>
               <button
                 onClick={() => onCopy(`rec-${app.id}`, dmEmail)}
                 className="text-slate-500 hover:text-slate-800 text-[10px]"
@@ -1571,7 +1571,7 @@ function OutreachModal({
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-white backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto animate-in zoom-in-95 duration-200 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
@@ -1583,7 +1583,7 @@ function OutreachModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-400"
+            className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-500"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1612,7 +1612,7 @@ function OutreachModal({
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             {dmEmail && (
               <div className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl font-mono text-slate-800">
-                <Mail className="w-3.5 h-3.5 text-slate-400" />
+                <Mail className="w-3.5 h-3.5 text-slate-500" />
                 <span>{dmEmail}</span>
                 <a
                   href={`mailto:${dmEmail}?subject=${encodeURIComponent(outreach.coldEmailSubject)}&body=${encodeURIComponent(outreach.coldEmailBody)}`}
@@ -1622,7 +1622,7 @@ function OutreachModal({
                 </a>
                 <button
                   onClick={() => onCopy(`modal-dm-${app.id}`, dmEmail)}
-                  className="text-slate-400 hover:text-slate-700 ml-1 text-[11px]"
+                  className="text-slate-500 hover:text-slate-700 ml-1 text-[11px]"
                 >
                   {copiedKey === `modal-dm-${app.id}` ? 'Copied' : 'Copy'}
                 </button>
@@ -1717,7 +1717,7 @@ function OutreachModal({
         <div className="pt-2 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800"
+            className="px-5 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100"
           >
             Close
           </button>

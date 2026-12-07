@@ -193,40 +193,40 @@ export default function ProcessingTimesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto pb-2">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto pb-2">
+          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/tools" className="hover:text-white transition-colors">Tools</Link>
+          <Link href="/tools" className="hover:text-slate-900 transition-colors">Tools</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-blue-400 font-semibold">USCIS Service Center Processing Times Hub</span>
+          <span className="text-blue-600 font-semibold">USCIS Service Center Processing Times Hub</span>
         </nav>
 
         {/* Hero Header */}
         <div className="text-center max-w-4xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-xs font-semibold uppercase tracking-wider mb-6">
             <Clock className="w-3.5 h-3.5" />
             Processing Benchmarks & Premium Processing Deadlines (2026)
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-6">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 mb-6">
             USCIS Service Center <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">Processing Times</span>
           </h1>
-          <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-3xl mx-auto">
             Planning ranges across the Texas (SRC), Nebraska (LIN), California (WAC) and Vermont (EAC) service centers, plus the 15- and 45-business-day premium processing deadlines, fees and automatic work-authorization extension rules.
           </p>
         </div>
 
         {/* How to read these numbers */}
-        <div className="max-w-4xl mx-auto mb-10 bg-slate-900/60 border border-amber-500/30 rounded-2xl p-5 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-300">
+        <div className="max-w-4xl mx-auto mb-10 bg-white border border-amber-500/30 rounded-2xl p-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+          <div className="flex items-center gap-2 font-bold text-amber-700">
             <Info className="w-4 h-4" />
             How to read these numbers
           </div>
           <p>
-            The month ranges below are approximate planning estimates compiled by US Career Solutions. USCIS does not publish them in this format, and real times change often and differ by case. For the current time for your own case, use the official <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS Case Processing Times tool</a>. Premium processing deadlines and fees below follow USCIS rules; the fee changed on March 1, 2026. Last reviewed: December 2026.
+            The month ranges below are approximate planning estimates compiled by US Career Solutions. USCIS does not publish them in this format, and real times change often and differ by case. For the current time for your own case, use the official <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS Case Processing Times tool</a>. Premium processing deadlines and fees below follow USCIS rules; the fee changed on March 1, 2026. Last reviewed: December 2026.
           </p>
         </div>
 
@@ -237,15 +237,15 @@ export default function ProcessingTimesPage() {
             className={`p-5 rounded-2xl border text-left transition-all ${
               selectedCenter === 'tsc'
                 ? 'bg-blue-600/20 border-blue-500 text-white shadow-lg shadow-blue-500/10'
-                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-blue-400">SRC / TSC</span>
-              <MapPin className="w-4 h-4 text-blue-400" />
+              <span className="text-xs font-mono font-bold text-blue-600">SRC / TSC</span>
+              <MapPin className="w-4 h-4 text-blue-600" />
             </div>
-            <div className="font-bold text-sm text-white">Texas Service Center</div>
-            <p className="text-[11px] text-slate-400 mt-1">Dallas / Mesquite, TX</p>
+            <div className="font-bold text-sm text-slate-900">Texas Service Center</div>
+            <p className="text-[11px] text-slate-500 mt-1">Dallas / Mesquite, TX</p>
           </button>
 
           <button
@@ -253,15 +253,15 @@ export default function ProcessingTimesPage() {
             className={`p-5 rounded-2xl border text-left transition-all ${
               selectedCenter === 'nsc'
                 ? 'bg-blue-600/20 border-blue-500 text-white shadow-lg shadow-blue-500/10'
-                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-emerald-400">LIN / NSC</span>
-              <MapPin className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-mono font-bold text-emerald-700">LIN / NSC</span>
+              <MapPin className="w-4 h-4 text-emerald-700" />
             </div>
-            <div className="font-bold text-sm text-white">Nebraska Service Center</div>
-            <p className="text-[11px] text-slate-400 mt-1">Lincoln, NE</p>
+            <div className="font-bold text-sm text-slate-900">Nebraska Service Center</div>
+            <p className="text-[11px] text-slate-500 mt-1">Lincoln, NE</p>
           </button>
 
           <button
@@ -269,15 +269,15 @@ export default function ProcessingTimesPage() {
             className={`p-5 rounded-2xl border text-left transition-all ${
               selectedCenter === 'csc'
                 ? 'bg-blue-600/20 border-blue-500 text-white shadow-lg shadow-blue-500/10'
-                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-purple-400">WAC / CSC</span>
-              <MapPin className="w-4 h-4 text-purple-400" />
+              <span className="text-xs font-mono font-bold text-purple-600">WAC / CSC</span>
+              <MapPin className="w-4 h-4 text-purple-600" />
             </div>
-            <div className="font-bold text-sm text-white">California Service Center</div>
-            <p className="text-[11px] text-slate-400 mt-1">Laguna Niguel, CA</p>
+            <div className="font-bold text-sm text-slate-900">California Service Center</div>
+            <p className="text-[11px] text-slate-500 mt-1">Laguna Niguel, CA</p>
           </button>
 
           <button
@@ -285,20 +285,20 @@ export default function ProcessingTimesPage() {
             className={`p-5 rounded-2xl border text-left transition-all ${
               selectedCenter === 'vsc'
                 ? 'bg-blue-600/20 border-blue-500 text-white shadow-lg shadow-blue-500/10'
-                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-amber-400">EAC / VSC</span>
-              <MapPin className="w-4 h-4 text-amber-400" />
+              <span className="text-xs font-mono font-bold text-amber-700">EAC / VSC</span>
+              <MapPin className="w-4 h-4 text-amber-700" />
             </div>
-            <div className="font-bold text-sm text-white">Vermont Service Center</div>
-            <p className="text-[11px] text-slate-400 mt-1">St. Albans, VT</p>
+            <div className="font-bold text-sm text-slate-900">Vermont Service Center</div>
+            <p className="text-[11px] text-slate-500 mt-1">St. Albans, VT</p>
           </button>
         </div>
 
         {/* Filter / Search Bar */}
-        <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 mb-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 mb-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
@@ -306,7 +306,7 @@ export default function ProcessingTimesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search H-1B, NIW, OPT, I-140..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-blue-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -318,7 +318,7 @@ export default function ProcessingTimesPage() {
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                   selectedForm === form
                     ? 'bg-blue-500 text-white'
-                    : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-slate-200'
+                    : 'bg-slate-50 border border-slate-200 text-slate-500 hover:text-slate-800'
                 }`}
               >
                 {form === 'all' ? 'All Forms' : `Form ${form}`}
@@ -332,38 +332,38 @@ export default function ProcessingTimesPage() {
           {filteredBenchmarks.map((item, idx) => (
             <div
               key={idx}
-              className="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-3xl p-6 sm:p-8 transition-all"
+              className="bg-white border border-slate-200 hover:border-slate-200 rounded-3xl p-6 sm:p-8 transition-all"
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 border border-blue-500/20">
                       {item.formId}
                     </span>
-                    <span className="text-xs font-bold text-slate-400">
+                    <span className="text-xs font-bold text-slate-500">
                       {item.formName}
                     </span>
                   </div>
-                  <h2 className="text-xl font-bold text-white mb-2">
+                  <h2 className="text-xl font-bold text-slate-900 mb-2">
                     {item.category}
                   </h2>
-                  <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+                  <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
                     {item.notes}
                   </p>
                 </div>
 
                 {/* Premium Processing Badge */}
-                <div className="shrink-0 bg-slate-950 border border-slate-800 rounded-2xl p-4 min-w-[240px]">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-400 mb-1">
+                <div className="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-4 min-w-[240px]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-700 mb-1">
                     <Zap className="w-3.5 h-3.5" />
                     Form I-907 Premium Processing
                   </div>
                   {item.premiumProcessing.available ? (
                     <div>
-                      <div className="text-sm font-black text-white">
+                      <div className="text-sm font-black text-slate-900">
                         {item.premiumProcessing.timeframe}
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-1">
+                      <div className="text-[11px] text-slate-500 mt-1">
                         Fee: <strong>${item.premiumProcessing.fee.toLocaleString()}</strong>
                       </div>
                     </div>
@@ -376,25 +376,25 @@ export default function ProcessingTimesPage() {
               </div>
 
               {/* Service Center Timeline Comparison Matrix */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-800/80">
-                <div className={`p-4 rounded-2xl border ${selectedCenter === 'tsc' ? 'bg-blue-500/10 border-blue-500/40' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <div className="text-[11px] font-mono text-slate-400 mb-1">Texas (TSC / SRC)</div>
-                  <div className="text-sm font-bold text-white">{item.centers.tsc}</div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200">
+                <div className={`p-4 rounded-2xl border ${selectedCenter === 'tsc' ? 'bg-blue-500/10 border-blue-500/40' : 'bg-slate-50 border-slate-200'}`}>
+                  <div className="text-[11px] font-mono text-slate-500 mb-1">Texas (TSC / SRC)</div>
+                  <div className="text-sm font-bold text-slate-900">{item.centers.tsc}</div>
                 </div>
 
-                <div className={`p-4 rounded-2xl border ${selectedCenter === 'nsc' ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <div className="text-[11px] font-mono text-slate-400 mb-1">Nebraska (NSC / LIN)</div>
-                  <div className="text-sm font-bold text-white">{item.centers.nsc}</div>
+                <div className={`p-4 rounded-2xl border ${selectedCenter === 'nsc' ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-50 border-slate-200'}`}>
+                  <div className="text-[11px] font-mono text-slate-500 mb-1">Nebraska (NSC / LIN)</div>
+                  <div className="text-sm font-bold text-slate-900">{item.centers.nsc}</div>
                 </div>
 
-                <div className={`p-4 rounded-2xl border ${selectedCenter === 'csc' ? 'bg-purple-500/10 border-purple-500/40' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <div className="text-[11px] font-mono text-slate-400 mb-1">California (CSC / WAC)</div>
-                  <div className="text-sm font-bold text-white">{item.centers.csc}</div>
+                <div className={`p-4 rounded-2xl border ${selectedCenter === 'csc' ? 'bg-purple-500/10 border-purple-500/40' : 'bg-slate-50 border-slate-200'}`}>
+                  <div className="text-[11px] font-mono text-slate-500 mb-1">California (CSC / WAC)</div>
+                  <div className="text-sm font-bold text-slate-900">{item.centers.csc}</div>
                 </div>
 
-                <div className={`p-4 rounded-2xl border ${selectedCenter === 'vsc' ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-950/60 border-slate-800'}`}>
-                  <div className="text-[11px] font-mono text-slate-400 mb-1">Vermont (VSC / EAC)</div>
-                  <div className="text-sm font-bold text-white">{item.centers.vsc}</div>
+                <div className={`p-4 rounded-2xl border ${selectedCenter === 'vsc' ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-50 border-slate-200'}`}>
+                  <div className="text-[11px] font-mono text-slate-500 mb-1">Vermont (VSC / EAC)</div>
+                  <div className="text-sm font-bold text-slate-900">{item.centers.vsc}</div>
                 </div>
               </div>
 
@@ -404,28 +404,28 @@ export default function ProcessingTimesPage() {
 
         {/* E-E-A-T Statutory Inquiries & FAQ Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 space-y-4">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-400" />
+          <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-4">
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-amber-700" />
               When Can You File an "Outside Normal Processing Times" e-Request?
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               You can usually submit a case inquiry (e-Request) only when your case is <strong>outside normal processing time</strong>, meaning your receipt date is earlier than the case-inquiry date that the USCIS Case Processing Times tool shows for your form and office.
             </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               If your case is pending beyond standard benchmarks, you can also contact the <strong>USCIS Ombudsman’s Office (DHS Form 7001)</strong> for statutory administrative assistance after submitting an e-Request.
             </p>
           </div>
 
-          <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 space-y-4">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+          <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-4">
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-emerald-700" />
               Automatic Employment Extension (8 CFR § 274a.12)
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Timely-filed renewal applications for certain nonimmigrant statuses receive automatic employment authorization while the petition is pending:
             </p>
-            <ul className="text-xs text-slate-400 space-y-2 list-disc pl-5">
+            <ul className="text-xs text-slate-500 space-y-2 list-disc pl-5">
               <li><strong>H-1B Extension with Same Employer:</strong> Automatic 240 days of continuous work authorization (8 CFR § 274a.12(b)(20)).</li>
               <li><strong>STEM OPT 24-Month Extension:</strong> Automatic 180 days of continued employment authorization while Form I-765 is adjudicated (8 CFR § 214.2(f)(11)).</li>
             </ul>
@@ -433,26 +433,26 @@ export default function ProcessingTimesPage() {
         </div>
 
         {/* Premium processing FAQ and sources */}
-        <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 space-y-5 mb-16">
-          <h2 className="text-lg font-bold text-white">Premium processing: common questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300 leading-relaxed">
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-5 mb-16">
+          <h2 className="text-lg font-bold text-slate-900">Premium processing: common questions</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-600 leading-relaxed">
             <div className="space-y-1">
-              <h3 className="font-bold text-white">Calendar days or business days?</h3>
+              <h3 className="font-bold text-slate-900">Calendar days or business days?</h3>
               <p>Business days. USCIS changed premium processing from 15 calendar days to 15 business days on April 1, 2024, and the 30- and 45-day periods are business days too.</p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-bold text-white">What does premium processing cost in 2026?</h3>
+              <h3 className="font-bold text-slate-900">What does premium processing cost in 2026?</h3>
               <p>For Form I-129 (H-1B, O-1, TN and most other classifications) and Form I-140, the fee rose from $2,805 to $2,965 for requests postmarked on or after March 1, 2026. The fee is in addition to the normal filing fees.</p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-bold text-white">Does it guarantee approval?</h3>
+              <h3 className="font-bold text-slate-900">Does it guarantee approval?</h3>
               <p>No. USCIS must act within the deadline, but the action can be an approval, a request for evidence or a denial. If USCIS sends an RFE, the clock restarts after your response.</p>
             </div>
           </div>
-          <ul className="text-xs text-slate-400 list-disc pl-5 space-y-1">
-            <li><a href="https://uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS: How do I request premium processing?</a></li>
-            <li><a href="https://www.federalregister.gov/documents/2026/01/12/2026-00321/adjustment-to-premium-processing-fees" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">Federal Register: Adjustment to premium processing fees (effective March 1, 2026)</a></li>
-            <li><a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">USCIS Case Processing Times tool</a></li>
+          <ul className="text-xs text-slate-500 list-disc pl-5 space-y-1">
+            <li><a href="https://uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS: How do I request premium processing?</a></li>
+            <li><a href="https://www.federalregister.gov/documents/2026/01/12/2026-00321/adjustment-to-premium-processing-fees" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Federal Register: Adjustment to premium processing fees (effective March 1, 2026)</a></li>
+            <li><a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS Case Processing Times tool</a></li>
           </ul>
           <p className="text-[11px] text-slate-500">General information, not legal advice. Fees and rules change; confirm on the USCIS site before you file.</p>
         </div>
