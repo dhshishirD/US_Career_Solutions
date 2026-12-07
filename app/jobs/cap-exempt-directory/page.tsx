@@ -112,29 +112,29 @@ Sincerely,
       </div>
 
       {/* Statutory Explanation Card */}
-      <div className="mb-8 p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl border border-slate-800 shadow-md">
+      <div className="mb-8 p-6 bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
           <div className="space-y-1.5">
-            <div className="text-amber-400 font-bold flex items-center gap-1.5">
+            <div className="text-amber-700 font-bold flex items-center gap-1.5">
               <span>🏛️</span> Zero Lottery Risk
             </div>
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <p className="text-slate-600 text-xs leading-relaxed">
               Cap-exempt petitions can be filed on any business day of the year. There is no March lottery registration or randomized computer selection.
             </p>
           </div>
           <div className="space-y-1.5">
-            <div className="text-blue-400 font-bold flex items-center gap-1.5">
+            <div className="text-blue-700 font-bold flex items-center gap-1.5">
               <span>⚡</span> 15-Business-Day Premium Processing
             </div>
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <p className="text-slate-600 text-xs leading-relaxed">
               Employers can pay for premium processing (Form I-907), which commits USCIS to act on most H-1B petitions within 15 business days. This can help onboard candidates whose F-1 OPT is about to expire.
             </p>
           </div>
           <div className="space-y-1.5">
-            <div className="text-emerald-400 font-bold flex items-center gap-1.5">
+            <div className="text-emerald-700 font-bold flex items-center gap-1.5">
               <span>🔄</span> Concurrent H-1B Work Rights
             </div>
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <p className="text-slate-600 text-xs leading-relaxed">
               Under 8 CFR § 214.2(h)(2)(i)(G), holding a cap-exempt H-1B allows you to work part-time for a private cap-subject company simultaneously.
             </p>
           </div>
@@ -319,23 +319,23 @@ Sincerely,
       </div>
 
       {/* Outreach Pitch Copy Tool */}
-      <div className="mt-12 bg-slate-900 text-white rounded-2xl p-8 shadow-lg space-y-4">
+      <div className="mt-12 bg-slate-50 border border-slate-200 text-slate-900 rounded-2xl p-8 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-1">
+            <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
               Candidate Toolkit
             </div>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-slate-900">
               Cap-Exempt H-1B Cold Email Pitch Template for F-1 STEM OPT Holders
             </h3>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               Use this pre-formatted pitch to reach out directly to university lab directors, principal investigators (PIs), and hospital hiring managers.
             </p>
           </div>
           <button
             type="button"
             onClick={handleCopyPitch}
-            className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white shrink-0 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white shrink-0 transition-colors"
           >
             {copiedPitch ? (
               <>

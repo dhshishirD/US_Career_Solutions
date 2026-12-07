@@ -102,28 +102,28 @@ Registered Nurse (NCLEX-RN Licensed)`;
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
 
         {/* Header Breadcrumbs & Banner */}
         <div className="text-center space-y-4 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold uppercase tracking-wider">
-            <Stethoscope className="w-4 h-4 text-rose-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs font-semibold uppercase tracking-wider">
+            <Stethoscope className="w-4 h-4 text-rose-600" />
             20 CFR § 656.5 Schedule A Group I Direct-Hire Hub
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
             50-State Nursing License Endorsement <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-400 to-indigo-400">
               & Schedule A Direct-Hire Hospital Directory
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Fast-track your US Registered Nurse career without predatory agency lock-ins. Compare state Board of Nursing (BON) endorsement rules, CGFNS CES requirements, and apply directly to top academic hospital networks sponsoring EB-3 Green Cards.
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto">
           {[
             { id: 'states', label: '50-State BON Endorsement Matrix', icon: MapPin },
             { id: 'hospitals', label: 'Direct-Hire Hospital Directory', icon: Building2 },
@@ -137,7 +137,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   activeTab === tab.id
                     ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/20'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -151,16 +151,16 @@ Registered Nurse (NCLEX-RN Licensed)`;
         {activeTab === 'states' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             {/* Search & Filter Controls */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 <div className="relative flex-grow">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     placeholder="Search by state name or code (e.g. Texas, TX, California, New York)..."
                     value={searchState}
                     onChange={(e) => setSearchState(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-11 pr-4 py-3 text-white text-sm focus:outline-none focus:border-rose-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-rose-500"
                   />
                 </div>
 
@@ -170,7 +170,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                     className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       compactOnly
                         ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
                     }`}
                   >
                     ★ Compact States (NLC)
@@ -181,7 +181,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                     className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       noSSNOnly
                         ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
                     }`}
                   >
                     ⚡ Initial No-SSN Friendly
@@ -192,7 +192,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                     className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       highSalaryOnly
                         ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
                     }`}
                   >
                     💰 High Salary (&gt;$90k/yr)
@@ -200,7 +200,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+              <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 pt-3">
                 <span>Showing <strong>{filteredStates.length}</strong> state boards of nursing</span>
                 <span className="text-slate-500">Data Source: BLS OEWS 2026 & National Council of State Boards of Nursing (NCSBN)</span>
               </div>
@@ -211,71 +211,71 @@ Registered Nurse (NCLEX-RN Licensed)`;
               {filteredStates.map((state) => (
                 <div
                   key={state.stateCode}
-                  className="bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-xl group"
+                  className="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-200 transition-all shadow-xl group"
                 >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-xl font-black text-white">{state.stateName}</h3>
-                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-bold">
+                          <h3 className="text-xl font-black text-slate-900">{state.stateName}</h3>
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">
                             {state.stateCode}
                           </span>
                         </div>
-                        <div className="text-xs text-rose-400 font-bold mt-0.5">
+                        <div className="text-xs text-rose-600 font-bold mt-0.5">
                           Avg: ${state.averageSalary.toLocaleString()} / yr (${state.hourlyWage.toFixed(2)}/hr)
                         </div>
                       </div>
 
                       <div className="flex flex-col items-end gap-1">
                         {state.isCompact ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-700 border border-indigo-500/30">
                             NLC Compact
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
                             Single State
                           </span>
                         )}
                         {state.allowsInitialNoSSN ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
                             No SSN Initial ✓
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30">
                             SSN Required
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800/80 space-y-2 text-xs">
+                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
                       <div>
-                        <span className="text-slate-400">Credential Evaluation: </span>
-                        <span className="text-slate-200 font-medium">{state.evaluationAgency}</span>
+                        <span className="text-slate-500">Credential Evaluation: </span>
+                        <span className="text-slate-800 font-medium">{state.evaluationAgency}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400">Processing Timeline: </span>
-                        <span className="text-emerald-400 font-semibold">{state.processingTimeWeeks}</span>
+                        <span className="text-slate-500">Processing Timeline: </span>
+                        <span className="text-emerald-700 font-semibold">{state.processingTimeWeeks}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400">English Standard: </span>
-                        <span className="text-slate-300">{state.englishExemptionPolicy}</span>
+                        <span className="text-slate-500">English Standard: </span>
+                        <span className="text-slate-600">{state.englishExemptionPolicy}</span>
                       </div>
                       {state.specialRules && (
-                        <div className="pt-1.5 border-t border-slate-800/60 text-slate-400 text-[11px] leading-relaxed">
+                        <div className="pt-1.5 border-t border-slate-200/60 text-slate-500 text-[11px] leading-relaxed">
                           💡 {state.specialRules}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between">
+                  <div className="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
                     <a
                       href={state.bonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-bold text-rose-400 hover:text-rose-300 flex items-center gap-1.5 group-hover:underline"
+                      className="text-xs font-bold text-rose-600 hover:text-rose-300 flex items-center gap-1.5 group-hover:underline"
                     >
                       Official BON Portal <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -291,25 +291,25 @@ Registered Nurse (NCLEX-RN Licensed)`;
         {activeTab === 'hospitals' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             {/* Hospital Filters */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 <div className="relative flex-grow">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     placeholder="Search by hospital name, unit (ICU, Oncology, Trauma), or city..."
                     value={searchHospital}
                     onChange={(e) => setSearchHospital(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-11 pr-4 py-3 text-white text-sm focus:outline-none focus:border-rose-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-rose-500"
                   />
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-400 shrink-0">State:</span>
+                  <span className="text-xs font-semibold text-slate-500 shrink-0">State:</span>
                   <select
                     value={selectedHospitalState}
                     onChange={(e) => setSelectedHospitalState(e.target.value)}
-                    className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs font-semibold focus:outline-none focus:border-rose-500"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 text-xs font-semibold focus:outline-none focus:border-rose-500"
                   >
                     <option value="ALL">All States</option>
                     <option value="MN">Minnesota (Mayo Clinic)</option>
@@ -333,16 +333,16 @@ Registered Nurse (NCLEX-RN Licensed)`;
               {filteredHospitals.map((hospital) => (
                 <div
                   key={hospital.id}
-                  className="bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-xl group"
+                  className="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-200 transition-all shadow-xl group"
                 >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="text-xl font-black text-white group-hover:text-rose-400 transition-colors">
+                        <h3 className="text-xl font-black text-slate-900 group-hover:text-rose-600 transition-colors">
                           {hospital.name}
                         </h3>
-                        <div className="text-xs text-slate-400 flex items-center gap-1.5 mt-1">
-                          <MapPin className="w-3.5 h-3.5 text-rose-400" />
+                        <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                          <MapPin className="w-3.5 h-3.5 text-rose-600" />
                           <span>{hospital.city}, {hospital.state}</span>
                         </div>
                       </div>
@@ -352,22 +352,22 @@ Registered Nurse (NCLEX-RN Licensed)`;
                       </span>
                     </div>
 
-                    <div className="text-xs text-indigo-300 font-semibold bg-indigo-950/40 border border-indigo-800/40 p-3 rounded-xl flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <div className="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-800/40 p-3 rounded-xl flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
                       <span>{hospital.eb3SponsorshipTrack}</span>
                     </div>
 
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-500 leading-relaxed">
                       <strong>System Type:</strong> {hospital.systemType}
                     </p>
 
                     <div className="space-y-1.5">
-                      <span className="text-xs font-bold text-slate-300">Featured High-Demand Units:</span>
+                      <span className="text-xs font-bold text-slate-600">Featured High-Demand Units:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {hospital.featuredUnits.map((unit, idx) => (
                           <span
                             key={idx}
-                            className="text-[11px] bg-slate-950 border border-slate-800 text-slate-300 px-2.5 py-1 rounded-lg"
+                            className="text-[11px] bg-slate-50 border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg"
                           >
                             {unit}
                           </span>
@@ -376,8 +376,8 @@ Registered Nurse (NCLEX-RN Licensed)`;
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+                  <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs text-emerald-700 font-semibold">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Relocation Assistance Provided</span>
                     </div>
@@ -395,16 +395,16 @@ Registered Nurse (NCLEX-RN Licensed)`;
             </div>
 
             {/* 1-Click Nursing Cold Pitch Generator */}
-            <div className="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-10 space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="bg-gradient-to-br from-white to-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-rose-400 uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-rose-600 uppercase tracking-wider">
                     <Sparkles className="w-4 h-4" /> 1-Click Direct Hospital Application Generator
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
                     Direct-Hire Hospital Outreach Pitch (Citing Schedule A)
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     Send this pre-formatted email to hospital nurse recruiters and Chief Nursing Officers (CNOs) explaining your direct PERM exemption.
                   </p>
                 </div>
@@ -414,8 +414,8 @@ Registered Nurse (NCLEX-RN Licensed)`;
                   onClick={handleCopyPitch}
                   className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition-all shrink-0 ${
                     copiedPitch
-                      ? 'bg-rose-500 text-white'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                      ? 'bg-rose-500 text-slate-900'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-800'
                   }`}
                 >
                   {copiedPitch ? (
@@ -432,40 +432,40 @@ Registered Nurse (NCLEX-RN Licensed)`;
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div className="space-y-1.5">
-                  <label className="text-slate-300 font-semibold">Your Full Name & Credentials:</label>
+                  <label className="text-slate-600 font-semibold">Your Full Name & Credentials:</label>
                   <input
                     type="text"
                     placeholder="e.g. Maria Santos, RN, BSN"
                     value={nurseName}
                     onChange={(e) => setNurseName(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-slate-300 font-semibold">NCLEX Initial State:</label>
+                  <label className="text-slate-600 font-semibold">NCLEX Initial State:</label>
                   <input
                     type="text"
                     placeholder="e.g. New York / Illinois / Texas"
                     value={nclexState}
                     onChange={(e) => setNclexState(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-slate-300 font-semibold">Clinical Bedside Specialty:</label>
+                  <label className="text-slate-600 font-semibold">Clinical Bedside Specialty:</label>
                   <input
                     type="text"
                     placeholder="e.g. ICU / ER / Oncology / Med-Surg"
                     value={clinicalSpecialty}
                     onChange={(e) => setClinicalSpecialty(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900"
                   />
                 </div>
               </div>
 
-              <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 font-mono text-xs text-slate-600 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
                 {generateNursePitch()}
               </div>
             </div>
@@ -475,48 +475,48 @@ Registered Nurse (NCLEX-RN Licensed)`;
         {/* TAB 3: Schedule A Green Card Roadmap */}
         {activeTab === 'roadmap' && (
           <div className="space-y-8 animate-in fade-in duration-300">
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-6">
-              <div className="border-b border-slate-800 pb-4">
-                <span className="text-xs font-bold text-rose-400 uppercase tracking-wider">Statutory Authority</span>
-                <h2 className="text-2xl font-bold text-white mt-1">
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 space-y-6">
+              <div className="border-b border-slate-200 pb-4">
+                <span className="text-xs font-bold text-rose-600 uppercase tracking-wider">Statutory Authority</span>
+                <h2 className="text-2xl font-bold text-slate-900 mt-1">
                   How EB-3 Schedule A Green Card Sponsorship Works (20 CFR § 656.5)
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
                   Unlike tech or engineering roles that require a 12–18 month DOL PERM labor market test, Professional Registered Nurses are pre-certified as a nationwide shortage occupation.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs leading-relaxed">
-                <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
-                  <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 font-bold flex items-center justify-center">1</div>
-                  <h4 className="font-bold text-white text-sm">Pass NCLEX-RN & Get CES</h4>
-                  <p className="text-slate-400">
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-600 font-bold flex items-center justify-center">1</div>
+                  <h4 className="font-bold text-slate-900 text-sm">Pass NCLEX-RN & Get CES</h4>
+                  <p className="text-slate-500">
                     Pass the National Council Licensure Examination through a foreign-friendly state board (e.g. NY, IL, TX) and order your CGFNS Credentials Evaluation Service (CES) Professional Report.
                   </p>
                 </div>
 
-                <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-bold flex items-center justify-center">2</div>
-                  <h4 className="font-bold text-white text-sm">Secure CGFNS VisaScreen</h4>
-                  <p className="text-slate-400">
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-600 font-bold flex items-center justify-center">2</div>
+                  <h4 className="font-bold text-slate-900 text-sm">Secure CGFNS VisaScreen</h4>
+                  <p className="text-slate-500">
                     Complete your English proficiency test (IELTS 6.5 overall / OET Grade B / TOEFL 83) and obtain your Section 343 VisaScreen Healthcare Certificate (INA § 212(a)(5)(C)).
                   </p>
                 </div>
 
-                <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center">3</div>
-                  <h4 className="font-bold text-white text-sm">Direct Form I-140 Filing</h4>
-                  <p className="text-slate-400">
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-700 font-bold flex items-center justify-center">3</div>
+                  <h4 className="font-bold text-slate-900 text-sm">Direct Form I-140 Filing</h4>
+                  <p className="text-slate-500">
                     The hospital posts an internal Notice of Filing for 10 consecutive business days and files Form I-140 directly with USCIS with an uncertified ETA-9089. No individual PERM delay.
                   </p>
                 </div>
               </div>
 
               <div className="bg-rose-950/20 border border-rose-800/40 rounded-2xl p-5 flex items-start gap-4">
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-slate-300 space-y-1">
+                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-600 space-y-1">
                   <span className="font-bold text-rose-300">Why Choose Direct-Hire Over Staffing Agencies?</span>
-                  <p className="text-slate-400 leading-relaxed">
+                  <p className="text-slate-500 leading-relaxed">
                     Commercial staffing agencies often pay foreign nurses \$28–\$35/hr while billing hospitals \$80+/hr, locking nurses into 36-month contracts with massive breach liquidated damages. Direct-hire hospitals pay standard union/staff wages (\$40–\$65/hr), offer pension benefits, and provide free relocation.
                   </p>
                 </div>

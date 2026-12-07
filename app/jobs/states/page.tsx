@@ -58,7 +58,7 @@ export default function StatesDirectoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -66,82 +66,82 @@ export default function StatesDirectoryPage() {
 
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-sm text-slate-400 mb-8 font-medium">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 font-medium">
+          <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/jobs" className="hover:text-white transition-colors">Jobs</Link>
+          <Link href="/jobs" className="hover:text-slate-900 transition-colors">Jobs</Link>
           <span>/</span>
-          <span className="text-blue-400">US States Directory</span>
+          <span className="text-blue-600">US States Directory</span>
         </nav>
 
         {/* Hero Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-6">
-            <Compass className="w-4 h-4" />
-            <span>US Geographic Career & Visa Intelligence</span>
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
+            <Compass className="w-3.5 h-3.5" />
+            <span>US Geographic Career &amp; Visa Intelligence</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-6">
-            Top US States Ranked by <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-              Visa Sponsorship & Salaries
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+            Top US States Ranked by{' '}
+            <span className="text-blue-600">
+              Visa Sponsorship &amp; Salaries
             </span>
           </h1>
-          <p className="text-lg text-slate-300 leading-relaxed">
-            Compare verified H-1B LCA filing volumes, state income tax rates (including 0% tax havens like Texas & Washington), median tech salaries, and cap-exempt research institutions across the top 10 employment states.
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Compare verified H-1B LCA filing volumes, state income tax rates (including 0% tax havens like Texas &amp; Washington), median tech salaries, and cap-exempt research institutions across the top 10 employment states.
           </p>
         </div>
 
         {/* Quick Insights Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600 border border-purple-100">
                 <TrendingUp className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">#1 H-1B Hub</h3>
+              <h3 className="text-base font-bold text-slate-900">#1 H-1B Hub</h3>
             </div>
-            <p className="text-2xl font-black text-purple-400 mb-1">California</p>
-            <p className="text-sm text-slate-400">75,000+ approved petitions in Silicon Valley & SF Bay Area.</p>
+            <p className="text-2xl font-bold text-slate-900 mb-1">California</p>
+            <p className="text-sm text-slate-600">75,000+ approved petitions in Silicon Valley &amp; SF Bay Area.</p>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
                 <Percent className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">0% State Tax</h3>
+              <h3 className="text-base font-bold text-slate-900">0% State Tax</h3>
             </div>
-            <p className="text-2xl font-black text-emerald-400 mb-1">Texas & Washington</p>
-            <p className="text-sm text-slate-400">Keep $10,800+ more net take-home pay per year vs CA/NY.</p>
+            <p className="text-2xl font-bold text-slate-900 mb-1">Texas &amp; Washington</p>
+            <p className="text-sm text-slate-600">Keep $10,800+ more net take-home pay per year vs CA/NY.</p>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">Biotech & Cap-Exempt</h3>
+              <h3 className="text-base font-bold text-slate-900">Biotech &amp; Cap-Exempt</h3>
             </div>
-            <p className="text-2xl font-black text-blue-400 mb-1">Massachusetts</p>
-            <p className="text-sm text-slate-400">Kendall Square & Harvard/MIT cap-exempt research labs.</p>
+            <p className="text-2xl font-bold text-slate-900 mb-1">Massachusetts</p>
+            <p className="text-sm text-slate-600">Kendall Square &amp; Harvard/MIT cap-exempt research labs.</p>
           </div>
         </div>
 
         {/* States Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {statesList.map((state) => (
             <Link 
               key={state.slug} 
               href={`/jobs/states/${state.slug}`}
-              className="group bg-slate-900/90 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col justify-between"
+              className="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
             >
               <div>
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
                       {state.code}
                     </span>
-                    <h2 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mt-2">
+                    <h2 className="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-2">
                       {state.name}
                     </h2>
                   </div>
@@ -153,32 +153,32 @@ export default function StatesDirectoryPage() {
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-400 line-clamp-2 mb-6 leading-relaxed">
+                <p className="text-sm text-slate-600 line-clamp-2 mb-6 leading-relaxed">
                   {state.tagline}
                 </p>
 
-                <div className="grid grid-cols-2 gap-3 mb-6 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80">
+                <div className="grid grid-cols-2 gap-3 mb-6 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
                   <div>
                     <span className="text-xs text-slate-500 block font-medium">Avg Tech Base</span>
-                    <span className="text-sm font-bold text-slate-200">{state.stats.avgTechSalary}</span>
+                    <span className="text-sm font-bold text-slate-900">{state.stats.avgTechSalary}</span>
                   </div>
                   <div>
                     <span className="text-xs text-slate-500 block font-medium">State Income Tax</span>
-                    <span className="text-sm font-bold text-emerald-400">{state.stats.stateIncomeTax}</span>
+                    <span className="text-sm font-bold text-emerald-700">{state.stats.stateIncomeTax}</span>
                   </div>
                   <div>
                     <span className="text-xs text-slate-500 block font-medium">Median Rent</span>
-                    <span className="text-sm font-bold text-slate-200">{state.stats.medianRent}</span>
+                    <span className="text-sm font-bold text-slate-900">{state.stats.medianRent}</span>
                   </div>
                   <div>
                     <span className="text-xs text-slate-500 block font-medium">Top Hub</span>
-                    <span className="text-sm font-bold text-blue-400 truncate block">{state.keyHubs[0]}</span>
+                    <span className="text-sm font-bold text-blue-600 truncate block">{state.keyHubs[0]}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-sm font-semibold text-blue-400 group-hover:translate-x-1 transition-transform pt-2 border-t border-slate-800/80">
-                <span>View {state.name} Jobs & Tax Breakdown</span>
+              <div className="flex items-center justify-between text-sm font-semibold text-blue-600 group-hover:translate-x-0.5 transition-transform pt-3 border-t border-slate-100">
+                <span>View {state.name} Jobs &amp; Tax Breakdown</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
             </Link>
