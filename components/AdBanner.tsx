@@ -102,8 +102,8 @@ export default function AdBanner({ adKey, host, width, height, className }: Prop
   return (
     <div
       ref={containerRef}
-      className={className}
-      style={{ width, height, maxWidth: '100%', overflow: 'hidden' }}
+      className={`flex items-center justify-center overflow-hidden rounded-lg ${className ?? ''}`}
+      style={{ width, height, maxWidth: '100%' }}
     />
   );
 }
