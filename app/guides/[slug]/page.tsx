@@ -1,5 +1,4 @@
 import AdSlot from '@/components/AdSlot';
-import NativeAdSlot from '@/components/NativeAdSlot';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -272,8 +271,6 @@ export default async function GuideDetailPage({ params }: Props) {
         </div>
 
       </div>
-
-      <NativeAdSlot />
 
     </div>
   );
