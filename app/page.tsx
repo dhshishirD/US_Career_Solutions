@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import AdSlot from '@/components/AdSlot';
 import { 
   Search, 
   Sparkles,
@@ -900,6 +901,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <AdSlot />
 
       {/* =========================================================================
           8. COMMUNITY & DIRECT CLARIFICATION DESK

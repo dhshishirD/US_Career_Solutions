@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { BookOpen } from 'lucide-react';
 import { MASTER_GUIDES } from '@/lib/guides-data';
 import GuidesClient from './GuidesClient';
+import AdSlot from '@/components/AdSlot';
 
 export const metadata: Metadata = {
   title: 'US Career, Visa & Scholarship Intelligence Guides | US Career Solutions',
@@ -29,6 +30,8 @@ export default function GuidesPage() {
 
       {/* Interactive Category Hubs & Guides Grid */}
       <GuidesClient guides={MASTER_GUIDES} />
+
+      <AdSlot />
 
     </div>
   );

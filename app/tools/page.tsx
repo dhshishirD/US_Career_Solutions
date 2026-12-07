@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import AdSlot from '@/components/AdSlot';
 import { 
   Calculator, 
   FileText, 
@@ -180,6 +181,8 @@ export default function ToolsDirectoryPage() {
             );
           })}
         </div>
+
+        <AdSlot />
 
         {/* Statutory E-E-A-T Guarantee Card */}
         <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/40 border border-slate-800 rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto">

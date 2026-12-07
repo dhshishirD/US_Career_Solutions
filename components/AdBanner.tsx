@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 type Props = {
   adKey: string;
@@ -10,21 +10,100 @@ type Props = {
   className?: string;
 };
 
-// Renders one Adsterra banner inside its own sandboxed iframe, so the ad
-// script cannot touch the page and two banners do not clash on atOptions.
+type AtOptions = {
+  key: string;
+  format: string;
+  height: number;
+  width: number;
+  params: Record<string, unknown>;
+};
+
+declare global {
+  interface Window {
+    atOptions?: AtOptions;
+  }
+}
+
+// Serialize Adsterra script loads so concurrent banners never overwrite each other's window.atOptions.
+let adLoadQueue: Promise<void> = Promise.resolve();
+
+function enqueueAdLoad(task: () => Promise<void>): Promise<void> {
+  const next = adLoadQueue.then(task, task);
+  adLoadQueue = next.catch(() => {});
+  return next;
+}
+
 export default function AdBanner({ adKey, host, width, height, className }: Props) {
-  const srcDoc = `<!DOCTYPE html><html><body style="margin:0;overflow:hidden"><script>atOptions={'key':'${adKey}','format':'iframe','height':${height},'width':${width},'params':{}};</script><script data-cfasync="false" src="https://${host}/22/${adKey}"></script></body></html>`;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+    let observer: IntersectionObserver | null = null;
+
+    const loadAd = () => {
+      if (cancelled || !containerRef.current) return;
+
+      enqueueAdLoad(
+        () =>
+          new Promise<void>((resolve) => {
+            if (cancelled || !containerRef.current) {
+              resolve();
+              return;
+            }
+
+            containerRef.current.innerHTML = '';
+            window.atOptions = {
+              key: adKey,
+              format: 'iframe',
+              height,
+              width,
+              params: {},
+            };
+
+            const script = document.createElement('script');
+            script.src = `https://${host}/22/${adKey}`;
+            script.async = true;
+            script.setAttribute('data-cfasync', 'false');
+            script.onload = () => resolve();
+            script.onerror = () => resolve();
+            containerRef.current.appendChild(script);
+          })
+      );
+    };
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer?.disconnect();
+            observer = null;
+            loadAd();
+          }
+        },
+        { rootMargin: '200px 0px' }
+      );
+      observer.observe(container);
+    } else {
+      loadAd();
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      if (container) {
+        container.innerHTML = '';
+      }
+    };
+  }, [adKey, host, width, height]);
+
   return (
-    <iframe
-      title="Advertisement"
-      srcDoc={srcDoc}
-      width={width}
-      height={height}
-      loading="lazy"
-      scrolling="no"
-      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    <div
+      ref={containerRef}
       className={className}
-      style={{ border: 0, width, height, maxWidth: '100%' }}
+      style={{ width, height, maxWidth: '100%', overflow: 'hidden' }}
     />
   );
 }
