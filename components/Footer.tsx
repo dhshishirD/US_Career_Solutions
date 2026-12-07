@@ -1,159 +1,190 @@
 import React from 'react';
 import Link from 'next/link';
-import { Briefcase, Heart, MessageCircle, Send, ExternalLink, ShieldCheck } from 'lucide-react';
-import GlassdoorDirectory from './GlassdoorDirectory';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 mt-auto">
-      {/* Glassdoor-Style Trending Mega Directory */}
-      <GlassdoorDirectory />
-
+    <footer className="bg-slate-50 text-slate-600 border-t border-slate-200 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-          
-          {/* Brand Info */}
-          <div className="md:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg overflow-hidden shadow border border-slate-700/50 flex-shrink-0">
-                <img src="/icon.svg" alt="US Career Solutions Icon" className="w-full h-full object-cover" />
-              </div>
-              <span className="text-lg font-bold text-white tracking-tight">
-                US<span className="text-blue-500">Career</span>Solutions
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
+          {/* Brand */}
+          <div className="lg:col-span-2 space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <img
+                src="/icon.svg"
+                alt="US Career Solutions"
+                width={28}
+                height={28}
+                className="w-7 h-7 rounded-lg border border-slate-200 object-cover"
+              />
+              <span className="text-base font-bold text-slate-900 tracking-tight">
+                US<span className="text-blue-600">Career</span>Solutions
               </span>
             </Link>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Your trusted automated hub for everyday verified USA jobs, top 100% fully-funded university scholarships, candidate talent showcase, and 1-on-1 US career solutions.
+            <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
+              Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, and practical career tools.
             </p>
-            <div className="flex items-center gap-4 pt-2">
-              <a 
-                href="https://wa.me/8801981505761?text=Hi%20Jobs%20in%20USA%2C%20I%20need%20assistance" 
-                target="_blank" 
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-slate-500">
+              <a
+                href="https://wa.me/8801981505761?text=Hi%20US%20Career%20Solutions%2C%20I%20need%20assistance"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-medium"
+                className="hover:text-slate-900 transition-colors"
               >
-                Official WhatsApp: +880 1981-505761 <ExternalLink className="w-3 h-3" />
+                WhatsApp Support
               </a>
-              <span className="hidden sm:inline text-slate-600">•</span>
-              <a 
-                href="https://www.facebook.com/profile.php?id=61573335766965" 
-                target="_blank" 
+              <span className="text-slate-300">·</span>
+              <a
+                href="https://t.me/usacareeroppurtunity"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 font-medium"
+                className="hover:text-slate-900 transition-colors"
               >
-                Official Facebook: Jobs in USA <ExternalLink className="w-3 h-3" />
+                Telegram
+              </a>
+              <span className="text-slate-300">·</span>
+              <a
+                href="https://www.facebook.com/profile.php?id=61573335766965"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-slate-900 transition-colors"
+              >
+                Facebook
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Jobs & Directories */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-3">
-              Explore Opportunities
+            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
+              Jobs &amp; Directories
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/jobs" className="hover:text-white transition-colors">
-                  Daily US Jobs & Remote
+                <Link href="/jobs" className="hover:text-slate-900 transition-colors">
+                  All US &amp; Remote Jobs
                 </Link>
               </li>
               <li>
-                <Link href="/scholarships" className="text-indigo-400 font-bold hover:text-indigo-300 transition-colors">
-                  🎓 USA Uni Scholarships & GRA/GTA
+                <Link href="/jobs/cap-exempt-directory" className="hover:text-slate-900 transition-colors">
+                  Cap-Exempt H-1B
                 </Link>
               </li>
               <li>
-                <Link href="/guides" className="text-amber-400 font-bold hover:text-amber-300 transition-colors">
-                  📖 Career & Visa Master Guides (17)
+                <Link href="/jobs/nursing-schedule-a-directory" className="hover:text-slate-900 transition-colors">
+                  Nursing Schedule A
                 </Link>
               </li>
               <li>
-                <Link href="/talent" className="text-blue-400 font-bold hover:text-blue-300 transition-colors">
-                  👥 Talent Showcase Board
+                <Link href="/jobs/seasonal-h2-directory" className="hover:text-slate-900 transition-colors">
+                  H-2A / H-2B Seasonal
                 </Link>
               </li>
               <li>
-                <Link href="/learn" className="text-indigo-400 font-bold hover:text-indigo-300 transition-colors">
-                  🎯 Interview & Salary Intelligence
+                <Link href="/landing/us-remote-jobs-w8ben" className="hover:text-slate-900 transition-colors">
+                  US Remote (W-8BEN)
                 </Link>
               </li>
               <li>
-                <Link href="/recruiters" className="text-slate-300 hover:text-white transition-colors">
-                  🏢 For Employers & Recruiters
+                <Link href="/jobs/states" className="hover:text-slate-900 transition-colors">
+                  50-State Salary Radar
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Career Tools & Support */}
+          {/* Scholarships & Guides */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-3">
-              Career Care & Services
+            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
+              Scholarships &amp; Guides
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/services" className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
-                  ★ 1-on-1 Career Consultation ($29 USD)
+                <Link href="/scholarships" className="hover:text-slate-900 transition-colors">
+                  USA Scholarships &amp; GRA/GTA
                 </Link>
               </li>
               <li>
-                <Link href="/tools/j1-waiver-advisor" className="text-amber-400 font-bold hover:text-amber-300 transition-colors">
-                  ⚖️ J-1 2-Year Rule (212e) Waiver Advisor
+                <Link href="/scholarships/fee-waiver-directory" className="hover:text-slate-900 transition-colors">
+                  Application Fee Waivers
                 </Link>
               </li>
               <li>
-                <Link href="/tools/w8ben-validator" className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
-                  📄 Form W-8BEN Compliance Validator
+                <Link href="/guides" className="hover:text-slate-900 transition-colors">
+                  Career &amp; Visa Guides
                 </Link>
               </li>
               <li>
-                <Link href="/tools/ats-scanner" className="hover:text-white transition-colors">
-                  AI ATS Resume Tailorer
+                <Link href="/talent" className="hover:text-slate-900 transition-colors">
+                  Talent Board
                 </Link>
               </li>
               <li>
-                <Link href="/tools/visa-checker" className="hover:text-white transition-colors">
-                  Company Visa Sponsor Radar
+                <Link href="/recruiters" className="hover:text-slate-900 transition-colors">
+                  For Recruiters
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Tools & Services */}
+          <div>
+            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
+              Tools &amp; Services
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/tools" className="hover:text-slate-900 transition-colors">
+                  All Free Tools
                 </Link>
               </li>
               <li>
-                <Link href="/tools/outreach-gen" className="hover:text-white transition-colors">
-                  Recruiter Outreach Generator
+                <Link href="/tools/ats-scanner" className="hover:text-slate-900 transition-colors">
+                  ATS Resume Scanner
                 </Link>
               </li>
               <li>
-                <Link href="/tracker" className="hover:text-white transition-colors">
-                  Application Tracker (CRM)
+                <Link href="/tools/salary-tax-calculator" className="hover:text-slate-900 transition-colors">
+                  Salary &amp; Tax Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/visa-checker" className="hover:text-slate-900 transition-colors">
+                  Visa Sponsor Checker
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-slate-900 transition-colors">
+                  1-on-1 Career Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:text-slate-900 transition-colors">
+                  Pricing
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Disclaimer & Copyright */}
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <div className="flex items-center gap-4 flex-wrap">
-            <p>
-              © {new Date().getFullYear()} US Career Solutions. Independent public jobs & scholarship intelligence platform.
-            </p>
-            <Link href="/about" className="text-slate-400 hover:text-white underline transition-colors">
-              About Us
+        {/* Bottom Legal Bar */}
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} US Career Solutions. Independent career &amp; scholarship platform.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/about" className="hover:text-slate-900 transition-colors">
+              About
             </Link>
-            <Link href="/contact" className="text-slate-400 hover:text-white underline transition-colors">
-              Contact & Support
+            <Link href="/contact" className="hover:text-slate-900 transition-colors">
+              Contact
             </Link>
-            <Link href="/disclaimer" className="text-slate-400 hover:text-white underline transition-colors">
-              Legal Disclaimer
+            <Link href="/disclaimer" className="hover:text-slate-900 transition-colors">
+              Disclaimer
             </Link>
-            <Link href="/privacy" className="text-slate-400 hover:text-white underline transition-colors">
-              Privacy Policy
+            <Link href="/privacy" className="hover:text-slate-900 transition-colors">
+              Privacy
             </Link>
-            <Link href="/terms" className="text-slate-400 hover:text-white underline transition-colors">
-              Terms of Service
+            <Link href="/terms" className="hover:text-slate-900 transition-colors">
+              Terms
             </Link>
-          </div>
-          <div className="flex items-center gap-1 text-slate-400">
-            Built with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 mx-1" /> for the global international talent community.
           </div>
         </div>
       </div>
