@@ -189,11 +189,36 @@ export default async function GuideDetailPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Article HTML Content */}
-          <div 
-            className="guide-article-content max-w-none"
-            dangerouslySetInnerHTML={{ __html: guide.contentHtml }}
-          />
+          {/* Article HTML Content (split at middle <h2> for a clean in-article ad) */}
+          {(() => {
+            const h2Matches = [...guide.contentHtml.matchAll(/<h2\b/gi)];
+            if (h2Matches.length >= 3) {
+              const splitIdx = h2Matches[Math.floor(h2Matches.length / 2)].index ?? -1;
+              if (splitIdx > 0) {
+                const firstHalf = guide.contentHtml.slice(0, splitIdx);
+                const secondHalf = guide.contentHtml.slice(splitIdx);
+                return (
+                  <>
+                    <div
+                      className="guide-article-content max-w-none"
+                      dangerouslySetInnerHTML={{ __html: firstHalf }}
+                    />
+                    <AdSlot />
+                    <div
+                      className="guide-article-content max-w-none"
+                      dangerouslySetInnerHTML={{ __html: secondHalf }}
+                    />
+                  </>
+                );
+              }
+            }
+            return (
+              <div
+                className="guide-article-content max-w-none"
+                dangerouslySetInnerHTML={{ __html: guide.contentHtml }}
+              />
+            );
+          })()}
 
           {/* Embedded Interactive Tool CTA Card */}
           <div className="my-10 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
