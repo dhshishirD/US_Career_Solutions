@@ -715,7 +715,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
               </div>
 
               {/* Zero-Fee Banking Recommendation */}
-              <div className="bg-gradient-to-r from-emerald-900/60 to-slate-50 rounded-3xl p-6 sm:p-8 border border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="bg-emerald-50/70 rounded-2xl p-6 sm:p-8 border border-emerald-200 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-1.5 max-w-xl">
                   <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">USD Payout Setup</span>
                   <h4 className="text-xl font-bold text-slate-900">

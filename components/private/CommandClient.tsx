@@ -461,7 +461,7 @@ export default function AdminPage() {
             <div className="space-y-6">
               
               {/* Fulfillment Hero Banner */}
-              <div className="bg-gradient-to-r from-blue-900 via-blue-50 to-slate-50 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="bg-white border border-slate-200 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-900/80 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
@@ -797,7 +797,7 @@ export default function AdminPage() {
             <div className="space-y-6">
               
               {/* Daily Publishing Progress Banner */}
-              <div className="bg-gradient-to-r from-blue-900 via-blue-50 to-slate-50 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="bg-white border border-slate-200 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-900/80 px-2.5 py-0.5 rounded-full">

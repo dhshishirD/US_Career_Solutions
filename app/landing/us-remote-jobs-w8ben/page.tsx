@@ -75,7 +75,7 @@ export default function USRemoteJobsLandingPage() {
       </div>
 
       {/* Tailor Resume Callout */}
-      <div className="bg-gradient-to-r from-emerald-900 to-slate-950 rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-800/60 border border-emerald-400/30 px-3 py-1 rounded-full">
             ★ Resume Optimization

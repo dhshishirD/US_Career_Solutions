@@ -153,14 +153,14 @@ function JobsContent() {
       )}
 
       {/* Explore by US State Banner */}
-      <div className="mt-6 p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+      <div className="mt-6 p-5 rounded-2xl bg-white border border-slate-200 text-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3.5">
-          <div className="p-2.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex-shrink-0">
+          <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex-shrink-0">
             <Compass className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold text-blue-400 uppercase tracking-wider">Geographic Career Intelligence</div>
-            <h2 className="text-base font-bold text-white">Explore Jobs by Top US States (Salaries, State Tax & Top H-1B Sponsors)</h2>
+            <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">Geographic Career Intelligence</div>
+            <h2 className="text-base font-bold text-slate-900">Explore Jobs by Top US States (Salaries, State Tax &amp; Top H-1B Sponsors)</h2>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -174,7 +174,7 @@ function JobsContent() {
             <Link
               key={st.slug}
               href={`/jobs/states/${st.slug}`}
-              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-blue-600 border border-slate-700 hover:border-blue-500 text-slate-200 hover:text-white transition-all shadow-sm"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white transition-colors"
             >
               {st.code} ({st.name})
             </Link>

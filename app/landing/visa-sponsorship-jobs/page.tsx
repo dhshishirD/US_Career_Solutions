@@ -165,7 +165,7 @@ export default function VisaSponsorshipJobsLandingPage() {
       </div>
 
       {/* Consultation Banner */}
-      <div className="bg-gradient-to-r from-indigo-900 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center">
+      <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center">
         <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
           Need 1-on-1 Guidance on US Visa Pathways & Interviews?
         </h2>

@@ -178,7 +178,7 @@ export default function JobscanAlternativePage() {
       </div>
 
       {/* Call to Action Banner */}
-      <div className="bg-gradient-to-r from-blue-900 to-indigo-950 rounded-3xl p-8 sm:p-12 text-white text-center shadow-xl">
+      <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12 text-white text-center shadow-xl">
         <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
           Ready to Test Your Resume Score for Free?
         </h2>

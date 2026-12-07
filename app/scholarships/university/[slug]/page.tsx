@@ -334,7 +334,7 @@ export default async function UniversityScholarshipPage({ params }: PageProps) {
             </div>
 
             {/* Interactive Calculator CTA */}
-            <div className="bg-gradient-to-br from-emerald-950/40 via-slate-50 to-slate-50 border border-emerald-500/30 rounded-3xl p-6 space-y-4">
+            <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-6 space-y-4">
               <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 w-fit">
                 <Zap className="w-6 h-6" />
               </div>

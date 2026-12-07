@@ -326,7 +326,7 @@ export default function StateTaxComparePage() {
         </div>
 
         {/* Key Takeaway Verdict Box */}
-        <div className="bg-gradient-to-r from-blue-900/30 via-indigo-900/30 to-purple-900/30 border border-blue-500/30 rounded-3xl p-8 mb-12 shadow-xl">
+        <div className="bg-gradient-to-r from-blue-50 via-slate-50 to-indigo-50 border border-blue-500/30 rounded-3xl p-8 mb-12 shadow-xl">
           <div className="flex items-start gap-4">
             <div className="p-3 rounded-2xl bg-blue-500/20 text-blue-600 border border-blue-500/30 flex-shrink-0">
               <Sparkles className="w-6 h-6" />

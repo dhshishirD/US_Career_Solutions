@@ -553,7 +553,7 @@ Sincerely,
         </section>
 
         {/* High-Converting CTA Box */}
-        <div className="bg-gradient-to-r from-emerald-950/60 via-slate-50 to-teal-950/60 border border-emerald-500/30 rounded-3xl p-8 sm:p-10 mb-12 shadow-2xl text-center">
+        <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-8 sm:p-10 mb-12 shadow-sm text-center">
           <div className="max-w-3xl mx-auto">
             <span className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
               Free AI Career & Education Suite

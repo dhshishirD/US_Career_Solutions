@@ -413,7 +413,7 @@ export default function LcaSalarySearchPage() {
         </section>
 
         {/* High-Converting CTA Box */}
-        <div className="bg-gradient-to-r from-blue-900/30 via-indigo-900/30 to-purple-900/30 border border-blue-500/30 rounded-3xl p-8 sm:p-10 mb-12 shadow-2xl text-center">
+        <div className="bg-gradient-to-r from-blue-50 via-slate-50 to-indigo-50 border border-blue-500/30 rounded-3xl p-8 sm:p-10 mb-12 shadow-2xl text-center">
           <div className="max-w-3xl mx-auto">
             <span className="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-xs font-bold uppercase tracking-wider mb-4 inline-block">
               Take the Next Step in Your US Career

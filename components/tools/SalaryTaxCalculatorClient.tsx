@@ -336,8 +336,8 @@ export default function SalaryTaxCalculatorPage() {
         <div className="lg:col-span-6 space-y-5">
           
           {/* Main Take-Home Card */}
-          <div className="bg-gradient-to-br from-white via-slate-800 to-blue-50 rounded-2xl p-6 sm:p-8 text-slate-900 shadow-xl border border-slate-200">
-            <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-emerald-400 text-slate-950 tracking-wider">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 text-slate-900 shadow-sm border border-slate-200">
+            <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 tracking-wider">
               ★ Estimated Net Take-Home Pay
             </span>
 

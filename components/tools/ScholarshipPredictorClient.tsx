@@ -277,13 +277,13 @@ Best regards,
           <div className="lg:col-span-6 space-y-5">
             
             {/* Probability Card */}
-            <div className="bg-gradient-to-br from-white via-slate-800 to-blue-50 rounded-2xl p-6 sm:p-8 text-slate-900 shadow-xl border border-slate-200">
-              <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-purple-400 text-slate-950 tracking-wider">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 text-slate-900 shadow-sm border border-slate-200">
+              <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-purple-100 text-purple-800 tracking-wider">
                 ★ 100% Full Funding Probability
               </span>
 
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl sm:text-6xl font-black text-purple-300">
+                <span className="text-4xl sm:text-6xl font-black text-purple-700">
                   {fundingScore}%
                 </span>
                 <span className="text-xs sm:text-sm text-slate-600 font-bold">

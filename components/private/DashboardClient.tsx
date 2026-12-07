@@ -1753,7 +1753,7 @@ Verified U.S. Equivalency & Institutional Credentials`;
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-900 via-blue-50 to-slate-50 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-700 px-2.5 py-0.5 rounded-full border border-blue-500/30">

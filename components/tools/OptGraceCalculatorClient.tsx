@@ -198,15 +198,15 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               
               {/* Card 1: 60-Day Deadline */}
-              <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 text-white p-6 rounded-3xl border border-indigo-500/40 shadow-xl relative overflow-hidden">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-1 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-indigo-400" />
+              <div className="bg-white text-slate-900 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-blue-600" />
                   Final 60-Day USCIS Deadline
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-white mt-2">
+                <div className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
                   {results.gracePeriodEndFormatted}
                 </div>
-                <div className="mt-3 text-xs text-indigo-200 flex items-center gap-1">
+                <div className="mt-3 text-xs text-slate-600 flex items-center gap-1">
                   <span>{results.daysUntilGraceEnd > 0 ? `${results.daysUntilGraceEnd} days remaining from today` : 'Grace period expired'}</span>
                 </div>
               </div>

@@ -390,7 +390,7 @@ export default async function StateDetailPage({ params }: Props) {
         </section>
 
         {/* Insider State Tips */}
-        <section className="mb-14 bg-gradient-to-r from-blue-900/20 via-indigo-900/20 to-purple-900/20 border border-blue-500/20 rounded-2xl p-8">
+        <section className="mb-14 bg-gradient-to-r from-blue-50 via-slate-50 to-indigo-50 border border-blue-500/20 rounded-2xl p-8">
           <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-blue-600" />
             <span>Insider Relocation & Career Tips for {state.name}</span>

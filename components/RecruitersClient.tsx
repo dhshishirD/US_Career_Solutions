@@ -99,7 +99,7 @@ export default function RecruitersPage() {
             </ul>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-900 to-blue-50 text-slate-900 rounded-2xl p-6 shadow-md">
+          <div className="bg-white border border-slate-200 text-slate-900 rounded-2xl p-6 shadow-md">
             <h4 className="text-base font-bold text-slate-900 mb-1.5">
               Need Dedicated Scouting / Custom Batch Hiring?
             </h4>

@@ -253,17 +253,17 @@ export default function EB1AO1EvaluatorPage() {
     tier = 'exceptional';
     tierBadge = 'Exceptional Profile — High Approval Probability (Top 5% of Field)';
     tierColor = 'text-emerald-700 border-emerald-500/30';
-    tierBg = 'from-emerald-950/40 via-slate-50 to-slate-50 border-emerald-500/30';
+    tierBg = 'from-emerald-50 via-white to-white border-emerald-200';
   } else if (meetsStep1Threshold && finalScore >= 60) {
     tier = 'strong';
     tierBadge = 'Competitive Profile — Moderate Approval Probability (Needs Kazarian Polish)';
     tierColor = 'text-blue-600 border-blue-500/30';
-    tierBg = 'from-blue-950/40 via-slate-50 to-slate-50 border-blue-500/30';
+    tierBg = 'from-blue-50 via-white to-white border-blue-500/30';
   } else if (meetsStep1Threshold) {
     tier = 'borderline';
     tierBadge = 'Borderline Case — High Risk of USCIS Request for Evidence (RFE)';
     tierColor = 'text-amber-700 border-amber-500/30';
-    tierBg = 'from-amber-950/40 via-slate-50 to-slate-50 border-amber-500/30';
+    tierBg = 'from-amber-50 via-white to-white border-amber-200';
   } else {
     tier = 'high_risk';
     tierBadge = 'Deficient Case — Fails 8 CFR 3-Prong Minimum Threshold';
