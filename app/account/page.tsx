@@ -1,18 +1,12 @@
-'use client';
+import React from 'react';
+import type { Metadata } from 'next';
+import AccountClient from '@/components/private/AccountClient';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+export const metadata: Metadata = {
+  title: 'Account | US Career Solutions',
+  robots: { index: false, follow: false },
+};
 
 export default function AccountPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace('/dashboard');
-  }, [router]);
-
-  return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-      <div className="text-xs font-bold text-slate-400">Loading Candidate Dashboard...</div>
-    </div>
-  );
+  return <AccountClient />;
 }
