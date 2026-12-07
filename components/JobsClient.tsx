@@ -3,7 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import AdSlot from '@/components/AdSlot';
+import NativeAdSlot from '@/components/NativeAdSlot';
 import { 
   Search, 
   Filter, 
@@ -443,7 +443,7 @@ function JobsContent() {
 
       </div>
 
-      <AdSlot />
+      <NativeAdSlot />
 
       {/* Comprehensive Editorial & Statutory Guide */}
       <div className="mt-16 bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm space-y-8 text-slate-700">
