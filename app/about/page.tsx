@@ -72,52 +72,52 @@ export default function AboutUsPage() {
       </div>
 
       {/* Editorial Methodology & Verification Protocol */}
-      <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 space-y-6 shadow-xl">
-        <div className="border-b border-slate-800 pb-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Editorial Integrity & E-E-A-T</span>
-          <h2 className="text-2xl font-bold text-white mt-1">Our Data Verification & Research Standards</h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+      <div className="bg-white border border-slate-200 text-slate-900 rounded-2xl p-8 sm:p-10 space-y-6 shadow-sm">
+        <div className="border-b border-slate-200 pb-4">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Editorial Integrity &amp; E-E-A-T</span>
+          <h2 className="text-2xl font-bold text-slate-900 mt-1">Our Data Verification &amp; Research Standards</h2>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Every piece of data, guide, and interactive calculator on our platform is built upon official statutory sources.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-300 leading-relaxed">
-          <div className="space-y-2 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
-              <Scale className="w-4 h-4 text-emerald-400" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
+          <div className="space-y-2 bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <Scale className="w-4 h-4 text-blue-600" />
               1. Statutory Legal Alignment
             </div>
-            <p className="text-slate-400">
+            <p className="text-slate-600">
               Our visa roadmaps and guides cite official statutes including <strong>INA § 214(g)(5)</strong> (Cap-Exempt H-1B), <strong>8 CFR § 214.2</strong> (F-1 OPT/CPT), <strong>20 CFR § 656.5</strong> (Schedule A Green Cards), and <strong>USCIS *Matter of Dhanasar*</strong> (EB-2 NIW).
             </p>
           </div>
 
-          <div className="space-y-2 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              2. Wage & Filing Data Verification
+          <div className="space-y-2 bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-blue-600" />
+              2. Wage &amp; Filing Data Verification
             </div>
-            <p className="text-slate-400">
+            <p className="text-slate-600">
               Salary tools index official <strong>US Department of Labor (DOL) Form ETA-9035</strong> filings and BLS Occupational Employment and Wage Statistics (OEWS) to ensure accurate Prevailing Wage and Adverse Effect Wage Rates.
             </p>
           </div>
 
-          <div className="space-y-2 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="space-y-2 bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-blue-600" />
               3. Direct Employer Linkage
             </div>
-            <p className="text-slate-400">
+            <p className="text-slate-600">
               We never act as recruitment brokers or charge job seekers placement fees. All job cards route applicants directly to official company career portals (Workday, Greenhouse, Lever, Taleo) and hospital boards.
             </p>
           </div>
 
-          <div className="space-y-2 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
-            <div className="font-bold text-white text-sm flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-emerald-400" />
+          <div className="space-y-2 bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600" />
               4. Continuous Editorial Review
             </div>
-            <p className="text-slate-400">
+            <p className="text-slate-600">
               Our technical guides and policy analyses are audited monthly by our career intelligence editors to reflect changes in USCIS filing fees, Visa Bulletins, and IRS tax guidelines.
             </p>
           </div>

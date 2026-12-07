@@ -74,15 +74,15 @@ export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }
         />
       </div>
 
-      {/* 2. Interactive Share Floating Bar */}
-      <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 my-8 shadow-xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* 2. Interactive Share Bar */}
+      <div className="bg-slate-50 text-slate-900 rounded-2xl p-4 sm:p-5 my-8 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-black">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
             <Share2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-slate-100">Found this guide helpful?</div>
-            <div className="text-xs text-slate-400">Share with fellow international job seekers & students</div>
+            <div className="text-sm font-bold text-slate-900">Found this guide helpful?</div>
+            <div className="text-xs text-slate-500">Share with fellow international job seekers &amp; students</div>
           </div>
         </div>
 

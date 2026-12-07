@@ -253,15 +253,15 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div className="bg-slate-50 border border-slate-200 text-slate-900 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
           <div className="space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
               1-on-1 Career Support
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Need help with your US resume or application?
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Get a tailored US-format ATS CV, targeted job strategy, or scholarship SOP review starting from $10.
             </p>
           </div>
@@ -269,7 +269,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-col gap-2.5">
             <Link
               href="/services"
-              className="w-full py-2.5 px-4 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-sm font-semibold text-center transition-colors"
+              className="w-full py-2.5 px-4 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-sm font-semibold text-center transition-colors"
             >
               Explore 1-on-1 Services
             </Link>
@@ -277,7 +277,7 @@ export default function HomePage() {
               href="https://wa.me/8801981505761?text=Hi%20US%20Career%20Solutions%2C%20I%20need%20help%20with%20my%20US%20application"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 rounded-lg border border-slate-700 hover:border-slate-600 text-slate-200 text-sm font-medium text-center transition-colors"
+              className="w-full py-2.5 px-4 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-slate-700 text-sm font-medium text-center transition-colors"
             >
               Chat on WhatsApp
             </a>

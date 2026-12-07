@@ -50,34 +50,32 @@ export default function GuidesClient({ guides }: Props) {
     <div>
       {/* Featured Master Blueprint Banner (Only shown if ALL or no search) */}
       {featuredGuide && selectedCategory === 'ALL' && !searchQuery && (
-        <div className="mb-12 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden group border border-slate-700/50">
-          <div className="absolute -right-12 -top-12 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 max-w-3xl">
-            <span className="inline-block bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md mb-4 tracking-wider">
-              ★ Featured Master Intelligence Dossier
+        <div className="mb-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+          <div className="max-w-3xl">
+            <span className="inline-block bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold uppercase px-2.5 py-1 rounded-md mb-3 tracking-wider">
+              Featured Blueprint
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight mb-3">
-              <Link href={`/guides/${featuredGuide.slug}`} className="hover:text-blue-300 transition-colors">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-3">
+              <Link href={`/guides/${featuredGuide.slug}`} className="hover:text-blue-600 transition-colors">
                 {featuredGuide.title}
               </Link>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+            <p className="text-sm text-slate-600 leading-relaxed mb-5">
               {featuredGuide.excerpt}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 mb-6">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-6">
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-amber-400" />
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
                 {featuredGuide.readTime}
               </span>
-              <span>•</span>
-              <span className="text-slate-300 font-medium">By {featuredGuide.author.name}</span>
+              <span>·</span>
+              <span className="text-slate-700 font-medium">By {featuredGuide.author.name}</span>
             </div>
 
             <Link
               href={`/guides/${featuredGuide.slug}`}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-6 py-3 rounded-xl shadow-lg transition-all"
+              className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
             >
               Read Complete Blueprint
               <ArrowRight className="w-4 h-4" />

@@ -210,19 +210,19 @@ export default function ServicesPage() {
       </div>
 
       {/* Booking & Instant Contact Hub */}
-      <div className="bg-gradient-to-tr from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-10 text-white shadow-2xl">
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-10 text-slate-900 shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           
           {/* Left Info */}
           <div className="space-y-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                 Chat With Us on WhatsApp
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-3">
                 Ready to Start? Talk to Us Instantly
               </h2>
-              <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                 You will be connected directly with our lead US career specialist. We provide complete transparent guidance with zero false promises.
               </p>
             </div>
@@ -263,15 +263,15 @@ export default function ServicesPage() {
             </div>
 
             {/* Flexible Global Payment Badges */}
-            <div className="pt-4 border-t border-slate-800">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
+            <div className="pt-4 border-t border-slate-200">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">
                 Accepted Payment Methods (100% Secure in USD)
               </span>
-              <div className="flex items-center gap-2 flex-wrap text-xs text-slate-300">
-                <span className="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-md">International Credit / Debit Cards</span>
-                <span className="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-md">Wise / Wire Transfer</span>
-                <span className="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-md">PayPal</span>
-                <span className="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-md">Payoneer / Direct Transfer</span>
+              <div className="flex items-center gap-2 flex-wrap text-xs text-slate-700">
+                <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-md">International Credit / Debit Cards</span>
+                <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-md">Wise / Wire Transfer</span>
+                <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-md">PayPal</span>
+                <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-md">Payoneer / Direct Transfer</span>
               </div>
             </div>
           </div>
