@@ -695,6 +695,37 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
           </div>
         )}
 
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+          <span className="text-slate-600">Preparing a J-1 No-Objection or Cap-Exempt transition?</span>
+          <div className="flex flex-wrap gap-3">
+            <a href="/cover-letters/j1-waiver-no-objection-support-letter" className="text-[#2563EB] hover:underline">
+              J-1 No-Objection Request Letter (.docx) →
+            </a>
+            <a href="/resume-templates/j1-trainee-cap-exempt-research-cv" className="text-[#2563EB] hover:underline">
+              J-1 / Cap-Exempt Research CV →
+            </a>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'Can I file an EB-2 NIW I-140 while subject to the J-1 212(e) 2-year rule?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Yes. You can file and obtain Form I-140 approval while subject to INA § 212(e), though the 2-year home residency requirement must be satisfied or waived before Form I-485 adjustment or immigrant visa issuance.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+        </div>
+
       </div>
     </div>
   );

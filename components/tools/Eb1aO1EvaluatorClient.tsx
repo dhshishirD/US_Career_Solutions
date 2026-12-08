@@ -819,6 +819,37 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
           </div>
         )}
 
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+          <span className="text-slate-600">Documenting citations, patents, and judging evidence?</span>
+          <div className="flex flex-wrap gap-3">
+            <a href="/resume-templates/eb2-niw-eb1a-petition-cv" className="text-[#2563EB] hover:underline">
+              EB-1A / O-1 Petition CV (.docx) →
+            </a>
+            <a href="/cover-letters/eb2-niw-proposed-endeavor-recommendation-letter" className="text-[#2563EB] hover:underline">
+              Expert Support Letter Template →
+            </a>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'How many criteria are required for EB-1A or O-1A approval?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Both EB-1A and O-1A require meeting at least 3 of the 8–10 USCIS regulatory criteria (or a major one-time international award), followed by a final merits determination.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+        </div>
+
       </div>
     </div>
   );

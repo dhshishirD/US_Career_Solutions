@@ -700,6 +700,36 @@ function ATSScannerContent() {
             </p>
           </div>
         </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+          <span className="text-slate-600">Need a clean, ATS-parseable A4 resume or plain-text export?</span>
+          <div className="flex flex-wrap gap-3">
+            <a href="/resume-templates" className="text-[#2563EB] hover:underline">
+              43 A4 US Resume Templates (.docx / .txt / .tex) →
+            </a>
+            <a href="/cover-letters" className="text-[#2563EB] hover:underline">
+              10 Matching Cover Letters →
+            </a>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What makes a US resume ATS-friendly for Workday and Greenhouse?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Use standard single-column headings, clean .docx or text-selectable PDF formatting, and mirror exact skills and quantified XYZ impact bullets from the target job description.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+        </div>
       </div>
 
     </div>

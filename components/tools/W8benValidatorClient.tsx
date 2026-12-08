@@ -799,6 +799,37 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
           </div>
         </div>
 
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+          <span className="text-slate-600">Applying to US remote USD contractor roles?</span>
+          <div className="flex flex-wrap gap-3">
+            <a href="/resume-templates/remote-usd-contractor-resume" className="text-[#2563EB] hover:underline">
+              W-8BEN Remote Contractor CV (.docx) →
+            </a>
+            <a href="/cover-letters/remote-usd-contractor-w8ben-cover-letter" className="text-[#2563EB] hover:underline">
+              Remote USD Cover Letter (.docx) →
+            </a>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'Do non-US remote contractors pay 30% US tax under Form W-8BEN?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'No. Independent services performed 100% outside the United States are foreign-source income under IRC § 862(a)(3) and qualify for 0% US tax withholding when properly documented.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+        </div>
+
       </div>
     </div>
   );

@@ -435,7 +435,38 @@ export default function LearnPage() {
           >
             Chat on WhatsApp
           </a>
+          <Link
+            href="/resume-templates"
+            className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-bold transition-all"
+          >
+            43 A4 US CV Templates
+          </Link>
+          <Link
+            href="/cover-letters"
+            className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-bold transition-all"
+          >
+            10 Cover &amp; App Letters
+          </Link>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How do international candidates prepare for US visa-sponsored interviews?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Combine an ATS-compliant US resume, clear work-authorization framing (OPT, Cap-Exempt H-1B, Schedule A, or W-8BEN), and structured STAR/XYZ impact stories.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </div>
 
     </div>

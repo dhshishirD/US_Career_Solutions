@@ -465,6 +465,37 @@ export default function TalentPage() {
         </div>
       )}
 
+      <div className="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+        <span className="text-slate-600">Stand out to US recruiters with an ATS-ready CV &amp; Cover Letter:</span>
+        <div className="flex flex-wrap gap-3">
+          <a href="/resume-templates" className="text-[#2563EB] hover:underline">
+            43 A4 US CV Templates (.docx / .txt) →
+          </a>
+          <a href="/cover-letters" className="text-[#2563EB] hover:underline">
+            10 Cover &amp; Application Letters →
+          </a>
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How does the US Career Solutions Talent Board work?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Candidates publish an anonymized skills pitch and target US visa or remote USD track while keeping private contact details protected until matched.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+      </div>
+
     </div>
   );
 }

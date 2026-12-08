@@ -577,7 +577,19 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
           <div className="text-xs text-slate-500">
             Need to explore H-1B timeline options or Cap-Exempt institutions while preparing your self-petition?
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/resume-templates/eb2-niw-eb1a-petition-cv"
+              className="text-xs font-bold text-[#2563EB] hover:underline"
+            >
+              EB-2 NIW Petition CV (.docx) →
+            </Link>
+            <Link
+              href="/cover-letters/eb2-niw-proposed-endeavor-recommendation-letter"
+              className="text-xs font-bold text-[#2563EB] hover:underline"
+            >
+              EB-2 NIW Endeavor &amp; Support Letter →
+            </Link>
             <Link
               href="/guides/h1b-to-green-card-perm-i140-timeline-audit-guide-2026"
               className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
@@ -585,6 +597,25 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
               H-1B to Green Card Timeline Guide →
             </Link>
           </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What are the 3 prongs of the EB-2 NIW Matter of Dhanasar test?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'USCIS evaluates whether (1) the proposed endeavor has substantial merit and national importance, (2) the petitioner is well positioned to advance it, and (3) waiving the job offer and labor certification requirement benefits the United States.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
         </div>
       </div>
 
