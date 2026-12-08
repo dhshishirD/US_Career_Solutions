@@ -186,6 +186,52 @@ export default function ResumeTemplatesClient() {
       {/* Starter Pack + Weekly Alerts */}
       <StarterPackAlertCard defaultTrack="GRA/GTA Scholarships" />
 
+      {/* US Resume Format & ATS FAQ (SEO) */}
+      <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+            US Resume Format &amp; American CV FAQ (2026)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            Everything international and US applicants need to know before applying to USA jobs or universities.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="font-bold text-slate-900">What is the standard US resume format?</h3>
+            <p>
+              A standard US resume uses <strong>US Letter (8.5&quot; × 11&quot;)</strong> paper, reverse-chronological
+              experience, quantified impact bullets, and <strong>no photo, date of birth, marital status, or ID numbers</strong>.
+              Most professionals keep it to 1 page (2 pages for 10+ years or academic CVs).
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-bold text-slate-900">Should I download .docx or PDF for USA jobs?</h3>
+            <p>
+              Every template here gives you both. Use <strong>.docx</strong> when an employer portal asks for an editable
+              Word file (or when tailoring keywords in Microsoft Word / Google Docs), and export a clean{' '}
+              <strong>PDF</strong> when emailing recruiters or professors directly.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-bold text-slate-900">What is the difference between a US Resume and an Academic CV?</h3>
+            <p>
+              For US corporate, tech, nursing, and remote roles, submit a 1-page <strong>US Resume</strong>. For MS/PhD
+              admissions, GRA/GTA assistantships, or Postdoc roles, submit a 2–3 page{' '}
+              <strong>Academic CV</strong> listing research, publications, and teaching.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-bold text-slate-900">When should I use a resume with a photo?</h3>
+            <p>
+              For large US corporate portals (Workday, Greenhouse, iCIMS), always use a photo-free ATS layout. For
+              client-facing creative/marketing portfolios or international remote startups, our{' '}
+              <strong>With Photo · Smart</strong> templates give a clean optional headshot layout.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <NativeAdSlot />
     </div>
   );

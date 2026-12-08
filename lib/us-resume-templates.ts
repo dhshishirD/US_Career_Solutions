@@ -1082,6 +1082,640 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
       'Include ASCP / ASCPi / FPGEE / DPT credential status right in your header.',
     ],
   },
+  {
+    slug: 'us-resume-format',
+    title: 'Standard US Resume Format (American CV Sample)',
+    shortTitle: 'Standard US Resume Format',
+    category: 'Tech & Remote',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Official US Standard',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'All US ATS · Indeed · LinkedIn',
+    description: 'The exact US-standard reverse-chronological layout expected by American hiring managers — US Letter size, no photo, no DOB.',
+    seoTitle: 'US Resume Format & American CV Template (Free 2026 .docx & PDF)',
+    seoDescription: 'Download the standard US resume format (.docx & PDF) for USA jobs. Built to American HR rules: 1-page US Letter, zero personal bio, impact bullets.',
+    keywords: ['us resume format', 'us cv format', 'united states resume format', 'cv for usa jobs', 'american resume'],
+    sampleHeader: {
+      name: '[FIRST LAST]',
+      headline: '[Target US Job Title] · [Core Skill 1] · [Core Skill 2] · [Core Skill 3]',
+      contactLine: '[City, State or Country] | [Phone] | [Professional Email] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Results-oriented [Job Title] with [X]+ years of experience driving measurable outcomes in [Industry]. Proven track record of [key achievement with % or $ metric] across US and global teams.',
+    skillGroups: [
+      { label: 'Core Competencies', items: '[Hard Skill 1], [Hard Skill 2], [Hard Skill 3], [Software/Tool], [Methodology]' },
+      { label: 'Languages & Auth', items: 'English (Fluent / Native), [Work Authorization if applicable]' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: '[Most Recent Job Title]',
+        organization: '[Employer Name]',
+        location: '[City, State / Country]',
+        dates: 'Month Year – Present',
+        bullets: [
+          'Action verb + what you built or led + measurable result (e.g., increased efficiency by 28% across 15 team members).',
+          'Spearheaded [project/process], saving [$X/year] or reducing turnaround time from [X] to [Y].',
+          'Collaborated with cross-functional stakeholders to deliver [outcome] ahead of schedule.',
+        ],
+      },
+      {
+        role: '[Previous Job Title]',
+        organization: '[Previous Employer]',
+        location: '[City, Country]',
+        dates: 'Month Year – Month Year',
+        bullets: [
+          'Delivered [measurable achievement] while maintaining 99% quality and compliance accuracy.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: '[Degree, e.g., B.S. / M.S. in Field]',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: 'Year',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS & AWARDS',
+    extraItems: [
+      '[Relevant US-recognized Certification or License]',
+      '[Notable Award or Published Work]',
+    ],
+    usTips: [
+      'Never include photo, date of birth, father/mother name, religion, marital status, or nationality on a standard US corporate resume.',
+      'Use US Letter (8.5" x 11") paper size and reverse-chronological order (newest job first).',
+      'Replace "Curriculum Vitae" or "Biodata" with a clean 1-page US Resume.',
+    ],
+  },
+  {
+    slug: 'jakes-resume-ats',
+    title: "Jake's Resume Style (CS & Software Engineering ATS)",
+    shortTitle: "Jake's Resume (CS / Overleaf Style)",
+    category: 'Tech & Remote',
+    layoutStyle: 'academic-serif',
+    styleTag: "Jake's Style · ATS",
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'FAANG · Workday · Greenhouse',
+    description: "Clean, ultra-dense single-page CS/engineering layout popularized on Overleaf & Reddit — now ready in editable Word (.docx) & PDF.",
+    seoTitle: "Jake's Resume Template in Word (.docx) & PDF — Free US CS Format",
+    seoDescription: "Download the famous Jake's Resume layout as an editable Microsoft Word (.docx) or PDF without needing LaTeX or Overleaf.",
+    keywords: ["jake's resume", 'overleaf resume', 'latex resume', 'computer science resume', 'software engineer resume'],
+    sampleHeader: {
+      name: '[First Last]',
+      headline: 'B.S. Computer Science · Full-Stack & Systems Engineering',
+      contactLine: '[Phone] | [Email] | linkedin.com/in/[handle] | github.com/[handle]',
+    },
+    summary:
+      'Computer Science engineer specializing in distributed backends, TypeScript web apps, and high-throughput SQL/Python data services.',
+    skillGroups: [
+      { label: 'Languages', items: 'Java, Python, C/C++, SQL (Postgres), JavaScript, TypeScript, HTML/CSS' },
+      { label: 'Frameworks & Tools', items: 'React, Node.js, Next.js, FastAPI, Docker, Git, AWS, Linux' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Undergraduate Research / Software Intern',
+        organization: '[Tech Company / University Lab]',
+        location: '[City, State]',
+        dates: 'May 2025 – Aug 2025',
+        bullets: [
+          'Developed a REST API using FastAPI and PostgreSQL that served 10,000+ daily requests with <40ms p95 latency.',
+          'Implemented automated unit and integration tests with PyTest and GitHub Actions, raising code coverage to 91%.',
+        ],
+      },
+      {
+        role: 'Teaching Assistant — Data Structures & Algorithms',
+        organization: '[University Computer Science Dept]',
+        location: '[City, Country]',
+        dates: 'Sep 2024 – May 2025',
+        bullets: [
+          'Conducted weekly lab sessions for 80+ students covering trees, graphs, dynamic programming, and Big-O complexity.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Bachelor of Science in Computer Science',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: 'Expected May 2026',
+        details: 'GPA: 3.91 / 4.00',
+      },
+    ],
+    extraSectionTitle: 'PROJECTS',
+    extraItems: [
+      'Gitlytics (Python, Flask, React, PostgreSQL): Full-stack web app visualizing GitHub commit & PR velocity via OAuth.',
+      'Distributed KV Store (Go, Raft): Implemented fault-tolerant key-value store with leader election and log replication.',
+    ],
+    usTips: [
+      "Jake's Resume passes virtually every tech ATS because it uses single-column text, clear dates right-aligned, and zero graphics.",
+      'Keep to 1 page and lead with Education if you are a student/new grad, or Experience if you have 2+ years.',
+    ],
+  },
+  {
+    slug: 'federal-usajobs-resume',
+    title: 'USAJOBS & US Federal Government Resume',
+    shortTitle: 'USAJOBS / US Federal Resume',
+    category: 'Engineering & Ops',
+    layoutStyle: 'executive-band',
+    styleTag: 'Federal / USAJOBS',
+    pageFormat: '2–3 Page Federal Format',
+    atsSystems: 'USAJOBS · Monster Gov · Agency HR',
+    description: 'Detailed US Federal format with hours/week, GS grade/series, supervisor details, and accomplishment blocks required by USAJOBS.',
+    seoTitle: 'USAJOBS & US Federal Resume Template (.docx & PDF Free 2026)',
+    seoDescription: 'Free USAJOBS federal resume template (.docx & PDF) with required hours per week, GS grade equivalents, and specialized experience blocks.',
+    keywords: ['usajobs resume', 'federal resume', 'us government resume', 'usajobs resume builder'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Target Series: GS-[XXXX]-[Grade] · [Position Title] · US Citizen / Eligible',
+      contactLine: '[Street Address, City, State ZIP] | [Phone] | [Email] | Availability: Full-Time',
+    },
+    summary:
+      'Dedicated public-sector specialist with [X]+ years of experience matching GS-[XX] Specialized Experience requirements in program analysis, regulatory compliance, and stakeholder reporting.',
+    skillGroups: [
+      { label: 'Federal Competencies', items: 'Program Evaluation, OMB/FAR Compliance, Budget Execution, Cross-Agency Coordination' },
+      { label: 'Systems', items: 'Microsoft Excel, SharePoint, SQL, Power BI, Federal Acquisition & Grants Reporting' },
+    ],
+    experienceHeading: 'WORK EXPERIENCE (FEDERAL FORMAT)',
+    experiences: [
+      {
+        role: '[Job Title] — 40 Hours/Week · Grade/Salary: [GS-12 / $XX,XXX]',
+        organization: '[Agency / Organization Name]',
+        location: '[City, State]',
+        dates: 'MM/YYYY – Present',
+        bullets: [
+          'Supervisor: [Name, Phone — Okay to contact: Yes/No].',
+          'DUTIES: Led end-to-end program audits and policy compliance reviews across 14 regional offices.',
+          'ACCOMPLISHMENTS: Reduced grant processing backlog by 34% and saved $280K in annual administrative overhead.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'M.P.A. / B.S. in [Public Policy / Business / Engineering]',
+        institution: '[University Name]',
+        location: '[City, State]',
+        year: 'Year',
+        details: 'Credit Hours Completed: 120+ Semester Hours · GPA: 3.8 / 4.0',
+      },
+    ],
+    extraSectionTitle: 'TRAINING & CLEARANCES',
+    extraItems: [
+      'Relevant Federal Training: COR Level II / Acquisition Ethics / Records Management',
+      'Languages & Security: English (Native) · [Clearance Level if applicable]',
+    ],
+    usTips: [
+      'Unlike private-sector 1-page resumes, USAJOBS HR specialists require hours/week, start/end MM/YYYY dates, and explicit matching to the announcement duties.',
+      'Spell out acronyms on first use (e.g., "Contracting Officer Representative (COR)").',
+    ],
+  },
+  {
+    slug: 'data-analyst-sql-resume',
+    title: 'Data Analyst & BI Specialist US Resume',
+    shortTitle: 'Data Analyst (SQL / Power BI)',
+    category: 'Tech & Remote',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · Greenhouse · Lever',
+    description: 'High-demand US Data Analyst format showcasing SQL queries, Power BI/Tableau dashboards, Excel automation, and KPI impact.',
+    seoTitle: 'US Data Analyst Resume Sample & Free .docx / PDF Template (2026)',
+    seoDescription: 'Free 1-page US Data Analyst resume template (.docx & PDF) built around SQL, Python, Tableau, Power BI, and business metrics.',
+    keywords: ['data analyst resume', 'data analyst cv', 'data analyst resume entry level', 'sql resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Data Analyst · SQL · Power BI · Tableau · Python · Excel',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle] | github.com/[handle]',
+    },
+    summary:
+      'Analytical Data Analyst with 3+ years turning messy operational datasets into executive dashboards and revenue insights. Automated weekly reporting in SQL and Power BI, saving 20+ team hours per week.',
+    skillGroups: [
+      { label: 'BI & Databases', items: 'SQL (PostgreSQL, BigQuery, Snowflake), Power BI (DAX), Tableau, Looker' },
+      { label: 'Analysis & Code', items: 'Python (Pandas, NumPy), Advanced Excel (PivotTables, XLOOKUP, Power Query)' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Data Analyst',
+        organization: '[E-Commerce / Fintech / SaaS Firm]',
+        location: '[City / Remote]',
+        dates: 'Feb 2023 – Present',
+        bullets: [
+          'Built 12 automated Power BI dashboards tracking retention, funnel drop-off, and unit economics for 40+ stakeholders.',
+          'Wrote optimized BigQuery SQL pipelines over 15M+ event rows, uncovering $310K in annual ad-spend waste.',
+        ],
+      },
+      {
+        role: 'Junior Business Data Analyst',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'Jun 2021 – Jan 2023',
+        bullets: [
+          'Cleaned and reconciled multi-source CRM and ERP exports using Python (Pandas) with 99.7% data accuracy.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Statistics / Economics / Computer Science',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2021',
+      },
+    ],
+    extraSectionTitle: 'PORTFOLIO & CERTIFICATIONS',
+    extraItems: [
+      'Microsoft Certified: Power BI Data Analyst Associate (PL-300)',
+      'US H-1B Wage & Visa Trend Dashboard (SQL + Tableau Public): Interactive analysis of 50K+ DOL records.',
+    ],
+    usTips: [
+      'Name exact BI tools (Power BI DAX, Tableau, Looker) and SQL dialects (Snowflake, BigQuery, T-SQL).',
+      'Always tie dashboards to a decision made or hours/dollars saved.',
+    ],
+  },
+  {
+    slug: 'project-manager-pmp-resume',
+    title: 'Project Manager (PMP / Agile) US Resume',
+    shortTitle: 'Project Manager (PMP / Agile)',
+    category: 'Business & Finance',
+    layoutStyle: 'executive-band',
+    styleTag: 'Executive Band',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · iCIMS · Smartsheet',
+    description: 'Built for US IT, Construction, and Enterprise Project Managers — budget size, on-time delivery %, Agile/Waterfall, and PMP.',
+    seoTitle: 'US Project Manager (PMP / Agile) Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Project Manager resume template (.docx & PDF) highlighting PMP, Agile Scrum, budget ownership, and on-time delivery.',
+    keywords: ['project manager resume', 'it project manager resume', 'project manager cv', 'pmp resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], PMP, CSM',
+      headline: 'Senior Project Manager · Agile & Waterfall · $5M+ Program Delivery',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'PMP-certified Project Manager with 6+ years leading cross-functional IT and enterprise rollouts up to $6M. Delivered 95% of milestones on or ahead of schedule while cutting scope-creep overruns by 30%.',
+    skillGroups: [
+      { label: 'Methodologies', items: 'Agile Scrum, Kanban, Waterfall, Risk Mitigation, Stakeholder Management, RAID Logs' },
+      { label: 'Tools', items: 'Jira, MS Project, Smartsheet, Asana, Confluence, Power BI, SAP' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Project Manager',
+        organization: '[Enterprise Tech / Consulting Firm]',
+        location: '[City, State / Remote]',
+        dates: 'Jan 2022 – Present',
+        bullets: [
+          'Directed 18-person engineering and QA team to deliver cloud ERP migration ($4.2M budget) 3 weeks ahead of deadline.',
+          'Standardized sprint ceremonies and risk registers across 4 client accounts, improving CSAT from 4.1 to 4.8/5.0.',
+        ],
+      },
+      {
+        role: 'Project Coordinator',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'May 2019 – Dec 2021',
+        bullets: [
+          'Tracked project schedules, vendor invoices, and weekly executive status decks for 9 concurrent initiatives.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Engineering / Management',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2018',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS',
+    extraItems: [
+      'Project Management Professional (PMP) — PMI',
+      'Certified ScrumMaster (CSM) — Scrum Alliance',
+    ],
+    usTips: [
+      'Put PMP / CSM / CAPM right next to your name in the header.',
+      'Quantify team size, project budget ($), and schedule/cost variance on every role.',
+    ],
+  },
+  {
+    slug: 'chronological-us-resume',
+    title: 'Reverse-Chronological US Resume (ATS Gold Standard)',
+    shortTitle: 'Reverse-Chronological Standard',
+    category: 'Business & Finance',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Chronological ATS',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · Taleo · Greenhouse · Indeed',
+    description: 'The #1 US recruiter-preferred chronological timeline format for steady career progression in any industry.',
+    seoTitle: 'Reverse-Chronological US Resume Template (.docx & PDF Free)',
+    seoDescription: 'Download the #1 recruiter-preferred reverse-chronological US resume template (.docx & PDF) for seamless ATS parsing.',
+    keywords: ['chronological resume', 'reverse chronological resume', 'standard resume', 'ats friendly resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: '[Senior / Mid-Level Role] · [Industry] · [Key Strength]',
+      contactLine: '[City, State] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Accomplished [Profession] with [X]+ years of progressive responsibility in [Domain]. Recognized for exceeding KPIs, mentoring junior staff, and delivering reliable operational results.',
+    skillGroups: [
+      { label: 'Core Skills', items: '[Skill 1], [Skill 2], [Skill 3], [Skill 4], [Skill 5], [Skill 6]' },
+    ],
+    experienceHeading: 'PROFESSIONAL EXPERIENCE',
+    experiences: [
+      {
+        role: 'Senior [Role Title]',
+        organization: '[Current Company]',
+        location: '[City, State]',
+        dates: 'Mar 2023 – Present',
+        bullets: [
+          'Promoted within 14 months after exceeding quarterly performance targets by 22%.',
+          'Streamlined team workflow, reducing operational bottlenecks by 30%.',
+        ],
+      },
+      {
+        role: '[Mid-Level Role Title]',
+        organization: '[Previous Company]',
+        location: '[City, State]',
+        dates: 'Jun 2020 – Feb 2023',
+        bullets: [
+          'Managed daily client deliverables and maintained 98% SLA compliance across 40+ accounts.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. / B.A. in [Major]',
+        institution: '[University Name]',
+        location: '[City, State]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS & HONORS',
+    extraItems: [
+      '[Industry Certification / License]',
+      'Employee of the Quarter (2024)',
+    ],
+    usTips: [
+      'US recruiters overwhelmingly prefer reverse-chronological order over functional/skills-only resumes.',
+      'Use Month Year – Month Year date formatting consistently so ATS parsers calculate tenure accurately.',
+    ],
+  },
+  {
+    slug: 'entry-level-no-experience-resume',
+    title: 'Entry-Level & Student Resume (No Work Experience)',
+    shortTitle: 'Student / First Job (No Experience)',
+    category: 'F-1 / New Grad',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Student / First Job',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Handshake · Indeed · Retail & Campus HR',
+    description: 'Turns coursework, volunteer roles, clubs, and academic projects into a confident 1-page US resume for first-time job seekers.',
+    seoTitle: 'Resume With No Experience & Student Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US resume template (.docx & PDF) for students, interns, and first-time applicants with no formal work experience.',
+    keywords: ['resume with no experience', 'student resume', 'resume for first job', 'resume for internship'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: '[Major / High School or College Student] · Seeking [Internship / Entry-Level Role]',
+      contactLine: '[City, State] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Motivated [Major] student with strong communication, Microsoft Office, and problem-solving skills demonstrated through university projects and community volunteering. Eager to contribute immediately in an entry-level or internship role.',
+    skillGroups: [
+      { label: 'Technical & Office', items: 'Microsoft Excel, Google Workspace, Canva, Basic Python / SQL, Social Media' },
+      { label: 'Soft Skills', items: 'Customer Service, Team Leadership, Time Management, Bilingual ([Language])' },
+    ],
+    experienceHeading: 'PROJECTS, VOLUNTEER & CAMPUS LEADERSHIP',
+    experiences: [
+      {
+        role: 'Event Coordinator (Volunteer)',
+        organization: '[University Student Club / Community Org]',
+        location: '[City, State]',
+        dates: 'Sep 2024 – Present',
+        bullets: [
+          'Coordinated logistics and registration for 3 campus events attended by 250+ students.',
+          'Managed $1,500 event budget and promoted sessions across Instagram and email.',
+        ],
+      },
+      {
+        role: 'Capstone Team Lead — [Course Project]',
+        organization: '[University / College Name]',
+        location: '[City, State]',
+        dates: 'Jan 2025 – May 2025',
+        bullets: [
+          'Led a 4-student team to research and present [project topic], earning top 5% class grade.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. / Associate Degree in [Major]',
+        institution: '[University / College Name]',
+        location: '[City, State]',
+        year: 'Expected 2026',
+        details: 'GPA: 3.7 / 4.0 · Relevant Coursework: [Course 1], [Course 2]',
+      },
+    ],
+    extraSectionTitle: 'ACHIEVEMENTS & AVAILABILITY',
+    extraItems: [
+      'Dean’s Honor Roll (2024, 2025)',
+      'Availability: Immediate start · Flexible weekday & weekend shifts',
+    ],
+    usTips: [
+      'Never leave Experience blank — use Course Projects, Volunteering, Tutoring, and Club Roles.',
+      'Strictly 1 page with strong action verbs (Coordinated, Led, Built, Organized).',
+    ],
+  },
+  {
+    slug: 'administrative-assistant-us-resume',
+    title: 'Administrative & Executive Assistant US Resume',
+    shortTitle: 'Administrative / Office Assistant',
+    category: 'Business & Finance',
+    layoutStyle: 'photo-smart',
+    styleTag: 'With Photo · Smart',
+    hasPhoto: true,
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · Indeed · Corporate HR',
+    description: 'Polished US office & executive support format highlighting calendar management, CRM, travel booking, and executive comms.',
+    seoTitle: 'US Administrative & Executive Assistant Resume (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Administrative Assistant & Executive Assistant resume template (.docx & PDF) with calendar, CRM, and office ops metrics.',
+    keywords: ['administrative assistant resume', 'executive assistant resume', 'office assistant resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Administrative & Executive Assistant · C-Suite Support · Operations',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Organized Administrative & Executive Assistant with 4+ years supporting senior executives, managing complex multi-timezone calendars, coordinating travel, and keeping office operations running smoothly.',
+    skillGroups: [
+      { label: 'Executive Support', items: 'Calendar Management, Board Decks, Travel & Expense (Concur), Vendor Billing' },
+      { label: 'Software', items: 'Microsoft 365 (Excel, Outlook, PowerPoint), Google Workspace, Slack, Notion, HubSpot' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Executive / Administrative Assistant',
+        organization: '[Company Name]',
+        location: '[City, State / Remote]',
+        dates: 'Apr 2022 – Present',
+        bullets: [
+          'Managed calendars, inbox triage, and domestic/international travel for 3 VP-level executives.',
+          'Processed monthly expense reports ($35K+/mo) and vendor invoices with 100% on-time reconciliation.',
+        ],
+      },
+      {
+        role: 'Front Desk / Office Coordinator',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'Jan 2020 – Mar 2022',
+        bullets: [
+          'Onboarded 25+ new hires, coordinated supply inventory, and cut vendor supply costs by 15%.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.A. / Associate Degree in Business Administration',
+        institution: '[College / University Name]',
+        location: '[City, Country]',
+        year: '2019',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS',
+    extraItems: [
+      'Microsoft Office Specialist (MOS) — Excel & Outlook',
+    ],
+    usTips: [
+      'Highlight number of executives supported, monthly expense volume, and software fluency (Outlook, Concur, Google Workspace).',
+    ],
+  },
+  {
+    slug: 'nursing-student-new-grad-resume',
+    title: 'New Grad Nurse (BSN) & CNA / Medical Assistant Resume',
+    shortTitle: 'New Grad Nurse / CNA / Med Asst',
+    category: 'Healthcare & Nursing',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Clinical Teal',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Hospital HR · Workday · Taleo',
+    description: 'Built for nursing students, new BSN grads, CNAs, and Medical Assistants showcasing clinical rotations, vitals, and EPIC charting.',
+    seoTitle: 'New Grad Nurse & CNA / Medical Assistant Resume (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US New Grad Nurse, Nursing Student, CNA, and Medical Assistant resume template (.docx & PDF) with clinical rotation hours.',
+    keywords: ['new grad nurse resume', 'nursing student resume', 'cna resume', 'medical assistant resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], BSN / CNA',
+      headline: 'New Graduate Nurse / Clinical Support · BLS Certified · EPIC EHR',
+      contactLine: '[City, State] | [Email] | [Phone] | NCLEX-RN: [Scheduled / Passed]',
+    },
+    summary:
+      'Dedicated Nursing Graduate with 650+ clinical rotation hours across Medical-Surgical, Pediatrics, and ICU units. Skilled in patient vitals, medication safety, wound care, and compassionate family communication.',
+    skillGroups: [
+      { label: 'Clinical Skills', items: 'Vital Signs, Venipuncture, Foley Care, Medication Admin, Patient Intake, HIPAA' },
+      { label: 'EHR & Certs', items: 'EPIC EHR, Cerner, AHA Basic Life Support (BLS), First Aid' },
+    ],
+    experienceHeading: 'CLINICAL ROTATIONS & HEALTHCARE EXPERIENCE',
+    experiences: [
+      {
+        role: 'Senior Nursing Practicum — Medical-Surgical Unit (180 Hours)',
+        organization: '[Teaching Hospital Name]',
+        location: '[City, State]',
+        dates: 'Jan 2026 – Apr 2026',
+        bullets: [
+          'Provided supervised care for 3–4 patients per shift, administering oral/IV medications and documenting assessments in EPIC.',
+          'Collaborated with charge nurses and physicians during shift handoffs and discharge teaching.',
+        ],
+      },
+      {
+        role: 'Certified Nursing Assistant (CNA) / Medical Assistant',
+        organization: '[Care Center / Clinic]',
+        location: '[City, State]',
+        dates: 'Jun 2024 – Dec 2025',
+        bullets: [
+          'Assisted 12+ patients daily with ADLs, mobility, vitals monitoring, and specimen collection.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Bachelor of Science in Nursing (BSN)',
+        institution: '[Nursing School / University]',
+        location: '[City, State]',
+        year: 'May 2026',
+        details: 'GPA: 3.78 / 4.00 · Sigma Theta Tau Honor Society',
+      },
+    ],
+    extraSectionTitle: 'LICENSURE & CERTIFICATIONS',
+    extraItems: [
+      'AHA Basic Life Support (BLS) — Active through 2028',
+      'NCLEX-RN Examination: [Scheduled Date / Passed]',
+    ],
+    usTips: [
+      'List clinical rotation units and exact hours (e.g., Med-Surg 180 hrs, ICU 120 hrs) so hospital nurse recruiters can place you fast.',
+    ],
+  },
+  {
+    slug: 'hospitality-server-h2b-resume',
+    title: 'Hospitality, Server, Chef & H-2B Seasonal Worker Resume',
+    shortTitle: 'Hospitality / Server / H-2B Seasonal',
+    category: 'Engineering & Ops',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Hospitality HR · Resorts · H-2B Employers',
+    description: 'Clean 1-page US resume for resort staff, servers, bartenders, chefs, and H-2B seasonal applicants.',
+    seoTitle: 'US Hospitality, Server & H-2B Seasonal Resume (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Hospitality, Restaurant Server, Bartender, and H-2B Seasonal Worker resume template (.docx & PDF).',
+    keywords: ['server resume', 'bartender resume', 'hospitality resume', 'chef resume', 'h2b resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Hospitality Specialist / Server · Guest Service · POS Systems · ServSafe',
+      contactLine: '[City, Country / State] | [Email] | [Phone] | English: Fluent | H-2B Eligible',
+    },
+    summary:
+      'Energetic Hospitality Professional with 3+ years delivering 5-star guest service in high-volume hotels and restaurants. Skilled in Toast/Micros POS, food safety compliance, and fast-paced team coordination.',
+    skillGroups: [
+      { label: 'Guest Service', items: 'Table Service (100+ covers/shift), Banquets, Upselling, Conflict Resolution' },
+      { label: 'Systems & Certs', items: 'Toast POS, Micros, OpenTable, ServSafe Food Handler, Cash Handling' },
+    ],
+    experienceHeading: 'HOSPITALITY EXPERIENCE',
+    experiences: [
+      {
+        role: 'Lead Server / Hospitality Associate',
+        organization: '[Hotel / Resort / Restaurant Name]',
+        location: '[City, Country / US]',
+        dates: 'Apr 2023 – Present',
+        bullets: [
+          'Served 80–120 guests per shift in a 200-seat dining room with 98% positive guest feedback scores.',
+          'Trained 6 new staff on POS order entry, table turnover standards, and allergy safety.',
+        ],
+      },
+      {
+        role: 'Banquet & Front-of-House Staff',
+        organization: '[Resort / Catering Group]',
+        location: '[City, Country]',
+        dates: 'May 2021 – Mar 2023',
+        bullets: [
+          'Supported weddings and corporate conferences for 300+ attendees with zero service delays.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Diploma / B.S. in Hospitality & Tourism Management',
+        institution: '[Institute / University]',
+        location: '[City, Country]',
+        year: '2021',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS & AVAILABILITY',
+    extraItems: [
+      'ServSafe Food Handler · Responsible Beverage Service',
+      'Availability: Full-time seasonal or year-round (Weekends, holidays & split shifts)',
+    ],
+    usTips: [
+      'Include average covers/tables per shift, POS software (Toast, Micros, Square), and ServSafe certification.',
+    ],
+  },
 ];
 
 export function getResumeTemplateBySlug(slug: string): UsResumeTemplate | undefined {
