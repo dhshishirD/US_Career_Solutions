@@ -109,7 +109,7 @@ ${name}`;
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
             H-2A & H-2B Certified Seasonal Employers <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400">
+            <span className="text-emerald-700">
               & US State Harvest Calendar Directory
             </span>
           </h1>

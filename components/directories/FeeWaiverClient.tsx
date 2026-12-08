@@ -185,82 +185,85 @@ Sincerely,
         </nav>
 
         {/* Hero Section */}
-        <div className="relative rounded-3xl bg-gradient-to-b from-white via-slate-50/90 to-slate-50 border border-slate-200 p-8 sm:p-12 mb-10 overflow-hidden shadow-2xl">
-          <div className="absolute -right-20 -top-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -left-20 -bottom-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border border-slate-800 p-8 sm:p-12 mb-8 overflow-hidden shadow-lg">
           <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Fall 2026 & Spring 2027 Admissions Rush</span>
+              <span>Fall 2026 &amp; Spring 2027 Admissions</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
-              US Universities Application <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Fee Waiver Directory</span> 2026
+            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+              US Universities Application <span className="text-sky-300">Fee Waiver Directory</span> 2026
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
-              Stop paying <strong className="text-slate-900">$75 to $120</strong> per application. Search verified US institutions offering <strong>100% Free Application Codes</strong>, <strong>GRE Waivers</strong>, and <strong>Full-Ride Graduate Assistantships (GTA/GRA)</strong> with monthly stipends from $2,100.
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+              Stop paying <strong className="text-white">$75 to $120</strong> per application. Search verified US institutions offering <strong className="text-white">100% Free Application Codes</strong>, <strong className="text-white">GRE Waivers</strong>, and <strong className="text-white">Full-Ride Graduate Assistantships (GTA/GRA)</strong>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                <span>Verified .EDU Admissions Portals</span>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-200">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>Verified .EDU Portals</span>
               </span>
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                <span>Fall 2026 Deadlines</span>
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                <span>100% Free Access</span>
-              </span>
+              <Link
+                href="/cover-letters/university-application-fee-waiver-letter"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-blue-700" />
+                <span>Free Fee Waiver Letter (.docx)</span>
+              </Link>
+              <Link
+                href="/resume-templates/graduate-research-assistant-cv"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 hover:bg-white/20 text-white transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-sky-300" />
+                <span>GRA/GTA Academic CV</span>
+              </Link>
             </div>
           </div>
         </div>
 
         {/* Live KPI Telemetry Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-lg">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-medium uppercase tracking-wider">Active Fee Waivers</span>
-              <GraduationCap className="w-4 h-4 text-emerald-700" />
+              <span className="text-xs font-semibold uppercase tracking-wider">Active Fee Waivers</span>
+              <GraduationCap className="w-4 h-4 text-blue-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.count} Universities</div>
             <p className="text-xs text-slate-500 mt-1">Verified for Fall 2026</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-lg">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-medium uppercase tracking-wider">Potential Savings</span>
+              <span className="text-xs font-semibold uppercase tracking-wider">Potential Savings</span>
               <DollarSign className="w-4 h-4 text-emerald-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-emerald-700">${stats.savings.toLocaleString()} USD</div>
             <p className="text-xs text-slate-500 mt-1">Applying to listed programs</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-lg">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-medium uppercase tracking-wider">No GRE Required</span>
-              <Percent className="w-4 h-4 text-teal-400" />
+              <span className="text-xs font-semibold uppercase tracking-wider">No GRE Required</span>
+              <Percent className="w-4 h-4 text-indigo-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.greWaivedPct}% of Programs</div>
             <p className="text-xs text-slate-500 mt-1">GRE Optional / Waived</p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-lg">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-medium uppercase tracking-wider">Full Funding Rate</span>
-              <Award className="w-4 h-4 text-cyan-400" />
+              <span className="text-xs font-semibold uppercase tracking-wider">Full Funding Rate</span>
+              <Award className="w-4 h-4 text-blue-700" />
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-cyan-400">{stats.fundedPct}% Available</div>
+            <div className="text-2xl sm:text-3xl font-black text-blue-700">{stats.fundedPct}% Available</div>
             <p className="text-xs text-slate-500 mt-1">Full Tuition + GTA/GRA Stipend</p>
           </div>
         </div>
 
         {/* Search & Filter Controls */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-xs">
           <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="relative flex-1">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
@@ -344,7 +347,7 @@ Sincerely,
           {filteredUniversities.map((uni) => (
             <div
               key={uni.id}
-              className="bg-white border border-slate-200 hover:border-emerald-500/50 rounded-3xl p-6 sm:p-8 transition-all duration-200 shadow-xl"
+              className="bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 sm:p-7 transition-all duration-200 shadow-xs hover:shadow-md"
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                 <div className="flex-1">
