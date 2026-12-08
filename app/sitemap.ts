@@ -3,6 +3,7 @@ import { MASTER_GUIDES } from '@/lib/guides-data';
 import { US_STATES_DATA } from '@/lib/states-data';
 import { getJobsForState } from '@/lib/state-jobs';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
+import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.uscareersolutions.online';
@@ -266,5 +267,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.92,
   }));
 
-  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes];
+  const resumeTemplateRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/resume-templates`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...US_RESUME_TEMPLATES.map((tpl) => ({
+      url: `${baseUrl}/resume-templates/${tpl.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
+  ];
+
+  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes];
 }

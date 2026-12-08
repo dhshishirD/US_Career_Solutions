@@ -29,6 +29,8 @@ export default function SiteTracker() {
         trackAction('services_click');
       } else if (href.includes('/api/starter-pack')) {
         trackAction('starter_pack_download');
+      } else if (href.includes('/api/resume-templates/')) {
+        trackAction('resume_template_download');
       }
     };
 
