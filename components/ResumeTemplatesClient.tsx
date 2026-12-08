@@ -355,7 +355,7 @@ export default function ResumeTemplatesClient() {
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`/api/resume-templates/${quickPreview.slug}`}
                   onClick={() =>
@@ -365,6 +365,26 @@ export default function ResumeTemplatesClient() {
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download .docx
+                </a>
+                <a
+                  href={`/api/resume-templates/${quickPreview.slug}?format=txt`}
+                  onClick={() =>
+                    trackAction('resume_template_download_txt', `/resume-templates/${quickPreview.slug}`)
+                  }
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-1"
+                  title="Plain-Text ATS Paste-Ready (.txt)"
+                >
+                  .txt
+                </a>
+                <a
+                  href={`/api/resume-templates/${quickPreview.slug}?format=tex`}
+                  onClick={() =>
+                    trackAction('resume_template_download_tex', `/resume-templates/${quickPreview.slug}`)
+                  }
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-1"
+                  title="Overleaf / LaTeX A4 (.tex)"
+                >
+                  .tex
                 </a>
                 <Link
                   href={`/resume-templates/${quickPreview.slug}`}
@@ -383,7 +403,7 @@ export default function ResumeTemplatesClient() {
               </div>
             </div>
 
-            <div className="p-4 sm:p-6 overflow-y-auto">
+            <div className="p-4 sm:p-6 overflow-y-auto bg-slate-100/80">
               <UsResumeSheet template={quickPreview} />
             </div>
           </div>

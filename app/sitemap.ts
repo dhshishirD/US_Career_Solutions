@@ -4,6 +4,7 @@ import { US_STATES_DATA } from '@/lib/states-data';
 import { getJobsForState } from '@/lib/state-jobs';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
+import { US_COVER_LETTERS } from '@/lib/cover-letters-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.uscareersolutions.online';
@@ -282,5 +283,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes];
+  const coverLetterRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/cover-letters`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.92,
+    },
+    ...US_COVER_LETTERS.map((cl) => ({
+      url: `${baseUrl}/cover-letters/${cl.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.88,
+    })),
+  ];
+
+  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes, ...coverLetterRoutes];
 }

@@ -2403,6 +2403,451 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
       'Quantify CSAT %, NPS, ticket SLA, and book-of-business ARR managed.',
     ],
   },
+  {
+    slug: 'h2a-agricultural-farm-worker-resume',
+    title: 'H-2A Agricultural, Orchard & Farm Worker Resume',
+    shortTitle: 'H-2A Agricultural & Farm Worker',
+    category: 'Engineering & Ops',
+    layoutStyle: 'classic-ats',
+    styleTag: 'H-2A Seasonal · ATS',
+    pageFormat: '1-Page A4',
+    atsSystems: 'SeasonalConnect · DOL H-2A · Employer Direct',
+    description: 'Clear, practical 1-page resume for H-2A seasonal farm, orchard, greenhouse, and livestock workers applying to certified US agricultural employers.',
+    seoTitle: 'H-2A Agricultural & Farm Worker US Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page H-2A seasonal agricultural & farm worker resume template (.docx & PDF) highlighting harvest productivity, tractor operation, and physical readiness.',
+    keywords: ['h2a farm worker resume', 'agricultural worker cv usa', 'seasonal harvest resume', 'h2a visa resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Seasonal Agricultural & Orchard Harvest Specialist · H-2A Eligible',
+      contactLine: '[City, Country] | [Email] | [Phone / WhatsApp] | Available: Full Season',
+    },
+    summary:
+      'Dependable, physically fit agricultural worker with 5+ seasons of commercial orchard harvesting, greenhouse irrigation, and tractor operation. Proven ability to meet daily crate quotas in fast-paced outdoor conditions while following strict USDA food safety and GAP standards.',
+    skillGroups: [
+      { label: 'Field & Harvest', items: 'Tree Fruit & Berry Picking, Pruning, Thinning, Greenhouse Care, Grading & Packing' },
+      { label: 'Equipment & Safety', items: 'Tractor Operation, Drip Irrigation, Hand Tools, GAP Food Safety, Heavy Lifting (50+ lbs)' },
+    ],
+    experienceHeading: 'AGRICULTURAL WORK HISTORY',
+    experiences: [
+      {
+        role: 'Lead Orchard & Harvest Worker',
+        organization: '[Commercial Fruit Farm / Cooperative]',
+        location: '[Region, Country]',
+        dates: 'Mar 2023 – Present',
+        bullets: [
+          'Harvested 120+ bushels of apples and stone fruit daily with <2% bruising rate across 10-hour outdoor shifts.',
+          'Operated utility tractors and flatbed trailers to transport filled bins safely from orchard rows to cold storage.',
+        ],
+      },
+      {
+        role: 'Greenhouse & Irrigation Hand',
+        organization: '[Agro Produce Enterprise]',
+        location: '[Region, Country]',
+        dates: 'Feb 2021 – Feb 2023',
+        bullets: [
+          'Maintained drip irrigation lines, seedling trays, and pest-scouting logs across 12 acres of vegetable crops.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Secondary School / Vocational Agriculture Certificate',
+        institution: '[School / Training Center]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'READINESS & AVAILABILITY',
+    extraItems: [
+      'Valid Passport · Clean Background · Available for 6–10 Month H-2A Contracts',
+      'Comfortable with Outdoor Heat/Cold, Ladders (12–16 ft), and Early Morning Shifts',
+    ],
+    usTips: [
+      'Keep it 1 page with concrete daily output (crates/bushels/acres) and list exact season availability.',
+      'Highlight tractor/forklift skills and clean safety record—US H-2A employers prioritize reliability.',
+    ],
+  },
+  {
+    slug: 'skilled-trades-electrician-welder-h2b',
+    title: 'Master Electrician, Welder & Construction Trades (H-2B) Resume',
+    shortTitle: 'Electrician / Welder / Trades (H-2B)',
+    category: 'Engineering & Ops',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Skilled Trades · H-2B',
+    pageFormat: '1-Page A4',
+    atsSystems: 'Indeed · ConstructionJobs · H-2B Contractors',
+    description: 'High-clarity trades resume for electricians, MIG/TIG welders, scaffolders, and site technicians targeting US H-2B contractors and industrial employers.',
+    seoTitle: 'Electrician, Welder & Skilled Trades US Resume Sample (.docx & PDF)',
+    seoDescription: 'Free 1-page US skilled trades resume (.docx & PDF) for electricians, welders, riggers, and construction technicians with OSHA & blueprint skills.',
+    keywords: ['electrician resume usa', 'welder resume sample', 'h2b construction resume', 'scaffolding rigger cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Industrial Electrician & Certified Welder · Blueprint Reading · OSHA Safety',
+      contactLine: '[City, Country] | [Email] | [Phone] | Valid Passport & Trade License',
+    },
+    summary:
+      'Hands-on Industrial Electrician and Structural Welder with 6+ years executing commercial wiring, 3-phase panel installations, and MIG/TIG/Stick welding on large construction sites. Zero lost-time safety incidents across 40+ completed projects.',
+    skillGroups: [
+      { label: 'Core Trades', items: '3-Phase Wiring, Conduit Bending, MIG/TIG/SMAW Welding, Scaffolding, Rigging' },
+      { label: 'Codes & Tools', items: 'NEC Standards, Blueprint & Schematic Reading, Multimeters, PPE & Lockout/Tagout' },
+    ],
+    experienceHeading: 'TRADE & SITE EXPERIENCE',
+    experiences: [
+      {
+        role: 'Senior Site Electrician & Panel Technician',
+        organization: '[Industrial Contracting Co.]',
+        location: '[City, Country]',
+        dates: 'Jan 2022 – Present',
+        bullets: [
+          'Installed and tested 480V distribution panels, EMT conduits, and motor controls for 14 commercial facilities.',
+          'Troubleshot PLC and breaker faults using digital multimeters, cutting site downtime by 30%.',
+        ],
+      },
+      {
+        role: 'Structural Welder & Rigger',
+        organization: '[Steel Fabrication & Erection Ltd.]',
+        location: '[City, Country]',
+        dates: 'May 2019 – Dec 2021',
+        bullets: [
+          'Completed 6G pipe and structural steel welds passing 99% ultrasonic/radiographic inspection.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Diploma in Electrical / Welding Engineering Technology',
+        institution: '[Technical Institute]',
+        location: '[City, Country]',
+        year: '2019',
+      },
+    ],
+    extraSectionTitle: 'TRADE LICENSES & SAFETY',
+    extraItems: [
+      'Certified Industrial Electrician / 6G Welder Qualification',
+      'OSHA 30-Hour Construction Safety Training (or Equivalent Site Safety Card)',
+    ],
+    usTips: [
+      'Lead with voltage levels, weld processes (MIG/TIG/6G), and safety record (zero LTI).',
+      'Convert metric measurements if needed and highlight blueprint reading and Lockout/Tagout compliance.',
+    ],
+  },
+  {
+    slug: 'cdl-truck-driver-heavy-equipment-resume',
+    title: 'CDL-A Truck Driver & Heavy Equipment Operator Resume',
+    shortTitle: 'CDL Driver / Heavy Equipment',
+    category: 'Engineering & Ops',
+    layoutStyle: 'executive-band',
+    styleTag: 'Logistics & Fleet',
+    pageFormat: '1-Page A4',
+    atsSystems: 'Tenstreet · DriverPulse · Indeed · Fleet ATS',
+    description: 'Dedicated 1-page resume for commercial truck drivers, heavy equipment operators (excavator, crane, loader), and fleet logistics specialists.',
+    seoTitle: 'CDL Truck Driver & Heavy Equipment Operator Resume (.docx & PDF)',
+    seoDescription: 'Free 1-page US CDL-A truck driver & heavy equipment operator resume template (.docx & PDF) with clean MVR, DOT compliance, and mileage metrics.',
+    keywords: ['cdl truck driver resume', 'heavy equipment operator cv', 'excavator operator resume', 'us logistics driver resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Commercial Class-A Driver & Heavy Equipment Operator · Clean Safety Record',
+      contactLine: '[City, Country] | [Email] | [Phone] | Clean Driving Record · 500K+ Miles',
+    },
+    summary:
+      'Safety-first Commercial Driver and Heavy Equipment Operator with 7+ years operating 18-wheeler tractor-trailers, excavators, and wheel loaders. Maintained 100% on-time freight delivery and zero preventable accidents across 550,000+ logged miles.',
+    skillGroups: [
+      { label: 'Vehicles & Machinery', items: 'Semi-Truck (Dry Van / Flatbed), Excavator, Bulldozer, Wheel Loader, Forklift' },
+      { label: 'Compliance & Logs', items: 'Pre/Post-Trip Inspections, ELD Logs, Load Securement, Hazmat / Air Brakes' },
+    ],
+    experienceHeading: 'DRIVING & EQUIPMENT EXPERIENCE',
+    experiences: [
+      {
+        role: 'Long-Haul Commercial Truck Driver',
+        organization: '[National Freight & Logistics]',
+        location: '[Region, Country]',
+        dates: 'Jun 2021 – Present',
+        bullets: [
+          'Delivered 320+ cross-region flatbed and dry-van loads with a 99.6% on-time arrival rate and zero cargo claims.',
+          'Executed daily pre-trip/post-trip DOT-style mechanical inspections and maintained error-free electronic logs.',
+        ],
+      },
+      {
+        role: 'Heavy Equipment & Excavator Operator',
+        organization: '[Civil Earthworks Corp.]',
+        location: '[City, Country]',
+        dates: 'Mar 2018 – May 2021',
+        bullets: [
+          'Operated CAT 320 excavators and D6 bulldozers for trenching, grading, and site preparation on highway projects.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Commercial Driving & Heavy Machinery Certification',
+        institution: '[Approved Transport Academy]',
+        location: '[City, Country]',
+        year: '2018',
+      },
+    ],
+    extraSectionTitle: 'ENDORSEMENTS & RECORD',
+    extraItems: [
+      'Clean Motor Vehicle Record (MVR) · Zero Moving Violations in 7 Years',
+      'Air Brakes, Tanker & Forklift Certified · Valid Passport',
+    ],
+    usTips: [
+      'State total accident-free miles, trailer/machine types (CAT, flatbed, reefer), and clean MVR upfront.',
+    ],
+  },
+  {
+    slug: 'ai-data-annotator-prompt-evaluator-resume',
+    title: 'AI Prompt Evaluator, RLHF & Data Annotation Specialist Resume',
+    shortTitle: 'AI Prompt & Data Annotator (USD)',
+    category: 'Tech & Remote',
+    layoutStyle: 'modern-split',
+    styleTag: 'AI Training · Remote',
+    pageFormat: '1-Page A4',
+    atsSystems: 'Greenhouse · Lever · Outlier / Scale / Mercor',
+    description: 'Modern 2-column resume built for AI Prompt Evaluators, RLHF Trainers, Code Reasoning Reviewers, and Remote USD Data Annotation specialists.',
+    seoTitle: 'AI Prompt Evaluator & Data Annotation US Resume (.docx & PDF Free)',
+    seoDescription: 'Free US resume template (.docx & PDF) for AI Prompt Evaluators, RLHF trainers, and LLM code/reasoning reviewers earning USD remotely.',
+    keywords: ['ai prompt evaluator resume', 'rlhf trainer resume', 'data annotation resume', 'llm trainer remote cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'AI Prompt Evaluator & RLHF Reasoning Specialist · Python · Rubric QA',
+      contactLine: 'Remote (US EST Overlap) | [Email] | [Phone] | W-8BEN Ready',
+    },
+    summary:
+      'Detail-oriented AI Evaluation & RLHF Specialist with 3+ years grading LLM reasoning, Python/SQL code outputs, and factuality rubrics for US AI labs. Consistently ranked in the top 5% of annotators with 97.5% inter-annotator agreement.',
+    skillGroups: [
+      { label: 'AI & Evaluation', items: 'RLHF Ranking, Prompt Engineering, Red-Teaming, Hallucination Audits, Rubric QA' },
+      { label: 'Technical Domain', items: 'Python, SQL, TypeScript, JSON Schema, Markdown, LaTeX Math Verification' },
+    ],
+    experienceHeading: 'AI EVALUATION & ANNOTATION EXPERIENCE',
+    experiences: [
+      {
+        role: 'Senior AI Code & Reasoning Evaluator (Contract)',
+        organization: '[US AI Training Platform]',
+        location: 'Remote (USD Contractor)',
+        dates: 'Feb 2024 – Present',
+        bullets: [
+          'Evaluated and rewrote 1,400+ multi-turn LLM responses in Python, SQL, and STEM reasoning with a 98% QA audit score.',
+          'Authored adversarial red-teaming prompts that uncovered 65+ edge-case safety and logic failures.',
+        ],
+      },
+      {
+        role: 'Data Annotation & Linguistics Specialist',
+        organization: '[Global AI Data Studio]',
+        location: 'Remote',
+        dates: 'May 2022 – Jan 2024',
+        bullets: [
+          'Labeled 18,000+ NLP intent classification and NER samples while mentoring 12 junior reviewers on rubric consistency.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Computer Science / Mathematics',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2022',
+      },
+    ],
+    extraSectionTitle: 'REMOTE & QUALITY METRICS',
+    extraItems: [
+      'Top 5% Reviewer Tier · 97.5% QA Agreement · Form W-8BEN & Wise USD Ready',
+    ],
+    usTips: [
+      'Highlight QA audit scores, inter-annotator agreement %, and domain depth (coding, STEM, or bilingual fluency).',
+    ],
+  },
+  {
+    slug: 'virtual-assistant-remote-ops-resume',
+    title: 'Remote Virtual Executive Assistant & Tech Support (Zapier/API) Resume',
+    shortTitle: 'Virtual Assistant & Tech Support',
+    category: 'Tech & Remote',
+    layoutStyle: 'photo-smart',
+    styleTag: 'With Photo · Remote USD',
+    hasPhoto: true,
+    pageFormat: '1-Page A4',
+    atsSystems: 'Lever · Breezy · Wise / Deel Remote Portals',
+    description: 'Smart photo-ready resume for global Virtual Executive Assistants, Operations Coordinators, and Technical Support specialists working remotely for US founders.',
+    seoTitle: 'Remote Virtual Assistant & Tech Support US Resume (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Remote Virtual Assistant & Technical Support resume (.docx & PDF) featuring Notion, Zapier, calendar ops, and W-8BEN readiness.',
+    keywords: ['virtual assistant resume usa', 'remote executive assistant cv', 'technical support zapier resume', 'w8ben va resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Global Virtual Executive Assistant & Ops Coordinator · Notion · Zapier · CRM',
+      contactLine: 'Remote (US EST/PST) | [Email] | [Phone] | Wise USD / W-8BEN Ready',
+    },
+    summary:
+      'Proactive Remote Executive Assistant & Technical Support Coordinator with 4+ years supporting US SaaS founders and agencies. Automated 15+ recurring workflows in Zapier/Make and managed executive calendars, HubSpot CRM, and Tier-2 customer tickets.',
+    skillGroups: [
+      { label: 'Executive Ops', items: 'Calendar & Inbox Zero, Travel Booking, SOPs, Notion, Slack, Loom Async Updates' },
+      { label: 'Automation & Support', items: 'Zapier, HubSpot, Zendesk, Airtable, Stripe Billing, Basic REST APIs' },
+    ],
+    experienceHeading: 'REMOTE OPERATIONS EXPERIENCE',
+    experiences: [
+      {
+        role: 'Virtual Executive Assistant & Ops Coordinator',
+        organization: '[US Digital Agency]',
+        location: 'Remote (US EST)',
+        dates: 'Mar 2023 – Present',
+        bullets: [
+          'Managed CEO calendar, 120+ daily emails, and client onboarding workflows, saving 14 executive hours per week.',
+          'Built Zapier + Airtable automations connecting Typeform leads to HubSpot and Slack, eliminating manual data entry.',
+        ],
+      },
+      {
+        role: 'Technical Support Specialist',
+        organization: '[Cloud SaaS Startup]',
+        location: 'Remote',
+        dates: 'Jan 2021 – Feb 2023',
+        bullets: [
+          'Resolved 45+ daily webhook, Zapier, and billing tickets in Zendesk with a 97% CSAT score.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.B.A. in Business Administration',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'REMOTE READINESS',
+    extraItems: [
+      '100 Mbps Fiber + Backup Power · Full US EST Overlap · Form W-8BEN Ready',
+    ],
+    usTips: [
+      'US founders hire VAs who show hours saved, tools automated (Zapier/Notion), and reliable US timezone overlap.',
+    ],
+  },
+  {
+    slug: 'eb2-niw-eb1a-petition-cv',
+    title: 'EB-2 NIW / EB-1A / O-1 Extraordinary Ability Petition CV',
+    shortTitle: 'EB-2 NIW / EB-1A / O-1 CV',
+    category: 'Academic & GRA/PhD',
+    layoutStyle: 'academic-serif',
+    styleTag: 'USCIS Petition · 2-Page',
+    pageFormat: '2-Page A4',
+    atsSystems: 'USCIS Petition Packet · Immigration Counsel Review',
+    description: 'Structured 2-page serif CV engineered for EB-2 National Interest Waiver (Dhanasar), EB-1A, and O-1A self-petitioners to showcase national importance, citations, and judging.',
+    seoTitle: 'EB-2 NIW & EB-1A Petition CV Template (.docx & PDF Free)',
+    seoDescription: 'Free 2-page EB-2 NIW, EB-1A, and O-1A USCIS petition CV template (.docx & PDF) highlighting proposed endeavor, citations, peer reviews, and patents.',
+    keywords: ['eb2 niw cv template', 'eb1a resume format', 'o1 visa cv sample', 'uscis petition cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], Ph.D.',
+      headline: 'Principal AI & Clean-Energy Researcher · 420+ Citations · 18 Peer Reviews · 2 Patents',
+      contactLine: '[City, State / Country] | [Email] | Google Scholar | ORCID: 0000-0000-0000-0000',
+    },
+    summary:
+      'Researcher and Engineer with 8+ years advancing grid-scale battery diagnostics and predictive AI models—directly supporting U.S. clean-energy resilience and infrastructure security. Author of 14 peer-reviewed articles (420+ citations, h-index 10), 2 granted patents, and 18 invited journal peer reviews.',
+    skillGroups: [
+      { label: 'Proposed Endeavor', items: 'Grid-Scale Energy Storage Diagnostics, Physics-Informed ML, Critical Infrastructure' },
+      { label: 'Evidence Pillars', items: 'Original Contributions, Authorship (14 Papers), Judging (18 Reviews), Leading Role' },
+    ],
+    experienceHeading: 'RESEARCH & LEADERSHIP RECORD',
+    experiences: [
+      {
+        role: 'Lead Research Scientist — Energy Storage AI',
+        organization: '[National / Industry Research Lab]',
+        location: '[City, Country]',
+        dates: '2021 – Present',
+        bullets: [
+          'Architected diagnostic algorithms adopted by 3 utility-scale battery operators (1.2 GWh monitored capacity).',
+          'Secured $1.4M in competitive R&D grant funding as Co-Principal Investigator.',
+        ],
+      },
+      {
+        role: 'Postdoctoral Research Fellow',
+        organization: '[Research University]',
+        location: '[City, Country]',
+        dates: '2018 – 2021',
+        bullets: [
+          'Published 7 first-author IEEE/Nature-portfolio papers cited by researchers across 24 countries.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Ph.D. in Electrical & Computer Engineering',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2018',
+        details: 'Dissertation: Predictive Fault Diagnostics for Grid-Scale Lithium-Ion Systems',
+      },
+    ],
+    extraSectionTitle: 'JUDGING, PATENTS & KEY PUBLICATIONS',
+    extraItems: [
+      'Peer Reviewer (18 Manuscripts): IEEE Transactions on Power Systems, Applied Energy, Journal of Power Sources',
+      'US/PCT Patent #US-XXXXXXX: Real-Time Thermal Runaway Prediction Method (2023)',
+      'Selected Publication: [Author] et al. (2023). Grid-Scale Battery AI. IEEE Trans. Power Syst. (115 Citations)',
+    ],
+    usTips: [
+      'Quantify every USCIS criterion: exact citation count, h-index, number of manuscripts judged, and real-world industry adoption.',
+      'Frame your summary around a clear, specific U.S. Proposed Endeavor with national importance.',
+    ],
+  },
+  {
+    slug: 'j1-trainee-cap-exempt-research-cv',
+    title: 'J-1 Research Scholar & Cap-Exempt H-1B Specialist CV',
+    shortTitle: 'J-1 / Cap-Exempt H-1B CV',
+    category: 'Academic & GRA/PhD',
+    layoutStyle: 'timeline-pro',
+    styleTag: 'Cap-Exempt · J-1',
+    pageFormat: '2-Page A4',
+    atsSystems: 'University HR · Workday HigherEd · Research Hospitals',
+    description: 'Clean timeline CV tailored for J-1 Research Scholars, J-1 Interns/Trainees, and Cap-Exempt H-1B candidates applying to U.S. universities, teaching hospitals, and non-profit research institutes.',
+    seoTitle: 'J-1 Scholar & Cap-Exempt H-1B CV Sample (.docx & PDF Free)',
+    seoDescription: 'Free J-1 Research Scholar & Cap-Exempt H-1B CV template (.docx & PDF) for U.S. university labs, teaching hospitals, and non-profit research roles.',
+    keywords: ['cap exempt h1b cv', 'j1 research scholar cv', 'university research associate resume', 'hospital research cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], M.S.',
+      headline: 'Bioinformatics & Clinical Research Associate · J-1 / Cap-Exempt H-1B Eligible',
+      contactLine: '[City, Country] | [Email] | [Phone] | GitHub / ORCID | Available Immediately',
+    },
+    summary:
+      'Computational Biologist and Clinical Data Associate with 4+ years building Nextflow/Python genomics pipelines and REDCap clinical trial databases. Experienced in IRB-compliant data governance, wet-lab collaboration, and co-authoring NIH-style grant manuscripts.',
+    skillGroups: [
+      { label: 'Bioinformatics & Data', items: 'Python, R/Bioconductor, Nextflow, RNA-Seq, GATK, REDCap, SQL' },
+      { label: 'Research Ops', items: 'IRB Protocols, HIPAA Data Handling, Grant Writing, Biorender, Manuscript Prep' },
+    ],
+    experienceHeading: 'ACADEMIC & CLINICAL RESEARCH TIMELINE',
+    experiences: [
+      {
+        role: 'Bioinformatics Research Associate',
+        organization: '[University Medical Center / Research Institute]',
+        location: '[City, Country]',
+        dates: 'Jul 2022 – Present',
+        bullets: [
+          'Processed 800+ whole-exome and RNA-Seq samples using Nextflow on SLURM HPC clusters, cutting turnaround by 45%.',
+          'Co-authored 4 peer-reviewed oncology genomics manuscripts and prepared figures for R01 grant renewals.',
+        ],
+      },
+      {
+        role: 'Clinical Data Coordinator',
+        organization: '[Teaching Hospital Research Unit]',
+        location: '[City, Country]',
+        dates: 'Jan 2021 – Jun 2022',
+        bullets: [
+          'Managed REDCap longitudinal registries for 1,200+ patients with 99.8% audit accuracy.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'M.S. in Bioinformatics / Computational Biology',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'SELECTED PUBLICATIONS & PRESENTATIONS',
+    extraItems: [
+      'Co-Author, "Automated Variant Calling in Clinical Oncology" — BMC Bioinformatics (2024)',
+      'Poster Presenter, Annual Computational Genomics Symposium (2023)',
+    ],
+    usTips: [
+      'Universities and teaching hospitals are Cap-Exempt from the H-1B lottery year-round—highlight IRB, grant, and lab-pipeline skills clearly.',
+    ],
+  },
 ];
 
 export function getResumeTemplateBySlug(slug: string): UsResumeTemplate | undefined {

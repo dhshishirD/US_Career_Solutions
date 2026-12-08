@@ -200,6 +200,22 @@ export default async function ResumeTemplateDetailPage({
             Download Free .docx
           </a>
           <PrintPdfButton slug={tpl.slug} />
+          <a
+            href={`/api/resume-templates/${tpl.slug}?format=txt`}
+            className="px-3.5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+            title="Plain-Text ATS Paste-Ready (.txt)"
+          >
+            <Download className="w-3.5 h-3.5 text-slate-500" />
+            ATS .txt
+          </a>
+          <a
+            href={`/api/resume-templates/${tpl.slug}?format=tex`}
+            className="px-3.5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+            title="Overleaf / LaTeX A4 (.tex)"
+          >
+            <Download className="w-3.5 h-3.5 text-slate-500" />
+            LaTeX .tex
+          </a>
           <Link
             href="/tools/ats-scanner"
             className="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"

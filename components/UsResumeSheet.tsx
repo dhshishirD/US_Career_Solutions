@@ -284,11 +284,14 @@ export default function UsResumeSheet({
     );
   }
 
-  // FULL US LETTER SHEET RENDERERS
+  // FULL A4 SHEET RENDERERS (210mm x 297mm portrait proportions)
   if (layoutStyle === 'dark-sidebar' || layoutStyle === 'modern-split') {
     const isDark = layoutStyle === 'dark-sidebar';
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 text-slate-800">
+      <div
+        className="w-full max-w-[794px] mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 text-slate-800"
+        style={{ aspectRatio: '210 / 297' }}
+      >
         <aside
           className={`md:col-span-4 p-6 space-y-5 ${
             isDark
@@ -420,7 +423,7 @@ export default function UsResumeSheet({
 
   return (
     <div
-      className={`rounded-2xl border shadow-sm overflow-hidden text-slate-800 ${
+      className={`w-full max-w-[794px] mx-auto rounded-2xl border shadow-sm overflow-hidden text-slate-800 ${
         isGold
           ? 'bg-[#fcfaf5] border-amber-200 border-t-4 border-t-amber-600 font-serif'
           : isSerif
@@ -429,6 +432,7 @@ export default function UsResumeSheet({
               ? 'bg-white border-slate-200 border-l-4 border-l-teal-600'
               : 'bg-white border-slate-200'
       }`}
+      style={{ aspectRatio: '210 / 297' }}
     >
       {/* Header */}
       {isExec ? (

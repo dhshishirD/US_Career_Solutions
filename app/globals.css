@@ -198,7 +198,12 @@ body {
   color: #1d4ed8;
 }
 
-/* Clean US Letter PDF export for /resume-templates/[slug] */
+/* Clean A4 PDF export for /resume-templates/[slug] */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
 @media print {
   header,
   nav,
