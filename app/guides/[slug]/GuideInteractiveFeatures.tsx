@@ -163,26 +163,26 @@ export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }
       {/* 4. Interactive Feedback & Telegram Community Box */}
       <div className="bg-slate-50 text-slate-900 rounded-2xl p-6 sm:p-8 my-10 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-blue-600 text-xs font-semibold uppercase tracking-wider mb-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Verified Intelligence Hub
+            Weekly Visa &amp; Scholarship Updates
           </div>
           <h4 className="text-xl font-bold text-slate-900 mb-2">
             Never Miss Cap-Exempt &amp; Scholarship Drops
           </h4>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-lg leading-relaxed">
             Join over 2,000+ international professionals receiving daily verified US visa openings and full tuition funding alerts directly on Telegram.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
           {feedbackGiven ? (
-            <div className="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-4 py-3 rounded-xl">
+            <div className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-xl">
               ✓ Thanks for your feedback!
             </div>
           ) : (
-            <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700 text-xs">
-              <span className="text-slate-400">Helpful?</span>
+            <div className="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <span className="text-slate-600">Helpful?</span>
               <button 
                 onClick={() => setFeedbackGiven('yes')}
                 className="hover:text-emerald-400 flex items-center gap-1 font-bold p-1 rounded transition-colors"

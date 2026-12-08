@@ -184,16 +184,16 @@ export default function ToolsDirectoryPage() {
 
         <AdSlot />
 
-        {/* Statutory E-E-A-T Guarantee Card */}
-        <div className="bg-gradient-to-br from-white via-slate-50 to-blue-50/40 border border-slate-200 rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto">
-          <div className="inline-flex p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 mb-6">
-            <ShieldCheck className="w-8 h-8" />
+        {/* Verified Data Note */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center max-w-4xl mx-auto shadow-sm">
+          <div className="inline-flex p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 mb-5">
+            <ShieldCheck className="w-7 h-7" />
           </div>
-          <h3 className="text-2xl font-bold text-slate-900 mb-4">
-            100% Free & Legally Verified Diagnostic Tools
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+            Free Career &amp; Immigration Calculators
           </h3>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
-            Under US Federal Law and Department of Labor statutes, all calculations and advisory schedules are provided without fees or paywalls to empower international job seekers and students.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6">
+            Built directly from public US Department of Labor, IRS, and USCIS schedules so international students and job seekers can benchmark salaries, tax treaties, and timelines without paywalls.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 border-t border-slate-200 pt-6">
             <span className="flex items-center gap-1.5">✓ 20 CFR § 655 Protected</span>

@@ -514,9 +514,67 @@ export default function ScholarshipsClient() {
           </div>
         </div>
 
+        {/* Comparison Table: GTA vs GRA vs GA */}
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <tr>
+                <th className="py-3 px-4 font-semibold">Assistantship Type</th>
+                <th className="py-3 px-4 font-semibold">Typical Coverage</th>
+                <th className="py-3 px-4 font-semibold">Monthly Stipend</th>
+                <th className="py-3 px-4 font-semibold">Key Requirement</th>
+                <th className="py-3 px-4 font-semibold">Priority Window</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td className="py-3 px-4 font-semibold text-slate-900">GRA (Research)</td>
+                <td className="py-3 px-4">Full tuition + health plan</td>
+                <td className="py-3 px-4 font-medium text-emerald-700">$2,000–$3,500/mo</td>
+                <td className="py-3 px-4">Faculty PI grant match (STEM / PhD / Thesis MS)</td>
+                <td className="py-3 px-4">Dec 1 – Jan 15</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold text-slate-900">GTA (Teaching)</td>
+                <td className="py-3 px-4">Full tuition + health plan</td>
+                <td className="py-3 px-4 font-medium text-emerald-700">$1,800–$3,000/mo</td>
+                <td className="py-3 px-4">Strong TOEFL/IELTS Speaking or campus ITA test</td>
+                <td className="py-3 px-4">Dec 1 – Feb 1</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-semibold text-slate-900">GA (Admin / Service)</td>
+                <td className="py-3 px-4">Partial/full tuition waiver</td>
+                <td className="py-3 px-4 font-medium text-slate-800">$1,200–$2,200/mo</td>
+                <td className="py-3 px-4">Campus HR / Workday application after admit</td>
+                <td className="py-3 px-4">Feb – May</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <h3 className="text-base font-bold text-slate-900">
-            Authoritative Research & Educational References
+            Frequently Asked Questions on US Graduate Funding
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div className="font-semibold text-slate-900">Are mandatory university fees covered by a tuition waiver?</div>
+              <p className="text-slate-600 leading-relaxed">
+                Not always. Many public universities waive 100% of instructional tuition but still bill mandatory campus, technology, or international fees ($500–$2,000/year). Always check your offer letter line by line.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div className="font-semibold text-slate-900">How do Big Ten &amp; public universities (UIUC, Purdue, TAMU) compare?</div>
+              <p className="text-slate-600 leading-relaxed">
+                Major public research universities typically offer 50% FTE (20 hrs/week) appointments with full tuition remission, subsidized health insurance, and stipends adjusted to local living costs ($24k–$35k/yr).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-100 pt-6 space-y-4">
+          <h3 className="text-base font-bold text-slate-900">
+            Official Resources &amp; Next Steps
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Listings link to official university pages (.edu) where available. Amounts and deadlines change, so check the university's own page before you apply.
