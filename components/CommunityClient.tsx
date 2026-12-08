@@ -15,6 +15,7 @@ import {
   Send,
 } from 'lucide-react';
 import AdSlot from '@/components/AdSlot';
+import { getSupabase } from '@/lib/supabase';
 
 type PollOption = {
   id: string;
@@ -165,6 +166,48 @@ export default function CommunityClient() {
     } catch {
       // ignore storage errors
     }
+
+    // Load live shared posts from Supabase if community_posts table exists
+    (async () => {
+      try {
+        const supabase = getSupabase();
+        const { data, error } = await supabase
+          .from('community_posts')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(30);
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          const mapped: FeedPost[] = data.map((row: Record<string, unknown>) => ({
+            id: String(row.id),
+            type: (row.type as FeedPost['type']) || 'discussion',
+            cohort: String(row.cohort || 'Fall 2026 MS/PhD'),
+            author: String(row.author || 'Community Member'),
+            authorRole: String(row.author_role || 'Member'),
+            timeAgo: row.created_at
+              ? new Date(String(row.created_at)).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                })
+              : 'Recent',
+            title: String(row.title || ''),
+            body: String(row.body || ''),
+            likes: Number(row.likes || 0),
+            pollOptions: Array.isArray(row.poll_options)
+              ? (row.poll_options as PollOption[])
+              : undefined,
+            admitDetails:
+              row.admit_details && typeof row.admit_details === 'object'
+                ? (row.admit_details as FeedPost['admitDetails'])
+                : undefined,
+            replies: Array.isArray(row.replies) ? (row.replies as FeedReply[]) : [],
+          }));
+          setPosts(mapped);
+        }
+      } catch {
+        // Fallback silently to local/seeded posts
+      }
+    })();
   }, []);
 
   const persistPosts = (updated: FeedPost[]) => {
@@ -179,9 +222,18 @@ export default function CommunityClient() {
   const handleLike = (id: string) => {
     const already = !!likedIds[id];
     setLikedIds((prev) => ({ ...prev, [id]: !already }));
-    persistPosts(
-      posts.map((p) => (p.id === id ? { ...p, likes: p.likes + (already ? -1 : 1) } : p))
+    const updated = posts.map((p) =>
+      p.id === id ? { ...p, likes: p.likes + (already ? -1 : 1) } : p
     );
+    persistPosts(updated);
+    const target = updated.find((p) => p.id === id);
+    if (target) {
+      getSupabase()
+        .from('community_posts')
+        .update({ likes: target.likes })
+        .eq('id', id)
+        .then(() => {}, () => {});
+    }
   };
 
   const handleVote = (postId: string, optionId: string) => {
@@ -193,33 +245,47 @@ export default function CommunityClient() {
     } catch {
       // ignore
     }
-    persistPosts(
-      posts.map((p) => {
-        if (p.id !== postId || !p.pollOptions) return p;
-        return {
-          ...p,
-          pollOptions: p.pollOptions.map((opt) =>
-            opt.id === optionId ? { ...opt, votes: opt.votes + 1 } : opt
-          ),
-        };
-      })
-    );
+    const updated = posts.map((p) => {
+      if (p.id !== postId || !p.pollOptions) return p;
+      return {
+        ...p,
+        pollOptions: p.pollOptions.map((opt) =>
+          opt.id === optionId ? { ...opt, votes: opt.votes + 1 } : opt
+        ),
+      };
+    });
+    persistPosts(updated);
+    const target = updated.find((p) => p.id === postId);
+    if (target?.pollOptions) {
+      getSupabase()
+        .from('community_posts')
+        .update({ poll_options: target.pollOptions })
+        .eq('id', postId)
+        .then(() => {}, () => {});
+    }
   };
 
   const handleAddReply = (postId: string) => {
     const text = replyText.trim();
     if (!text) return;
-    persistPosts(
-      posts.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              replies: [...p.replies, { author: 'You', text, timeAgo: 'Just now' }],
-            }
-          : p
-      )
+    const updated = posts.map((p) =>
+      p.id === postId
+        ? {
+            ...p,
+            replies: [...p.replies, { author: 'You', text, timeAgo: 'Just now' }],
+          }
+        : p
     );
+    persistPosts(updated);
     setReplyText('');
+    const target = updated.find((p) => p.id === postId);
+    if (target) {
+      getSupabase()
+        .from('community_posts')
+        .update({ replies: target.replies })
+        .eq('id', postId)
+        .then(() => {}, () => {});
+    }
   };
 
   const handleCreateSubmit = (e: React.FormEvent) => {
@@ -258,6 +324,22 @@ export default function CommunityClient() {
           };
 
     persistPosts([created, ...posts]);
+    getSupabase()
+      .from('community_posts')
+      .insert({
+        id: created.id,
+        type: created.type,
+        cohort: created.cohort,
+        author: created.author,
+        author_role: created.authorRole,
+        title: created.title,
+        body: created.body,
+        likes: created.likes,
+        poll_options: created.pollOptions ?? null,
+        admit_details: created.admitDetails ?? null,
+        replies: created.replies,
+      })
+      .then(() => {}, () => {});
     setNewTitle('');
     setNewBody('');
     setNewPollOpt1('');
