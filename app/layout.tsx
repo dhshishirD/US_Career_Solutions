@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdSlot from "@/components/AdSlot";
+import SiteTracker from "@/components/SiteTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uscareersolutions.online"),
@@ -112,6 +113,7 @@ export default function RootLayout({
         </main>
         <AdSlot />
         <Footer />
+        <SiteTracker />
         <GoogleAnalytics gaId="G-NF718ZBKTR" />
       </body>
     </html>

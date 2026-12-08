@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Download, Bell, CheckCircle2 } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
+import { trackAction } from '@/lib/track-client';
 
 type Props = {
   defaultTrack?: string;
@@ -34,9 +35,12 @@ export default function StarterPackAlertCard({
       await getSupabase()
         .from('alert_subscribers')
         .insert({ email: cleaned, track });
+      trackAction('alert_signup');
     } catch {
       // Allow download even if offline/table not yet created
     }
+
+    trackAction('starter_pack_download');
 
     // Trigger .docx starter pack download
     const link = document.createElement('a');
