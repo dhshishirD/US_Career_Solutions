@@ -225,6 +225,14 @@ export default function Navbar() {
             </Link>
 
             <Link
+              href="/community"
+              onClick={closeAll}
+              className="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors"
+            >
+              Community
+            </Link>
+
+            <Link
               href="/services"
               onClick={closeAll}
               className="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors"
@@ -391,6 +399,13 @@ export default function Navbar() {
                 className="block py-2.5 text-sm font-semibold text-slate-900"
               >
                 Guides
+              </Link>
+              <Link
+                href="/community"
+                onClick={closeAll}
+                className="block py-2.5 text-sm font-semibold text-slate-900"
+              >
+                Community
               </Link>
               <Link
                 href="/services"

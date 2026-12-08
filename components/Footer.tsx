@@ -114,6 +114,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/community" className="hover:text-slate-900 transition-colors">
+                  Community &amp; Peer Feed
+                </Link>
+              </li>
+              <li>
                 <Link href="/talent" className="hover:text-slate-900 transition-colors">
                   Talent Board
                 </Link>
