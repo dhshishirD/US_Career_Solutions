@@ -558,6 +558,38 @@ Best regards,
             </p>
           </div>
         </div>
+
+        <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/scholarships/fee-waiver-directory" className="text-[#2563EB] hover:underline">
+            US Fee Waiver Directory (20 Schools) →
+          </a>
+          <a href="/cover-letters/gra-gta-professor-application-letter" className="text-[#2563EB] hover:underline">
+            GRA/GTA Professor Inquiry Letter (.docx) →
+          </a>
+          <a href="/resume-templates/graduate-research-assistant-cv" className="text-[#2563EB] hover:underline">
+            GRA/GTA Academic CV (.docx) →
+          </a>
+        </div>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How do international students get full tuition waivers in the USA?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Graduate Research Assistantships (GRA) and Graduate Teaching Assistantships (GTA) cover 100% of tuition and provide a monthly living stipend in exchange for 20 hours/week of research or teaching.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </div>
 
     </div>

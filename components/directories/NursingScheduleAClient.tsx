@@ -512,18 +512,85 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 </div>
               </div>
 
-              <div className="bg-rose-950/20 border border-rose-800/40 rounded-2xl p-5 flex items-start gap-4">
-                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                <div className="text-xs text-slate-600 space-y-1">
-                  <span className="font-bold text-rose-300">Why Choose Direct-Hire Over Staffing Agencies?</span>
-                  <p className="text-slate-500 leading-relaxed">
+              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 flex items-start gap-4">
+                <AlertCircle className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-700 space-y-1">
+                  <span className="font-bold text-[#0F172A]">Why Choose Direct-Hire Over Staffing Agencies?</span>
+                  <p className="text-slate-600 leading-relaxed">
                     Commercial staffing agencies often pay foreign nurses \$28–\$35/hr while billing hospitals \$80+/hr, locking nurses into 36-month contracts with massive breach liquidated damages. Direct-hire hospitals pay standard union/staff wages (\$40–\$65/hr), offer pension benefits, and provide free relocation.
                   </p>
                 </div>
               </div>
+
+              <div className="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+                <Link
+                  href="/resume-templates/registered-nurse-eb3-resume"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white"
+                >
+                  RN Schedule A Resume (.docx) →
+                </Link>
+                <Link
+                  href="/cover-letters/schedule-a-registered-nurse-cover-letter"
+                  className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A]"
+                >
+                  RN Hospital Cover Letter (.docx) →
+                </Link>
+              </div>
             </div>
           </div>
         )}
+
+        {/* SEO FAQ Section */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-5">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What is Schedule A nurse green card sponsorship (EB-3)?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Schedule A Group I designates Registered Nurses and Physical Therapists as shortage occupations, allowing US hospitals to file Form I-140 for an EB-3 Green Card directly without the 18–24 month PERM labor certification.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'What do international RNs need for RN visa sponsorship?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Registered Nurses generally need an active BSN/nursing license, a passing NCLEX-RN score, an English test (IELTS/OET/TOEFL), and a CGFNS VisaScreen certificate.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+          <h2 className="text-lg sm:text-xl font-black text-[#0F172A]">
+            Schedule A Nurse Green Card &amp; EB-3 Sponsorship FAQs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+              <h3 className="text-sm font-bold text-[#0F172A]">How fast is Schedule A EB-3 nurse sponsorship?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Because Schedule A skips PERM labor certification, hospitals file Form I-140 directly—saving 18–24 months compared to standard EB-3 jobs.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+              <h3 className="text-sm font-bold text-[#0F172A]">Which resume format do US hospital nurse recruiters prefer?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Use a clean A4/Letter clinical format highlighting NCLEX-RN, unit acuity, patient ratios, and VisaScreen status—download our{' '}
+                <Link href="/resume-templates/registered-nurse-eb3-resume" className="text-[#2563EB] font-semibold hover:underline">
+                  Registered Nurse EB-3 Template
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
 
       </div>
     </div>

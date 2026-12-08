@@ -456,18 +456,95 @@ ${name}`;
                 </div>
               </div>
 
-              <div className="bg-amber-950/30 border border-amber-800/40 rounded-2xl p-5 flex items-start gap-4">
-                <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-                <div className="text-xs text-slate-600 space-y-1">
-                  <span className="font-bold text-amber-700">Reporting Violations to the US Department of Labor</span>
-                  <p className="text-slate-500 leading-relaxed">
+              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-4">
+                <ShieldCheck className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-700 space-y-1">
+                  <span className="font-bold text-[#0F172A]">Reporting Violations to the US Department of Labor</span>
+                  <p className="text-slate-600 leading-relaxed">
                     If any recruiter asks you for money or if an employer fails to pay Adverse Effect Wage Rates, call the DOL Wage and Hour Division toll-free at <strong>1-866-4-US-WAGE (1-866-487-9243)</strong>. Calls are confidential.
                   </p>
                 </div>
               </div>
+
+              <div className="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+                <Link
+                  href="/resume-templates/h2a-agricultural-farm-worker-resume"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white"
+                >
+                  H-2A Farm Worker Resume (.docx) →
+                </Link>
+                <Link
+                  href="/resume-templates/cdl-truck-driver-heavy-equipment-resume"
+                  className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A]"
+                >
+                  CDL &amp; Heavy Equipment CV →
+                </Link>
+                <Link
+                  href="/cover-letters/h2a-h2b-seasonal-trades-application-letter"
+                  className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A]"
+                >
+                  H-2A/H-2B Application Letter →
+                </Link>
+              </div>
             </div>
           </div>
         )}
+
+        {/* SEO FAQ Section */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-5">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What is the difference between H-2A and H-2B visa sponsorship jobs?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'H-2A visas cover temporary agricultural and farm work (with free employer-provided housing and AEWR wages), while H-2B visas cover non-agricultural seasonal jobs such as hospitality, landscaping, construction trades, and logistics.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'Do H-2A or H-2B employers charge recruitment fees?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'No. Under US Department of Labor rules, employers and their recruiters are prohibited from charging workers fees for H-2A or H-2B job placement.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+          <h2 className="text-lg sm:text-xl font-black text-[#0F172A]">
+            H-2A &amp; H-2B Visa Sponsorship Jobs FAQs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+              <h3 className="text-sm font-bold text-[#0F172A]">How can I check if an H-2A/H-2B offer is real?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Never pay money for a job or visa. Verify any offer in our{' '}
+                <Link href="/tools/scam-checker" className="text-[#2563EB] font-semibold hover:underline">
+                  US Job Offer Scam Checker
+                </Link>{' '}
+                and confirm the employer on DOL FLAG.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+              <h3 className="text-sm font-bold text-[#0F172A]">What resume should seasonal workers and tradespeople use?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Keep it to 1 A4 page listing physical/equipment skills, safety record, and full-season availability—see our{' '}
+                <Link href="/resume-templates/skilled-trades-electrician-welder-h2b" className="text-[#2563EB] font-semibold hover:underline">
+                  Skilled Trades H-2B Template
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
 
       </div>
     </div>

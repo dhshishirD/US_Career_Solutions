@@ -335,11 +335,11 @@ Sincerely,
           <button
             type="button"
             onClick={handleCopyPitch}
-            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white shrink-0 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white shrink-0 transition-all"
           >
             {copiedPitch ? (
               <>
-                <Check className="w-4 h-4 text-emerald-300" />
+                <Check className="w-4 h-4 text-[#FCD34D]" />
                 Copied to Clipboard!
               </>
             ) : (
@@ -350,7 +350,74 @@ Sincerely,
             )}
           </button>
         </div>
+
+        <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-semibold">
+          <Link
+            href="/resume-templates/j1-trainee-cap-exempt-research-cv"
+            className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A]"
+          >
+            Cap-Exempt H-1B &amp; J-1 CV (.docx) →
+          </Link>
+          <Link
+            href="/cover-letters/f1-opt-cap-exempt-h1b-cover-letter"
+            className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A]"
+          >
+            Cap-Exempt H-1B Cover Letter (.docx) →
+          </Link>
+        </div>
       </div>
+
+      {/* SEO FAQ Section */}
+      <section className="mt-8 bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-5">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'Who qualifies as an H-1B cap-exempt employer?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Accredited US colleges and universities, nonprofit entities affiliated with universities, teaching hospitals, and nonprofit or governmental research organizations can sponsor cap-exempt H-1B jobs year-round without entering the March H-1B lottery.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Can I transfer from a cap-exempt H-1B to a private tech company later?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'To move to a cap-subject private company, you generally need to be counted in the H-1B lottery—or work concurrently for a cap-exempt employer while holding a concurrent cap-subject H-1B.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <h2 className="text-lg sm:text-xl font-black text-[#0F172A]">
+          Frequently Asked Questions: H-1B Cap-Exempt Employers &amp; Jobs
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+            <h3 className="text-sm font-bold text-[#0F172A]">Who qualifies as an H-1B cap-exempt employer?</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Accredited US universities, affiliated teaching hospitals, and nonprofit research labs can sponsor cap-exempt H-1B jobs 365 days a year with zero lottery wait.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+            <h3 className="text-sm font-bold text-[#0F172A]">How do I verify an employer’s past H-1B filings?</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Check approval rates and annual filing volume in our{' '}
+              <Link href="/tools/visa-checker" className="text-[#2563EB] font-semibold hover:underline">
+                H-1B Sponsor Checker
+              </Link>{' '}
+              before applying.
+            </p>
+          </div>
+        </div>
+      </section>
 
     </div>
   );

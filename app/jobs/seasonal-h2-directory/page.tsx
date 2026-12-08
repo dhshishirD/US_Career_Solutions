@@ -3,9 +3,16 @@ import type { Metadata } from 'next';
 import SeasonalH2Client from '@/components/directories/SeasonalH2Client';
 
 export const metadata: Metadata = {
-  title: 'H-2A & H-2B Seasonal US Visa Employers & AEWR Wages Directory',
+  title: 'H-2A & H-2B Visa Sponsorship Jobs Directory & AEWR Wages',
   description:
-    'Find certified US seasonal agriculture (H-2A) and hospitality/construction/landscaping (H-2B) employers with official AEWR prevailing wage rates.',
+    'Find certified H-2B visa sponsorship jobs, H-2A agricultural employers, hospitality jobs with visa sponsorship, and trucking companies that sponsor work visas.',
+  keywords: [
+    'h2b visa sponsorship jobs',
+    'h2a visa jobs',
+    'hospitality jobs with visa sponsorship',
+    'trucking companies that sponsor work visas',
+    'jobs that offer visa sponsorship',
+  ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/jobs/seasonal-h2-directory',
   },

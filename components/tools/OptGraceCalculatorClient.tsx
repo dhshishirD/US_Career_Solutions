@@ -317,6 +317,55 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
 
       </div>
 
+      {/* SEO FAQ & Next Steps */}
+      <section className="mt-8 bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How many unemployment days are allowed on F-1 OPT and STEM OPT?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Students on initial 12-month Post-Completion OPT are allowed up to 90 days of unemployment. Students approved for the 24-month STEM OPT extension receive an additional 60 days, for a combined total of 150 days.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What is the F-1 OPT 60-day grace period?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'After completing your authorized OPT period (and staying within unemployment limits), you have a 60-day grace period to depart the US, transfer to a new degree program, or change status.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <h2 className="text-lg font-black text-[#0F172A]">
+          F-1 OPT Grace Period &amp; STEM OPT Next Steps
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Preparing your OPT job search or Cap-Exempt transition? Pair your timeline with our{' '}
+          <a href="/resume-templates/f1-opt-new-grad-resume" className="text-[#2563EB] font-semibold hover:underline">
+            F-1 / OPT New Grad A4 Resume
+          </a>
+          ,{' '}
+          <a href="/cover-letters/f1-opt-cap-exempt-h1b-cover-letter" className="text-[#2563EB] font-semibold hover:underline">
+            OPT &amp; Cap-Exempt Cover Letter
+          </a>
+          , and{' '}
+          <a href="/jobs/cap-exempt-directory" className="text-[#2563EB] font-semibold hover:underline">
+            H-1B Cap-Exempt Employers Directory
+          </a>
+          .
+        </p>
+      </section>
+
     </div>
   );
 }

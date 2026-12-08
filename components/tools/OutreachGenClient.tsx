@@ -444,6 +444,43 @@ export default function OutreachGenPage() {
 
       </div>
 
+      {/* SEO FAQ & Companion Templates */}
+      <section className="mt-8 bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How long should a cold email to a US recruiter or professor be?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Keep cold outreach under 150–180 words with a clear subject line, one quantified achievement or paper reference, and a direct call to action.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <h2 className="text-lg font-black text-[#0F172A]">
+          Pair Your Outreach Message With a Matching CV &amp; Cover Letter
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Attach a clean A4 PDF or Word document from our{' '}
+          <a href="/resume-templates" className="text-[#2563EB] font-semibold hover:underline">
+            43 US Resume Templates
+          </a>{' '}
+          or download a formal{' '}
+          <a href="/cover-letters" className="text-[#2563EB] font-semibold hover:underline">
+            Cover &amp; Application Letter (.docx / .txt)
+          </a>
+          .
+        </p>
+      </section>
+
     </div>
   );
 }

@@ -455,6 +455,33 @@ export default function ProcessingTimesPage() {
             <li><a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS Case Processing Times tool</a></li>
           </ul>
           <p className="text-[11px] text-slate-500">General information, not legal advice. Fees and rules change; confirm on the USCIS site before you file.</p>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What is the USCIS premium processing fee in 2026?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'For Form I-129 (H-1B, O-1, TN) and Form I-140 (EB-1A, EB-2 NIW, EB-3), the premium processing fee is $2,965 for requests postmarked on or after March 1, 2026.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'Does USCIS premium processing guarantee visa approval?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'No. Premium processing guarantees an adjudicative action (approval, RFE, or denial) within the statutory business-day window, not guaranteed approval.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
         </div>
 
       </div>
