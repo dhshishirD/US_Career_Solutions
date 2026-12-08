@@ -14,7 +14,8 @@ import {
   Clock, 
   ArrowRight,
   ShieldCheck,
-  Zap
+  Zap,
+  ChevronDown
 } from 'lucide-react';
 
 interface ServicePackage {
@@ -393,6 +394,88 @@ export default function ServicesPage() {
 
         </div>
       </div>
+
+      {/* Comparison Table: Self-Prep vs ATS Makeover vs VIP Bundle */}
+      <section className="mt-16 space-y-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Compare Support Options
+          </h2>
+          <p className="text-sm text-slate-600 mt-2">
+            Use our free tools on your own, or get hands-on 1-on-1 editing when you want faster results.
+          </p>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
+            <thead className="bg-slate-50 border-b border-slate-200">
+              <tr>
+                <th className="py-4 px-5 font-semibold text-slate-600">Feature</th>
+                <th className="py-4 px-5 font-semibold text-slate-700">Self-Prep (Free Tools)</th>
+                <th className="py-4 px-5 font-bold text-blue-700">ATS Resume &amp; SOP ($29)</th>
+                <th className="py-4 px-5 font-bold text-slate-900">Complete Bundle ($79)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td className="py-3.5 px-5 font-medium">Access to Directories &amp; Tools</td>
+                <td className="py-3.5 px-5">Included</td>
+                <td className="py-3.5 px-5">Included</td>
+                <td className="py-3.5 px-5">Included</td>
+              </tr>
+              <tr>
+                <td className="py-3.5 px-5 font-medium">1-Page US ATS Rewrite</td>
+                <td className="py-3.5 px-5 text-slate-400">DIY</td>
+                <td className="py-3.5 px-5 font-semibold text-emerald-700">Done-for-you (48h)</td>
+                <td className="py-3.5 px-5 font-semibold text-emerald-700">Done-for-you + LinkedIn</td>
+              </tr>
+              <tr>
+                <td className="py-3.5 px-5 font-medium">Tailored Cover Letter / Cold Email</td>
+                <td className="py-3.5 px-5 text-slate-400">Templates only</td>
+                <td className="py-3.5 px-5">Custom template</td>
+                <td className="py-3.5 px-5 font-semibold text-emerald-700">Custom + 15 target sponsors</td>
+              </tr>
+              <tr>
+                <td className="py-3.5 px-5 font-medium">1-on-1 Strategy Call</td>
+                <td className="py-3.5 px-5 text-slate-400">—</td>
+                <td className="py-3.5 px-5">WhatsApp revisions</td>
+                <td className="py-3.5 px-5 font-semibold text-emerald-700">40-min live call + roadmap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Transparent FAQs */}
+      <section className="mt-14 max-w-4xl mx-auto space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 text-center">
+          Frequently Asked Questions
+        </h2>
+        <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 shadow-sm">
+          {[
+            {
+              q: 'Do you guarantee a US job offer, visa, or university admission?',
+              a: 'No—and you should avoid anyone who promises guaranteed visas or jobs. Hiring and admissions decisions belong strictly to US employers, universities, and USCIS. We ensure your resume, SOP, and targeting meet US professional standards.',
+            },
+            {
+              q: 'How long does the ATS Resume or SOP makeover take?',
+              a: 'Standard delivery is 48 hours after you share your current CV or background details on WhatsApp, followed by direct revisions until you are satisfied.',
+            },
+            {
+              q: 'Can I start with the free tools first?',
+              a: 'Yes. Our ATS Scanner, Salary Tax Calculator, Scholarship Predictor, and Scam Checker are 100% free to use anytime.',
+            },
+          ].map((faq, i) => (
+            <details key={i} className="group p-5">
+              <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-900">
+                <span>{faq.q}</span>
+                <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2" />
+              </summary>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
     </div>
   );
