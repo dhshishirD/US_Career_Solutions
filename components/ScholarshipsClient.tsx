@@ -341,21 +341,21 @@ export default function ScholarshipsClient() {
         {filtered.map((item) => (
           <div
             key={item.id}
-            className={`bg-white rounded-2xl border p-6 hover:shadow-lg transition-all flex flex-col justify-between relative ${
-              item.isFeatured ? 'border-indigo-400 ring-2 ring-indigo-50' : 'border-slate-200'
+            className={`usc-card-hover bg-white rounded-2xl border p-6 hover:border-[#0284C7]/50 hover:shadow-md transition-all flex flex-col justify-between relative ${
+              item.isFeatured ? 'border-[#2563EB]/40 ring-1 ring-blue-50' : 'border-slate-200/90'
             }`}
           >
             <div>
-              {/* Top Badges & Share Button */}
+              {/* Top Meta & Share Button */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+                <span className="text-[11px] font-bold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded-md whitespace-nowrap">
                   {item.degreeLevel}
                 </span>
-                
+
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                  <span className="text-xs font-medium text-slate-500 flex items-center gap-1 whitespace-nowrap">
                     <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                    Deadline: {item.deadline}
+                    {item.deadline}
                   </span>
                   <button
                     onClick={() => setActiveShareId(activeShareId === item.id ? null : item.id)}
@@ -413,16 +413,14 @@ export default function ScholarshipsClient() {
                 <span className="text-slate-500">{item.location}</span>
               </div>
 
-              {/* Funding Badge Highlight */}
-              <div className="mb-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-semibold text-emerald-900 flex items-start gap-2">
-                <DollarSign className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-bold text-emerald-800">{item.fundingCoverage}</div>
-                  {item.stipendAmount && (
-                    <div className="text-[11px] text-emerald-700 mt-0.5 font-medium">
-                      Living Salary: {item.stipendAmount}
-                    </div>
-                  )}
+              {/* Funding Summary (clean typographic callout) */}
+              <div className="mb-4 bg-slate-50 border-l-2 border-l-[#0284C7] rounded-r-xl px-3.5 py-2.5 text-xs text-slate-700">
+                <div className="font-bold text-[#0F172A]">{item.fundingCoverage}</div>
+                {item.stipendAmount && (
+                  <div className="text-[11px] text-[#0284C7] mt-0.5 font-semibold">
+                    Living Stipend: {item.stipendAmount}
+                  </div>
+                )}
                 </div>
               </div>
 

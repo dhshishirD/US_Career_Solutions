@@ -5,8 +5,11 @@ import { MASTER_GUIDES } from '@/lib/guides-data';
 import GuidesClient from './GuidesClient';
 
 export const metadata: Metadata = {
-  title: 'US Career, Visa & Scholarship Intelligence Guides | US Career Solutions',
+  title: 'US Career, Visa & Scholarship Intelligence Guides',
   description: 'In-depth, verified strategic guides on passing Fortune 500 ATS resume scanners, securing direct Schedule A hospital Green Cards, winning 100% fully funded USA scholarships, and prevailing wages.',
+  alternates: {
+    canonical: 'https://www.uscareersolutions.online/guides',
+  },
 };
 
 export default function GuidesPage() {

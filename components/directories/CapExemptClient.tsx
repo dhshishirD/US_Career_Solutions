@@ -217,48 +217,50 @@ Sincerely,
       {/* Employer Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map(emp => (
-          <div 
+          <div
             key={emp.id}
-            className="bg-white rounded-2xl border border-slate-200 p-5 hover:border-blue-400 hover:shadow-lg transition-all flex flex-col justify-between"
+            className="usc-card-hover bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 hover:border-[#0284C7]/50 hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
-              {/* Top Badge Row */}
+              {/* Top Meta Row (non-wrapping) */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 truncate">
                   {getCategoryIcon(emp.category)}
-                  {emp.category}
+                  <span className="truncate">
+                    {emp.category === 'Teaching Hospital / Medical Network' ? 'Medical Network' : emp.category}
+                  </span>
                 </span>
-                <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-bold text-[#B45309] bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
                   {emp.annualH1BVolume}
                 </span>
               </div>
 
               {/* Institution Name */}
-              <h3 className="text-base font-bold text-slate-900 leading-snug mb-1">
+              <h3 className="text-base font-bold text-[#0F172A] leading-snug tracking-tight mb-1">
                 {emp.name}
               </h3>
 
               {/* Location */}
-              <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-3">
-                <MapPin className="w-3.5 h-3.5 text-slate-400" />
+              <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-3.5">
+                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>{emp.city}, {emp.state}</span>
               </div>
 
-              {/* Top Hiring Disciplines */}
-              <div className="space-y-1.5 mb-4">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  Key Hiring Domains:
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {emp.topFields.map((field, i) => (
-                    <span 
-                      key={i}
-                      className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-50/70 text-blue-800 border border-blue-100"
-                    >
-                      {field}
-                    </span>
-                  ))}
-                </div>
+              {/* Clean Flat Domain Chips (max 3) */}
+              <div className="flex flex-wrap gap-1.5 mb-3.5">
+                {emp.topFields.slice(0, 3).map((field, i) => (
+                  <span
+                    key={i}
+                    className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100/90 text-slate-700"
+                  >
+                    {field}
+                  </span>
+                ))}
+                {emp.topFields.length > 3 && (
+                  <span className="text-[11px] text-slate-400 px-1 py-0.5">
+                    +{emp.topFields.length - 3}
+                  </span>
+                )}
               </div>
 
               {/* Notes */}
@@ -268,18 +270,18 @@ Sincerely,
             </div>
 
             {/* Bottom Actions */}
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono text-slate-400">
+            <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+              <span className="text-[11px] font-mono text-slate-400 truncate">
                 {emp.statutoryBasis}
               </span>
               <a
                 href={emp.careersUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white transition-all shadow-xs whitespace-nowrap shrink-0"
               >
-                Official Careers
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Careers</span>
+                <ExternalLink className="w-3 h-3" />
               </a>
             </div>
 
