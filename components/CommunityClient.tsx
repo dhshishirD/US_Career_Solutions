@@ -15,6 +15,7 @@ import {
   Send,
 } from 'lucide-react';
 import AdSlot from '@/components/AdSlot';
+import StarterPackAlertCard from '@/components/StarterPackAlertCard';
 import { getSupabase } from '@/lib/supabase';
 
 type PollOption = {
@@ -672,6 +673,8 @@ export default function CommunityClient() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          <StarterPackAlertCard compact defaultTrack="GRA/GTA Scholarships" />
 
           <AdSlot variant="sidebar" />
         </div>

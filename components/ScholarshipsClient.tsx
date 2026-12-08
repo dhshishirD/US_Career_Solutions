@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import NativeAdSlot from '@/components/NativeAdSlot';
+import StarterPackAlertCard from '@/components/StarterPackAlertCard';
 import { 
   GraduationCap, 
   DollarSign, 
@@ -512,6 +513,10 @@ export default function ScholarshipsClient() {
             Chat with an Advisor
           </a>
         </div>
+      </div>
+
+      <div className="mt-10">
+        <StarterPackAlertCard defaultTrack="GRA/GTA Scholarships" />
       </div>
 
       <NativeAdSlot />
