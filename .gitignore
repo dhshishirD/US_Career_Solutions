@@ -53,3 +53,7 @@ media/render_*.py
 media/process_*.py
 media/create_*.py
 media/apply_*.py
+
+# Local video/audio production assets
+media/
+*.wav

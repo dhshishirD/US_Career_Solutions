@@ -1,3 +1,0 @@
-file 'r2_s1.mp4'
-file 'r2_s2.mp4'
-file 'r2_s3.mp4'
