@@ -135,6 +135,56 @@ export default function ScholarshipsClient() {
         </div>
       </div>
 
+      {/* Sub-Navigation Bar (Yocket-inspired section tabs) */}
+      <nav
+        aria-label="Scholarship sections"
+        className="mb-8 border-b border-slate-200 flex items-center gap-6 overflow-x-auto whitespace-nowrap text-xs sm:text-sm font-semibold"
+      >
+        <a href="#overview" className="py-3 border-b-2 border-slate-900 text-slate-900">
+          Overview &amp; GRA/GTA
+        </a>
+        <a href="#universities" className="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 transition-colors">
+          Top US Universities
+        </a>
+        <a href="#programs" className="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 transition-colors">
+          Funding Programs ({filtered.length})
+        </a>
+        <Link href="/tools/scholarship-predictor" className="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 transition-colors">
+          3-Step Matcher
+        </Link>
+        <Link href="/scholarships/fee-waiver-directory" className="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 transition-colors">
+          $0 Fee Waivers
+        </Link>
+        <a href="#faq" className="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-900 transition-colors">
+          Funding FAQ
+        </a>
+      </nav>
+
+      {/* Key Highlights Callout */}
+      <div id="overview" className="mb-8 rounded-2xl bg-blue-50/60 border border-blue-200/80 p-5 sm:p-6">
+        <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">
+          Key Highlights for International Applicants
+        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700">
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <span><strong>Full Tuition + Stipend:</strong> GRA/GTA roles typically pay $1,800–$3,500/mo plus tuition remission.</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <span><strong>Priority Deadlines:</strong> Fall funding cutoffs usually close between <strong>Dec 1 and Feb 1</strong>.</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <span><strong>F-1 Visa Work Limit:</strong> Assistantships are structured around the 20 hrs/week on-campus cap.</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <span><strong>GRE &amp; Fee Waivers:</strong> 70%+ of STEM MS/PhD programs waive GRE, and many offer $0 fee codes.</span>
+          </li>
+        </ul>
+      </div>
+
       {/* Educational Explainer Box: How GRA/GTA Works */}
       <div className="mb-8 bg-white rounded-2xl border border-indigo-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center gap-6">
         <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0 border border-indigo-100">
@@ -165,7 +215,7 @@ export default function ScholarshipsClient() {
       </div>
 
       {/* Featured University Fellowship Hubs (High-Intent SEO Links) */}
-      <div className="mb-10 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div id="universities" className="mb-10 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full mb-2 uppercase tracking-wider">
@@ -220,7 +270,7 @@ export default function ScholarshipsClient() {
       </div>
 
       {/* Live Counter & Sync Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+      <div id="programs" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
         <div className="flex items-center gap-2">
           <span className="text-sm font-bold text-slate-700">
             Showing <span className="text-indigo-600 font-black">{filtered.length}</span> verified funding programs
@@ -552,7 +602,7 @@ export default function ScholarshipsClient() {
           </table>
         </div>
 
-        <div className="border-t border-slate-100 pt-6 space-y-4">
+        <div id="faq" className="border-t border-slate-100 pt-6 space-y-4">
           <h3 className="text-base font-bold text-slate-900">
             Frequently Asked Questions on US Graduate Funding
           </h3>

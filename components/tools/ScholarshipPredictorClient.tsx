@@ -20,6 +20,7 @@ import { USA_SCHOLARSHIPS } from '@/lib/scholarships-data';
 
 export default function ScholarshipPredictorPage() {
   const [activeTab, setActiveTab] = useState<'calculator' | 'pitch-gen'>('calculator');
+  const [wizardStep, setWizardStep] = useState<1 | 2 | 3>(1);
 
   // Calculator State
   const [degreeLevel, setDegreeLevel] = useState<'ms' | 'phd' | 'bs'>('ms');
@@ -180,172 +181,251 @@ Best regards,
       </div>
 
       {activeTab === 'calculator' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Form */}
-          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-purple-600" />
-              Academic Profile Parameters
-            </h2>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Target Degree Level:</label>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: 'phd', label: 'PhD / Doctorate (most often funded)' },
-                  { id: 'ms', label: 'Master\'s MS (High GRA/GTA)' },
-                  { id: 'bs', label: 'Undergrad BS (Need-Blind)' },
-                ].map((d) => (
-                  <button
-                    key={d.id}
-                    onClick={() => setDegreeLevel(d.id as any)}
-                    className={`p-2.5 rounded-xl border text-center text-xs font-bold transition-all ${
-                      degreeLevel === d.id
-                        ? 'border-purple-600 bg-purple-50 text-purple-900'
-                        : 'border-slate-200 text-slate-600 bg-slate-50/50'
-                    }`}
-                  >
-                    {d.label}
-                  </button>
-                ))}
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+            {/* Wizard Progress Header */}
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                  {wizardStep === 1 && 'Step 1: Target Degree & Field'}
+                  {wizardStep === 2 && 'Step 2: Academic & Research Profile'}
+                  {wizardStep === 3 && 'Step 3: Your US Funding & University Matches'}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Estimate GRA/GTA assistantship probability and matched US universities.
+                </p>
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">
-                Cumulative GPA (4.0 Scale): <span className="text-purple-600 text-base font-black">{gpa.toFixed(2)}</span>
-              </label>
-              <input
-                type="range"
-                min="2.5"
-                max="4.0"
-                step="0.05"
-                value={gpa}
-                onChange={(e) => setGpa(Number(e.target.value))}
-                className="w-full accent-purple-600 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-500 mt-1">
-                <span>2.50 (Minimum)</span>
-                <span>3.40 (Competitive)</span>
-                <span>4.00 (Top Honors)</span>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">Academic Major / Field:</label>
-              <select
-                value={field}
-                onChange={(e) => setField(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
-              >
-                <option value="cs">Computer Science, AI & Cybersecurity (Highest STEM Funding)</option>
-                <option value="data">Data Science, Analytics & Statistics</option>
-                <option value="eng">Mechanical, Electrical, Chemical & Civil Engineering</option>
-                <option value="bio">Biomedical Sciences & Healthcare Nursing</option>
-                <option value="bus">Business Analytics, Economics & Management</option>
-              </select>
-            </div>
-
-            <div className="space-y-3 pt-2">
-              <label className="block text-xs font-bold text-slate-700">Research & Academic Experience:</label>
-              
-              <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={hasPublications}
-                  onChange={(e) => setHasPublications(e.target.checked)}
-                  className="rounded border-slate-300 text-purple-600 focus:ring-purple-500 w-4 h-4"
-                />
-                <span>I have 1+ published research papers or conference presentations (+15% boost)</span>
-              </label>
-
-              <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={hasResearchExp}
-                  onChange={(e) => setHasResearchExp(e.target.checked)}
-                  className="rounded border-slate-300 text-purple-600 focus:ring-purple-500 w-4 h-4"
-                />
-                <span>I have worked in a university lab or completed an undergraduate thesis (+10% boost)</span>
-              </label>
-            </div>
-
-          </div>
-
-          {/* Right Dashboard */}
-          <div className="lg:col-span-6 space-y-5">
-            
-            {/* Probability Card */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 text-slate-900 shadow-sm border border-slate-200">
-              <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-purple-100 text-purple-800 tracking-wider">
-                ★ 100% Full Funding Probability
+              <span className="text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full shrink-0">
+                Step {wizardStep} of 3
               </span>
-
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl sm:text-6xl font-black text-purple-700">
-                  {fundingScore}%
-                </span>
-                <span className="text-xs sm:text-sm text-slate-600 font-bold">
-                  {fundingScore >= 80 ? 'Exceptional Match' : fundingScore >= 65 ? 'Competitive Candidate' : 'Moderate Pathway'}
-                </span>
-              </div>
-
-              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-4">
-                <div className="bg-gradient-to-r from-purple-500 to-emerald-400 h-full rounded-full transition-all duration-500" style={{ width: `${fundingScore}%` }} />
-              </div>
-
-              <p className="text-xs text-slate-600 mt-4 leading-relaxed">
-                {fundingScore >= 80 
-                  ? 'Your profile is highly competitive for 100% out-of-state tuition waivers + $2,200–$3,500/month Graduate Research/Teaching Assistantships (GRA/GTA).'
-                  : 'You have solid eligibility for departmental assistantships and in-state tuition waiver conversions at major US state universities.'}
-              </p>
             </div>
 
-            {/* Recommended Universities */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-xs">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center justify-between">
-                <span>Top Matching US Funding Opportunities</span>
-                <span className="text-xs text-purple-600 font-semibold">{recommendedUnis.length} programs</span>
-              </h3>
-
-              <div className="space-y-3">
-                {recommendedUnis.map((u, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-extrabold text-slate-900 text-xs">{u.name}</p>
-                      <p className="text-[11px] text-purple-700 font-semibold">{u.program}</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">{u.funding}</p>
-                    </div>
-                    <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded shrink-0">
-                      100% Waiver
-                    </span>
+            {/* Step 1: Degree & Major */}
+            {wizardStep === 1 && (
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-2">
+                    What degree are you planning to study?
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {[
+                      { id: 'ms', label: "Master's (MS / Thesis)" },
+                      { id: 'phd', label: 'PhD / Doctorate' },
+                      { id: 'bs', label: "Bachelor's (Undergrad)" },
+                    ].map((d) => (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => setDegreeLevel(d.id as 'ms' | 'phd' | 'bs')}
+                        className={`p-3 rounded-xl border text-center text-xs sm:text-sm font-semibold transition-colors ${
+                          degreeLevel === d.id
+                            ? 'border-slate-900 bg-slate-900 text-white'
+                            : 'border-slate-200 text-slate-700 hover:border-slate-300 bg-white'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-2">
+                    Primary Field of Study
+                  </label>
+                  <select
+                    value={field}
+                    onChange={(e) => setField(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  >
+                    <option value="cs">Computer Science, AI &amp; Cybersecurity</option>
+                    <option value="data">Data Science, Analytics &amp; Statistics</option>
+                    <option value="eng">Mechanical, Electrical, Chemical &amp; Civil Engineering</option>
+                    <option value="bio">Biomedical Sciences &amp; Healthcare</option>
+                    <option value="bus">Business Analytics, Economics &amp; Management</option>
+                  </select>
+                </div>
+
+                <div className="pt-2 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setWizardStep(2)}
+                    className="px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Continue</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
+            )}
 
-              <div className="pt-2 space-y-2">
-                <button
-                  onClick={() => setActiveTab('pitch-gen')}
-                  className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow transition-all flex items-center justify-center gap-1.5"
-                >
-                  Generate Cold Emails to US Professors &rarr;
-                </button>
+            {/* Step 2: GPA & Research */}
+            {wizardStep === 2 && (
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-2">
+                    Cumulative GPA (4.0 Scale):{' '}
+                    <span className="text-blue-600 text-base font-bold">{gpa.toFixed(2)}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min="2.5"
+                    max="4.0"
+                    step="0.05"
+                    value={gpa}
+                    onChange={(e) => setGpa(Number(e.target.value))}
+                    className="w-full accent-slate-900 cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[11px] text-slate-500 mt-1">
+                    <span>2.50 (Minimum)</span>
+                    <span>3.40 (Competitive)</span>
+                    <span>4.00 (Top Honors)</span>
+                  </div>
+                </div>
 
-                <button
-                  onClick={() => {
-                    const msg = `🎓 *My USA University Full Funding Probability Report:*\n• 100% Tuition Waiver Match: *${fundingScore}%*\n• Target Degree: ${degreeLevel.toUpperCase()} (GPA: ${gpa.toFixed(2)}/4.0)\n• Assistantship Coverage: Full Out-of-State Waiver + $2,200-$3,500/mo Living Stipend\n• Top Matches: Purdue, Georgia Tech, U-Michigan, Stanford\n\nCalculate your US university full funding probability here: https://www.uscareersolutions.online/tools/scholarship-predictor`;
-                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
-                  }}
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition-all flex items-center justify-center gap-1.5"
-                >
-                  <span>📱</span> Share Funding Match on WhatsApp
-                </button>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-2">
+                    English Proficiency (IELTS / TOEFL Equivalent)
+                  </label>
+                  <select
+                    value={englishScore}
+                    onChange={(e) => setEnglishScore(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900"
+                  >
+                    <option value="7.5">IELTS 7.5+ / TOEFL 100+ (Strong for GTA)</option>
+                    <option value="7.0">IELTS 7.0 / TOEFL 90–99 (Standard)</option>
+                    <option value="6.5">IELTS 6.5 / TOEFL 80–89 (GRA Preferred)</option>
+                  </select>
+                </div>
+
+                <div className="space-y-2.5 pt-1">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Research &amp; Academic Background
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={hasPublications}
+                      onChange={(e) => setHasPublications(e.target.checked)}
+                      className="rounded border-slate-300 text-slate-900 w-4 h-4"
+                    />
+                    <span>1+ published research papers or conference presentations (+15%)</span>
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={hasResearchExp}
+                      onChange={(e) => setHasResearchExp(e.target.checked)}
+                      className="rounded border-slate-300 text-slate-900 w-4 h-4"
+                    />
+                    <span>University lab experience or undergraduate thesis (+10%)</span>
+                  </label>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setWizardStep(1)}
+                    className="px-4 py-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium transition-colors"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWizardStep(3)}
+                    className="px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>See My Matches</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
+            {/* Step 3: Results */}
+            {wizardStep === 3 && (
+              <div className="space-y-5">
+                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="flex items-baseline justify-between flex-wrap gap-2">
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                        Estimated Full Funding Probability
+                      </div>
+                      <div className="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+                        {fundingScore}%{' '}
+                        <span className="text-sm font-semibold text-slate-600">
+                          ({fundingScore >= 80 ? 'Strong Match' : fundingScore >= 65 ? 'Competitive' : 'Targeted Strategy'})
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setWizardStep(1)}
+                      className="text-xs font-semibold text-blue-600 hover:underline"
+                    >
+                      Edit Profile
+                    </button>
+                  </div>
+                  <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                      style={{ width: `${fundingScore}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+                    <span>Top Matching US Assistantship Targets</span>
+                    <span className="text-blue-600">{recommendedUnis.length} programs</span>
+                  </div>
+                  {recommendedUnis.map((u, i) => (
+                    <div
+                      key={i}
+                      className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
+                      <div>
+                        <p className="font-bold text-slate-900 text-sm">{u.name}</p>
+                        <p className="text-xs text-slate-600 mt-0.5">{u.program}</p>
+                        <p className="text-xs font-semibold text-emerald-700 mt-1">{u.funding}</p>
+                      </div>
+                      <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md self-start sm:self-center">
+                        100% Waiver
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href="/scholarships/fee-waiver-directory"
+                      className="text-xs font-semibold text-blue-600 hover:underline"
+                    >
+                      $0 Fee Waivers →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const msg = `🎓 *My USA University Full Funding Probability Report:*\n• 100% Tuition Waiver Match: *${fundingScore}%*\n• Target Degree: ${degreeLevel.toUpperCase()} (GPA: ${gpa.toFixed(2)}/4.0)\n• Assistantship Coverage: Full Out-of-State Waiver + $2,200-$3,500/mo Living Stipend\n\nCalculate your US university full funding probability here: https://www.uscareersolutions.online/tools/scholarship-predictor`;
+                        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+                      }}
+                      className="text-xs font-semibold text-emerald-700 hover:underline"
+                    >
+                      Share on WhatsApp
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('pitch-gen')}
+                    className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+                  >
+                    Generate Professor Cold Email →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-
         </div>
       ) : (
         /* Pitch Generator Tab */
