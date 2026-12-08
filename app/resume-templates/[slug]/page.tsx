@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   Download,
   CheckCircle2,
-  FileText,
   Sparkles,
   ArrowRight,
 } from 'lucide-react';
@@ -13,6 +12,8 @@ import {
   US_RESUME_TEMPLATES,
   getResumeTemplateBySlug,
 } from '@/lib/us-resume-templates';
+import UsResumeSheet from '@/components/UsResumeSheet';
+import PrintPdfButton from '@/components/PrintPdfButton';
 import NativeAdSlot from '@/components/NativeAdSlot';
 import StarterPackAlertCard from '@/components/StarterPackAlertCard';
 
@@ -56,15 +57,18 @@ export default async function ResumeTemplateDetailPage({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link
           href="/resume-templates"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-700"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to All 10 US Resume Formats
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to All {US_RESUME_TEMPLATES.length} US Resume Formats
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
+          <span className="px-2.5 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">
+            {tpl.styleTag}
+          </span>
           <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
             {tpl.category}
           </span>
@@ -75,7 +79,7 @@ export default async function ResumeTemplateDetailPage({
       </div>
 
       {/* Top Action Header */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5 print:hidden">
         <div className="space-y-1.5 max-w-2xl">
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {tpl.title}
@@ -91,113 +95,25 @@ export default async function ResumeTemplateDetailPage({
             <Download className="w-4 h-4" />
             Download Free .docx
           </a>
+          <PrintPdfButton slug={tpl.slug} />
           <Link
             href="/tools/ats-scanner"
             className="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
           >
             <Sparkles className="w-4 h-4 text-blue-600" />
-            Test in ATS Scanner
+            ATS Scanner
           </Link>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Full US Letter Sample Preview */}
-        <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-5 text-slate-800">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-100 pb-3">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-              <FileText className="w-3.5 h-3.5 text-blue-600" />
-              Live US Sample Preview ({tpl.pageFormat})
-            </span>
-            <span>No photo · Single column · ATS Safe</span>
-          </div>
-
-          <div className="text-center space-y-1 pb-3 border-b border-slate-200">
-            <div className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              {tpl.sampleHeader.name}
-            </div>
-            <div className="text-xs sm:text-sm font-semibold text-blue-800">
-              {tpl.sampleHeader.headline}
-            </div>
-            <div className="text-xs text-slate-500">{tpl.sampleHeader.contactLine}</div>
-          </div>
-
-          <section className="space-y-1.5">
-            <h2 className="text-xs font-extrabold tracking-wider uppercase text-blue-900 border-b border-blue-900/30 pb-1">
-              Professional Summary
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{tpl.summary}</p>
-          </section>
-
-          <section className="space-y-1.5">
-            <h2 className="text-xs font-extrabold tracking-wider uppercase text-blue-900 border-b border-blue-900/30 pb-1">
-              Core Skills
-            </h2>
-            <div className="space-y-1 text-xs sm:text-sm">
-              {tpl.skillGroups.map((sg) => (
-                <p key={sg.label}>
-                  <strong className="text-slate-900">{sg.label}:</strong>{' '}
-                  <span className="text-slate-700">{sg.items}</span>
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xs font-extrabold tracking-wider uppercase text-blue-900 border-b border-blue-900/30 pb-1">
-              {tpl.experienceHeading}
-            </h2>
-            {tpl.experiences.map((exp, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="flex flex-wrap justify-between gap-2 text-xs sm:text-sm">
-                  <strong className="text-slate-900">{exp.role}</strong>
-                  <span className="font-semibold text-slate-600">{exp.dates}</span>
-                </div>
-                <div className="flex flex-wrap justify-between gap-2 text-xs italic text-slate-600">
-                  <span>{exp.organization}</span>
-                  <span>{exp.location}</span>
-                </div>
-                <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 pt-1">
-                  {exp.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="text-xs font-extrabold tracking-wider uppercase text-blue-900 border-b border-blue-900/30 pb-1">
-              Education
-            </h2>
-            {tpl.education.map((edu, idx) => (
-              <div key={idx} className="space-y-0.5 text-xs sm:text-sm">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <strong className="text-slate-900">{edu.degree}</strong>
-                  <span className="font-semibold text-slate-600">{edu.year}</span>
-                </div>
-                <div className="italic text-slate-600 text-xs">
-                  {edu.institution} — {edu.location}
-                </div>
-                {edu.details && <div className="text-xs text-slate-500">{edu.details}</div>}
-              </div>
-            ))}
-          </section>
-
-          <section className="space-y-1.5">
-            <h2 className="text-xs font-extrabold tracking-wider uppercase text-blue-900 border-b border-blue-900/30 pb-1">
-              {tpl.extraSectionTitle}
-            </h2>
-            <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
-              {tpl.extraItems.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </section>
+        {/* Full US Letter Sample Preview (Printed cleanly on Save PDF) */}
+        <div id="us-resume-print-sheet" className="lg:col-span-8">
+          <UsResumeSheet template={tpl} />
         </div>
 
         {/* Right Sidebar: Tips + CTA */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="lg:col-span-4 space-y-6 print:hidden">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
             <h3 className="text-sm font-bold text-slate-900">US Hiring Standards Check</h3>
             <ul className="space-y-2.5">
@@ -208,7 +124,7 @@ export default async function ResumeTemplateDetailPage({
                 </li>
               ))}
             </ul>
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3 border-t border-slate-100 space-y-2">
               <a
                 href={`/api/resume-templates/${tpl.slug}`}
                 className="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
@@ -234,9 +150,10 @@ export default async function ResumeTemplateDetailPage({
         </div>
       </div>
 
-      <StarterPackAlertCard defaultTrack="GRA/GTA Scholarships" />
-
-      <NativeAdSlot />
+      <div className="print:hidden space-y-8">
+        <StarterPackAlertCard defaultTrack="GRA/GTA Scholarships" />
+        <NativeAdSlot />
+      </div>
     </div>
   );
 }

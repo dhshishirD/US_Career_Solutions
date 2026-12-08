@@ -197,3 +197,24 @@ body {
 .guide-article-content a:hover {
   color: #1d4ed8;
 }
+
+/* Clean US Letter PDF export for /resume-templates/[slug] */
+@media print {
+  header,
+  nav,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  #us-resume-print-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #us-resume-print-sheet > div {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}

@@ -8,24 +8,42 @@ import {
   BorderStyle,
   TabStopType,
   TabStopPosition,
+  ShadingType,
 } from 'docx';
-import { getResumeTemplateBySlug } from '@/lib/us-resume-templates';
+import { getResumeTemplateBySlug, UsLayoutStyle } from '@/lib/us-resume-templates';
 
 export const runtime = 'nodejs';
 
-function sectionHeading(title: string): Paragraph {
+function styleTokens(layout: UsLayoutStyle): { font: string; accent: string } {
+  switch (layout) {
+    case 'academic-serif':
+      return { font: 'Georgia', accent: '0F172A' };
+    case 'minimal-teal':
+      return { font: 'Calibri', accent: '0F766E' };
+    case 'modern-split':
+      return { font: 'Calibri', accent: '4338CA' };
+    case 'photo-smart':
+      return { font: 'Calibri', accent: '1D4ED8' };
+    case 'executive-band':
+      return { font: 'Calibri', accent: '0F296B' };
+    default:
+      return { font: 'Calibri', accent: '1E3A8A' };
+  }
+}
+
+function sectionHeading(title: string, font: string, accent: string): Paragraph {
   return new Paragraph({
     spacing: { before: 180, after: 80 },
     border: {
-      bottom: { color: '1E3A8A', space: 3, style: BorderStyle.SINGLE, size: 8 },
+      bottom: { color: accent, space: 3, style: BorderStyle.SINGLE, size: 8 },
     },
     children: [
       new TextRun({
         text: title,
         bold: true,
         size: 21,
-        font: 'Calibri',
-        color: '1E3A8A',
+        font,
+        color: accent,
       }),
     ],
   });
@@ -42,69 +60,123 @@ export async function GET(
     return NextResponse.json({ error: 'Template not found' }, { status: 404 });
   }
 
+  const { font, accent } = styleTokens(tpl.layoutStyle);
+  const isExecutive = tpl.layoutStyle === 'executive-band';
+  const align = tpl.layoutStyle === 'classic-ats' || tpl.layoutStyle === 'academic-serif'
+    ? AlignmentType.CENTER
+    : AlignmentType.LEFT;
+
+  const headerParagraphs: Paragraph[] = isExecutive
+    ? [
+        new Paragraph({
+          shading: { type: ShadingType.CLEAR, fill: '0F296B' },
+          spacing: { before: 80, after: 40 },
+          indent: { left: 140, right: 140 },
+          children: [
+            new TextRun({
+              text: tpl.sampleHeader.name,
+              bold: true,
+              size: 32,
+              font,
+              color: 'FFFFFF',
+            }),
+          ],
+        }),
+        new Paragraph({
+          shading: { type: ShadingType.CLEAR, fill: '0F296B' },
+          spacing: { after: 40 },
+          indent: { left: 140, right: 140 },
+          children: [
+            new TextRun({
+              text: tpl.sampleHeader.headline,
+              size: 20,
+              font,
+              color: 'DBEAFE',
+              bold: true,
+            }),
+          ],
+        }),
+        new Paragraph({
+          shading: { type: ShadingType.CLEAR, fill: '0F296B' },
+          spacing: { after: 140 },
+          indent: { left: 140, right: 140 },
+          children: [
+            new TextRun({
+              text: tpl.sampleHeader.contactLine,
+              size: 18,
+              font,
+              color: 'E2E8F0',
+            }),
+          ],
+        }),
+      ]
+    : [
+        new Paragraph({
+          alignment: align,
+          spacing: { after: 40 },
+          children: [
+            new TextRun({
+              text: tpl.hasPhoto ? `${tpl.sampleHeader.name}   [INSERT HEADSHOT IF DESIRED]` : tpl.sampleHeader.name,
+              bold: true,
+              size: 32,
+              font,
+              color: '0F172A',
+            }),
+          ],
+        }),
+        new Paragraph({
+          alignment: align,
+          spacing: { after: 40 },
+          children: [
+            new TextRun({
+              text: tpl.sampleHeader.headline,
+              size: 20,
+              font,
+              color: accent,
+              bold: true,
+            }),
+          ],
+        }),
+        new Paragraph({
+          alignment: align,
+          spacing: { after: 140 },
+          children: [
+            new TextRun({
+              text: tpl.sampleHeader.contactLine,
+              size: 18,
+              font,
+              color: '475569',
+            }),
+          ],
+        }),
+      ];
+
   const children: Paragraph[] = [
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 40 },
-      children: [
-        new TextRun({
-          text: tpl.sampleHeader.name,
-          bold: true,
-          size: 32,
-          font: 'Calibri',
-          color: '0F172A',
-        }),
-      ],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 40 },
-      children: [
-        new TextRun({
-          text: tpl.sampleHeader.headline,
-          size: 20,
-          font: 'Calibri',
-          color: '1E3A8A',
-          bold: true,
-        }),
-      ],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 140 },
-      children: [
-        new TextRun({
-          text: tpl.sampleHeader.contactLine,
-          size: 18,
-          font: 'Calibri',
-          color: '475569',
-        }),
-      ],
-    }),
-    sectionHeading('PROFESSIONAL SUMMARY'),
+    ...headerParagraphs,
+    sectionHeading('PROFESSIONAL SUMMARY', font, accent),
     new Paragraph({
       spacing: { after: 100 },
       children: [
         new TextRun({
           text: tpl.summary,
           size: 20,
-          font: 'Calibri',
+          font,
           color: '1E293B',
         }),
       ],
     }),
-    sectionHeading('CORE SKILLS'),
+    sectionHeading('CORE SKILLS', font, accent),
     ...tpl.skillGroups.map(
       (sg) =>
         new Paragraph({
           spacing: { after: 50 },
           children: [
-            new TextRun({ text: `${sg.label}: `, bold: true, size: 20, font: 'Calibri', color: '0F172A' }),
-            new TextRun({ text: sg.items, size: 20, font: 'Calibri', color: '1E293B' }),
+            new TextRun({ text: `${sg.label}: `, bold: true, size: 20, font, color: '0F172A' }),
+            new TextRun({ text: sg.items, size: 20, font, color: '1E293B' }),
           ],
         })
     ),
-    sectionHeading(tpl.experienceHeading),
+    sectionHeading(tpl.experienceHeading, font, accent),
   ];
 
   for (const exp of tpl.experiences) {
@@ -113,8 +185,8 @@ export async function GET(
         spacing: { before: 80, after: 20 },
         tabStops: [{ type: TabStopType.RIGHT, position: TabStopPosition.MAX }],
         children: [
-          new TextRun({ text: exp.role, bold: true, size: 21, font: 'Calibri', color: '0F172A' }),
-          new TextRun({ text: `\t${exp.dates}`, bold: true, size: 19, font: 'Calibri', color: '475569' }),
+          new TextRun({ text: exp.role, bold: true, size: 21, font, color: '0F172A' }),
+          new TextRun({ text: `\t${exp.dates}`, bold: true, size: 19, font, color: '475569' }),
         ],
       }),
       new Paragraph({
@@ -125,14 +197,14 @@ export async function GET(
             text: exp.organization,
             italics: true,
             size: 19,
-            font: 'Calibri',
+            font,
             color: '334155',
           }),
           new TextRun({
             text: `\t${exp.location}`,
             italics: true,
             size: 19,
-            font: 'Calibri',
+            font,
             color: '64748B',
           }),
         ],
@@ -145,22 +217,22 @@ export async function GET(
           bullet: { level: 0 },
           spacing: { after: 40 },
           children: [
-            new TextRun({ text: bullet, size: 20, font: 'Calibri', color: '1E293B' }),
+            new TextRun({ text: bullet, size: 20, font, color: '1E293B' }),
           ],
         })
       );
     }
   }
 
-  children.push(sectionHeading('EDUCATION'));
+  children.push(sectionHeading('EDUCATION', font, accent));
   for (const edu of tpl.education) {
     children.push(
       new Paragraph({
         spacing: { before: 60, after: 20 },
         tabStops: [{ type: TabStopType.RIGHT, position: TabStopPosition.MAX }],
         children: [
-          new TextRun({ text: edu.degree, bold: true, size: 20, font: 'Calibri', color: '0F172A' }),
-          new TextRun({ text: `\t${edu.year}`, bold: true, size: 19, font: 'Calibri', color: '475569' }),
+          new TextRun({ text: edu.degree, bold: true, size: 20, font, color: '0F172A' }),
+          new TextRun({ text: `\t${edu.year}`, bold: true, size: 19, font, color: '475569' }),
         ],
       }),
       new Paragraph({
@@ -170,7 +242,7 @@ export async function GET(
             text: `${edu.institution} — ${edu.location}`,
             italics: true,
             size: 19,
-            font: 'Calibri',
+            font,
             color: '334155',
           }),
         ],
@@ -180,19 +252,19 @@ export async function GET(
       children.push(
         new Paragraph({
           spacing: { after: 60 },
-          children: [new TextRun({ text: edu.details, size: 19, font: 'Calibri', color: '475569' })],
+          children: [new TextRun({ text: edu.details, size: 19, font, color: '475569' })],
         })
       );
     }
   }
 
-  children.push(sectionHeading(tpl.extraSectionTitle));
+  children.push(sectionHeading(tpl.extraSectionTitle, font, accent));
   for (const item of tpl.extraItems) {
     children.push(
       new Paragraph({
         bullet: { level: 0 },
         spacing: { after: 40 },
-        children: [new TextRun({ text: item, size: 20, font: 'Calibri', color: '1E293B' })],
+        children: [new TextRun({ text: item, size: 20, font, color: '1E293B' })],
       })
     );
   }

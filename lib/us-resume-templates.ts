@@ -1,3 +1,11 @@
+export type UsLayoutStyle =
+  | 'classic-ats'
+  | 'modern-split'
+  | 'executive-band'
+  | 'photo-smart'
+  | 'academic-serif'
+  | 'minimal-teal';
+
 export interface UsResumeExperience {
   role: string;
   organization: string;
@@ -18,7 +26,17 @@ export interface UsResumeTemplate {
   slug: string;
   title: string;
   shortTitle: string;
-  category: 'Tech & Remote' | 'Academic & GRA/PhD' | 'Healthcare & Nursing' | 'Business & Finance' | 'F-1 / New Grad';
+  category:
+    | 'Tech & Remote'
+    | 'Academic & GRA/PhD'
+    | 'Healthcare & Nursing'
+    | 'Business & Finance'
+    | 'Creative & Photo'
+    | 'Engineering & Ops'
+    | 'F-1 / New Grad';
+  layoutStyle: UsLayoutStyle;
+  styleTag: string;
+  hasPhoto?: boolean;
   pageFormat: string;
   atsSystems: string;
   description: string;
@@ -46,11 +64,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Software Engineer US ATS Resume',
     shortTitle: 'Software Engineer (FAANG / ATS)',
     category: 'Tech & Remote',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Classic ATS',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Workday · Greenhouse · Lever',
     description: 'Single-column XYZ-bullet format built for US tech recruiters and automated ATS parsers.',
-    seoTitle: 'Software Engineer US Resume Sample & Free .docx Template (2026 ATS)',
-    seoDescription: 'Download a free 1-page US Software Engineer ATS resume template (.docx) formatted for Workday, Greenhouse, and US tech recruiters.',
+    seoTitle: 'Software Engineer US Resume Sample & Free .docx / PDF Template (2026 ATS)',
+    seoDescription: 'Download a free 1-page US Software Engineer ATS resume template (.docx & PDF) formatted for Workday, Greenhouse, and US tech recruiters.',
     keywords: ['US software engineer resume', 'FAANG ATS resume template', 'software developer CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -113,11 +133,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Graduate Research Assistant (GRA/GTA) Academic CV',
     shortTitle: 'GRA / GTA PhD & MS Academic CV',
     category: 'Academic & GRA/PhD',
+    layoutStyle: 'academic-serif',
+    styleTag: 'Academic Serif',
     pageFormat: '2-Page US Academic CV',
     atsSystems: 'Faculty Review · Slate · GradApp',
-    description: 'Designed for US professors reviewing MS/PhD funding, GRA/GTA positions, and cold-email attachments.',
-    seoTitle: 'US Graduate Research Assistant (GRA/GTA) CV Sample & Free .docx',
-    seoDescription: 'Free 2-page US Academic CV template (.docx) tailored for MS/PhD applications, GRA/GTA assistantships, and cold-emailing US professors.',
+    description: 'Ivy-League serif academic CV built for US professors reviewing MS/PhD funding and GRA/GTA emails.',
+    seoTitle: 'US Graduate Research Assistant (GRA/GTA) CV Sample & Free .docx / PDF',
+    seoDescription: 'Free 2-page US Academic CV template (.docx & PDF) tailored for MS/PhD applications, GRA/GTA assistantships, and cold-emailing US professors.',
     keywords: ['US academic CV sample', 'GRA GTA resume template', 'PhD application CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -175,67 +197,196 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     ],
   },
   {
-    slug: 'data-scientist-ml-resume',
-    title: 'Data Scientist & ML Engineer US Resume',
-    shortTitle: 'Data Scientist & ML Engineer',
-    category: 'Tech & Remote',
+    slug: 'ui-ux-product-designer-creative',
+    title: 'UI/UX & Product Designer (Smart 2-Column Creative)',
+    shortTitle: 'UI/UX Product Designer (Creative)',
+    category: 'Creative & Photo',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
     pageFormat: '1-Page US Letter',
-    atsSystems: 'Greenhouse · Workday · iCIMS',
-    description: 'Highlights ML pipelines, A/B testing, SQL scale, and measurable business ROI.',
-    seoTitle: 'US Data Scientist & ML Engineer Resume Sample (.docx Free)',
-    seoDescription: 'Download a free 1-page US Data Scientist & Machine Learning Engineer ATS resume template (.docx) with real impact bullets.',
-    keywords: ['US data scientist resume', 'machine learning engineer CV', 'data analyst ATS template'],
+    atsSystems: 'Figma · Dribbble · Ashby · Lever',
+    description: 'Modern two-column US creative layout balancing visual hierarchy with crisp recruiter readability.',
+    seoTitle: 'US UI/UX & Product Designer Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Download a smart 2-column US UI/UX & Product Designer resume template (.docx & PDF) with design system and conversion metrics.',
+    keywords: ['US UX designer resume', 'creative US resume template', 'product designer CV'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
-      headline: 'Data Scientist · Machine Learning · Python · SQL · Experimentation',
-      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle] | kaggle.com/[handle]',
+      headline: 'Senior Product & UI/UX Designer · Design Systems · Figma · B2B SaaS',
+      contactLine: '[City, State or Remote] | [Email] | Portfolio: [yourname.design] | Dribbble / LinkedIn',
     },
     summary:
-      'Data Scientist with 3+ years of experience deploying predictive models and A/B experiments. Built churn-prevention and pricing models that drove $1.1M+ annualized revenue lift.',
+      'Product Designer with 5+ years crafting intuitive SaaS interfaces and scalable Figma design systems. Redesigned core onboarding flows that increased activation by 31% across 180K+ monthly users.',
     skillGroups: [
-      { label: 'ML & Stats', items: 'Scikit-Learn, PyTorch, XGBoost, A/B Testing, Causal Inference, NLP' },
-      { label: 'Data Stack', items: 'Python, SQL (BigQuery, Snowflake), dbt, Spark, Airflow, Tableau' },
+      { label: 'Design & Prototyping', items: 'Figma, Design Systems, Prototyping, Micro-interactions, Accessibility (WCAG)' },
+      { label: 'Research & Handoff', items: 'Usability Testing, User Flows, Maze, Tailwind CSS, Storybook, Notion' },
     ],
-    experienceHeading: 'EXPERIENCE',
+    experienceHeading: 'DESIGN EXPERIENCE',
     experiences: [
       {
-        role: 'Data Scientist',
-        organization: '[Company Name]',
-        location: '[City / Remote]',
-        dates: 'Mar 2023 – Present',
+        role: 'Senior UI/UX Designer',
+        organization: '[US SaaS Studio / Startup]',
+        location: 'Remote (New York)',
+        dates: 'Feb 2023 – Present',
         bullets: [
-          'Trained gradient-boosted churn prediction model on 2.4M user records (0.89 AUC), cutting 90-day churn by 14%.',
-          'Designed 18+ randomized A/B tests across onboarding flows, lifting trial-to-paid conversion by 6.8%.',
-          'Automated feature engineering in dbt + Airflow, reducing model retraining SLA from 6 hours to 40 minutes.',
+          'Built a 140-component Figma token system adopted by 4 product squads, cutting UI dev handoff time by 45%.',
+          'Conducted 35+ moderated user interviews and redesigned checkout UX, lifting paid conversion by 19%.',
         ],
       },
       {
-        role: 'Junior Data Analyst',
-        organization: '[Company Name]',
+        role: 'Product Designer',
+        organization: '[Digital Agency]',
         location: '[City, Country]',
-        dates: 'Jul 2021 – Feb 2023',
+        dates: 'Jun 2020 – Jan 2023',
         bullets: [
-          'Built executive Tableau dashboards tracking CAC, LTV, and cohort retention across 4 regional markets.',
+          'Shipped responsive web and iOS experiences for 12+ fintech and healthcare clients.',
         ],
       },
     ],
     education: [
       {
-        degree: 'M.S. in Data Science / Statistics',
+        degree: 'B.F.A. / B.S. in Interaction Design / Human-Computer Interaction',
         institution: '[University Name]',
         location: '[City, Country]',
-        year: '2021',
-        details: 'GPA: 3.9 / 4.0',
+        year: '2020',
       },
     ],
-    extraSectionTitle: 'CERTIFICATIONS & PROJECTS',
+    extraSectionTitle: 'SELECTED CASE STUDIES',
     extraItems: [
-      'AWS Certified Machine Learning – Specialty (2024)',
-      'LLM RAG Evaluation Benchmark: Built automated faithfulness pipeline for domain Q&A.',
+      'FinFlow Mobile Redesign: Reduced KYC drop-off from 34% to 11% via progressive disclosure.',
+      'MedSync Patient Portal: WCAG 2.1 AA compliant design system serving 60K+ monthly patients.',
     ],
     usTips: [
-      'Pair model metrics (AUC, F1, RMSE) with business outcomes ($ saved, % conversion lift).',
-      'List exact SQL dialect and warehouse (Snowflake, BigQuery, Redshift) for ATS keyword matching.',
+      'Always put a clickable portfolio URL right at the top — US design hiring managers click it first.',
+      'Pair every redesign with a business or usability metric (conversion, task completion, time saved).',
+    ],
+  },
+  {
+    slug: 'digital-marketing-growth-photo',
+    title: 'Digital Marketing & Growth Lead (Smart Photo US Format)',
+    shortTitle: 'Marketing & Growth (With Photo)',
+    category: 'Creative & Photo',
+    layoutStyle: 'photo-smart',
+    styleTag: 'With Photo · Smart',
+    hasPhoto: true,
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'HubSpot · Agencies · Global Teams',
+    description: 'Clean smart layout with optional headshot slot — ideal for client-facing marketers, creators, and global remote startups.',
+    seoTitle: 'Marketing & Growth Resume Sample With Photo (.docx & PDF Free)',
+    seoDescription: 'Free smart US-styled Digital Marketing & Growth resume template with optional photo slot (.docx & PDF).',
+    keywords: ['US marketing resume with photo', 'creative resume template docx', 'growth marketer CV'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Growth & Performance Marketer · Paid Social · SEO · Lifecycle CRM',
+      contactLine: '[City, Country / Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Data-driven Growth Marketer with 4+ years managing $600K+ annual ad spend across Meta, Google Ads, and SEO content funnels. Scaled organic + paid pipeline by 3.1x while lowering blended CAC by 24%.',
+    skillGroups: [
+      { label: 'Acquisition', items: 'Google Ads, Meta Ads, Technical SEO, Ahrefs, Landing Page CRO' },
+      { label: 'Lifecycle & Data', items: 'HubSpot, Klaviyo, GA4, Looker Studio, Copywriting, A/B Testing' },
+    ],
+    experienceHeading: 'MARKETING EXPERIENCE',
+    experiences: [
+      {
+        role: 'Growth Marketing Lead',
+        organization: '[E-Commerce / SaaS Brand]',
+        location: 'Remote (US EST)',
+        dates: 'Mar 2023 – Present',
+        bullets: [
+          'Managed $50K/month Meta and Google Search budgets at 3.8x blended ROAS across US & UK markets.',
+          'Grew organic blog traffic from 12K to 95K monthly sessions in 10 months through programmatic SEO clusters.',
+        ],
+      },
+      {
+        role: 'Performance Marketing Specialist',
+        organization: '[Growth Agency]',
+        location: '[City, Country]',
+        dates: 'Jan 2021 – Feb 2023',
+        bullets: [
+          'Built automated Klaviyo email/SMS retention flows generating 28% of total monthly store revenue.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.B.A. in Marketing & Digital Media',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS & WINS',
+    extraItems: [
+      'Google Ads Search & GA4 Certified · HubSpot Inbound Marketing Certified',
+      'Scaled 2 DTC product launches past $250K first-quarter revenue.',
+    ],
+    usTips: [
+      'Use the headshot version for client-facing, creative, or international remote roles — use a photo-free ATS version for large US corporate portals.',
+      'Highlight ROAS, CAC, organic traffic growth, and email revenue attribution.',
+    ],
+  },
+  {
+    slug: 'executive-mba-operations-director',
+    title: 'Executive MBA & Operations Director (Navy Header Band)',
+    shortTitle: 'Executive MBA / Director (Bold Header)',
+    category: 'Business & Finance',
+    layoutStyle: 'executive-band',
+    styleTag: 'Executive Band',
+    pageFormat: '1–2 Page US Letter',
+    atsSystems: 'Executive Search · Workday · Korn Ferry',
+    description: 'Authoritative dark-navy header banner designed for VPs, Directors, MBA grads, and senior managers.',
+    seoTitle: 'US Executive MBA & Director Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Download a bold Navy Header Executive MBA & Operations Director US resume template (.docx & PDF).',
+    keywords: ['US executive resume template', 'MBA resume sample docx', 'operations director CV'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], MBA',
+      headline: 'Director of Operations & Strategy · P&L Ownership · Multi-Site Scaling',
+      contactLine: '[City, State] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Strategic Operations Leader with 9+ years scaling cross-functional teams of 65+ and managing $40M P&L budgets. Delivered $3.4M in annualized EBITDA expansion through process automation and vendor consolidation.',
+    skillGroups: [
+      { label: 'Leadership', items: 'P&L Management, Strategic Planning, M&A Integration, Board Reporting' },
+      { label: 'Operations', items: 'Lean Six Sigma, OKR Governance, ERP Rollouts (NetSuite/SAP), Vendor Negotiation' },
+    ],
+    experienceHeading: 'EXECUTIVE EXPERIENCE',
+    experiences: [
+      {
+        role: 'Director of Operations',
+        organization: '[Enterprise / Mid-Market Firm]',
+        location: '[City, State / Remote]',
+        dates: 'Jan 2022 – Present',
+        bullets: [
+          'Directed 65-person operations organization across 4 regional hubs, lifting on-time SLA from 87% to 98.4%.',
+          'Renegotiated top 12 supplier contracts and automated ERP workflows, saving $1.9M annually.',
+        ],
+      },
+      {
+        role: 'Senior Operations Manager',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'May 2018 – Dec 2021',
+        bullets: [
+          'Launched new fulfillment vertical from zero to $14M annual run-rate within 18 months.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Master of Business Administration (MBA)',
+        institution: '[Business School Name]',
+        location: '[City, State / Country]',
+        year: '2018',
+      },
+    ],
+    extraSectionTitle: 'BOARD & CERTIFICATIONS',
+    extraItems: [
+      'Lean Six Sigma Black Belt · Project Management Professional (PMP)',
+      'Keynote Speaker, Operations Excellence Summit (2024)',
+    ],
+    usTips: [
+      'Lead with P&L size, headcount led, and EBITDA/margin impact in your summary.',
+      'Executive resumes in the US may be 2 full pages when backed by 10+ years of leadership.',
     ],
   },
   {
@@ -243,11 +394,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Registered Nurse (RN / Schedule A EB-3) US Resume',
     shortTitle: 'Registered Nurse (RN / EB-3)',
     category: 'Healthcare & Nursing',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Clinical Teal',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Workday · Taleo · Hospital HR',
     description: 'Tailored for US hospital HR & EB-3 nursing recruiters: NCLEX-RN, CGFNS, unit acuity, and EHR.',
-    seoTitle: 'US Registered Nurse (RN) EB-3 Resume Sample & Free .docx Template',
-    seoDescription: 'Free US Registered Nurse (RN) resume template (.docx) formatted for US hospitals, NCLEX-RN passers, and Schedule A EB-3 sponsorship.',
+    seoTitle: 'US Registered Nurse (RN) EB-3 Resume Sample & Free .docx / PDF Template',
+    seoDescription: 'Free US Registered Nurse (RN) resume template (.docx & PDF) formatted for US hospitals, NCLEX-RN passers, and Schedule A EB-3 sponsorship.',
     keywords: ['US registered nurse resume', 'NCLEX RN resume template', 'EB3 nurse CV sample'],
     sampleHeader: {
       name: '[YOUR FULL NAME], BSN, RN',
@@ -303,15 +456,84 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     ],
   },
   {
+    slug: 'data-scientist-ml-resume',
+    title: 'Data Scientist & ML Engineer US Resume',
+    shortTitle: 'Data Scientist & ML Engineer',
+    category: 'Tech & Remote',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Greenhouse · Workday · iCIMS',
+    description: 'Highlights ML pipelines, A/B testing, SQL scale, and measurable business ROI.',
+    seoTitle: 'US Data Scientist & ML Engineer Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Download a free 1-page US Data Scientist & Machine Learning Engineer ATS resume template (.docx & PDF) with real impact bullets.',
+    keywords: ['US data scientist resume', 'machine learning engineer CV', 'data analyst ATS template'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Data Scientist · Machine Learning · Python · SQL · Experimentation',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle] | kaggle.com/[handle]',
+    },
+    summary:
+      'Data Scientist with 3+ years of experience deploying predictive models and A/B experiments. Built churn-prevention and pricing models that drove $1.1M+ annualized revenue lift.',
+    skillGroups: [
+      { label: 'ML & Stats', items: 'Scikit-Learn, PyTorch, XGBoost, A/B Testing, Causal Inference, NLP' },
+      { label: 'Data Stack', items: 'Python, SQL (BigQuery, Snowflake), dbt, Spark, Airflow, Tableau' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Data Scientist',
+        organization: '[Company Name]',
+        location: '[City / Remote]',
+        dates: 'Mar 2023 – Present',
+        bullets: [
+          'Trained gradient-boosted churn prediction model on 2.4M user records (0.89 AUC), cutting 90-day churn by 14%.',
+          'Designed 18+ randomized A/B tests across onboarding flows, lifting trial-to-paid conversion by 6.8%.',
+          'Automated feature engineering in dbt + Airflow, reducing model retraining SLA from 6 hours to 40 minutes.',
+        ],
+      },
+      {
+        role: 'Junior Data Analyst',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'Jul 2021 – Feb 2023',
+        bullets: [
+          'Built executive Tableau dashboards tracking CAC, LTV, and cohort retention across 4 regional markets.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'M.S. in Data Science / Statistics',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2021',
+        details: 'GPA: 3.9 / 4.0',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS & PROJECTS',
+    extraItems: [
+      'AWS Certified Machine Learning – Specialty (2024)',
+      'LLM RAG Evaluation Benchmark: Built automated faithfulness pipeline for domain Q&A.',
+    ],
+    usTips: [
+      'Pair model metrics (AUC, F1, RMSE) with business outcomes ($ saved, % conversion lift).',
+      'List exact SQL dialect and warehouse (Snowflake, BigQuery, Redshift) for ATS keyword matching.',
+    ],
+  },
+  {
     slug: 'remote-usd-contractor-resume',
     title: 'US Remote Contractor & Freelancer (W-8BEN) Resume',
     shortTitle: 'US Remote USD Contractor (W-8BEN)',
     category: 'Tech & Remote',
+    layoutStyle: 'photo-smart',
+    styleTag: 'With Photo · Remote',
+    hasPhoto: true,
     pageFormat: '1-Page US Letter',
     atsSystems: 'Deel · Remote · Ashby · Lever',
     description: 'Built for international talent applying to US remote-first startups under W-8BEN contracts.',
-    seoTitle: 'US Remote Contractor (W-8BEN) Resume Sample & Free .docx',
-    seoDescription: 'Download a free 1-page US remote job resume template (.docx) highlighting async collaboration, US timezone overlap, and USD client outcomes.',
+    seoTitle: 'US Remote Contractor (W-8BEN) Resume Sample & Free .docx / PDF',
+    seoDescription: 'Download a free 1-page US remote job resume template (.docx & PDF) highlighting async collaboration, US timezone overlap, and USD client outcomes.',
     keywords: ['US remote job resume', 'W-8BEN contractor CV', 'remote startup resume template'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -365,15 +587,80 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     ],
   },
   {
+    slug: 'cybersecurity-cloud-devops-resume',
+    title: 'Cybersecurity & Cloud DevOps Engineer US Resume',
+    shortTitle: 'Cybersecurity & DevOps (Cloud)',
+    category: 'Tech & Remote',
+    layoutStyle: 'executive-band',
+    styleTag: 'Executive Band',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · Greenhouse · Clearance/SOC',
+    description: 'Security-focused US template highlighting AWS/Kubernetes, Terraform, SOC 2, and incident response.',
+    seoTitle: 'US Cybersecurity & Cloud DevOps Engineer Resume (.docx & PDF)',
+    seoDescription: 'Free 1-page US Cybersecurity & Cloud DevOps Engineer ATS resume template (.docx & PDF).',
+    keywords: ['US cybersecurity resume', 'cloud devops engineer CV', 'AWS security resume template'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Cloud Security & DevOps Engineer · AWS · Kubernetes · Terraform · SOC 2',
+      contactLine: '[City, State / Remote] | [Email] | [Phone] | github.com/[handle] | CISSP / AWS Sec',
+    },
+    summary:
+      'Cloud & Security Engineer with 4+ years hardening multi-account AWS infrastructure, automating Terraform IaC, and leading SOC 2 Type II compliance audits with zero critical findings.',
+    skillGroups: [
+      { label: 'Cloud & IaC', items: 'AWS (IAM, VPC, EKS, GuardDuty), Terraform, Kubernetes, Docker, Helm' },
+      { label: 'Security & CI/CD', items: 'SOC 2, ISO 27001, GitHub Actions, Snyk, Vault, Splunk, Python, Bash' },
+    ],
+    experienceHeading: 'ENGINEERING EXPERIENCE',
+    experiences: [
+      {
+        role: 'Cloud Security / DevOps Engineer',
+        organization: '[Fintech / SaaS Company]',
+        location: '[City / Remote]',
+        dates: 'Jun 2022 – Present',
+        bullets: [
+          'Provisioned zero-trust AWS EKS clusters via Terraform across 3 regions, achieving 99.99% uptime.',
+          'Integrated automated SAST/DAST and container scanning into GitHub Actions, cutting mean-time-to-remediate by 64%.',
+        ],
+      },
+      {
+        role: 'Systems & Security Administrator',
+        organization: '[Company Name]',
+        location: '[City, Country]',
+        dates: 'Jan 2020 – May 2022',
+        bullets: [
+          'Centralized SIEM alerting in Splunk and reduced false-positive SOC alerts by 48%.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Information Security / Computer Engineering',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2019',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS',
+    extraItems: [
+      'AWS Certified Solutions Architect – Professional · CompTIA Security+ / CISSP',
+      'Certified Kubernetes Administrator (CKA)',
+    ],
+    usTips: [
+      'Include exact compliance frameworks (SOC 2, HIPAA, PCI-DSS, FedRAMP) — US fintech/healthcare ATS filters heavily on them.',
+    ],
+  },
+  {
     slug: 'finance-business-analyst-resume',
     title: 'Finance, Accounting & Business Analyst US Resume',
     shortTitle: 'Finance & Business Analyst (Wall St)',
     category: 'Business & Finance',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Wall St Classic',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Workday · Taleo · Big 4 ATS',
     description: 'Classic Wall Street / Big 4 conservative 1-page format focused on financial modeling, SQL, and ROI.',
-    seoTitle: 'US Finance & Business Analyst Resume Sample (.docx Free)',
-    seoDescription: 'Free 1-page Wall Street & Big 4 style US Finance and Business Analyst resume template (.docx).',
+    seoTitle: 'US Finance & Business Analyst Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page Wall Street & Big 4 style US Finance and Business Analyst resume template (.docx & PDF).',
     keywords: ['US business analyst resume', 'Wall Street resume format', 'financial analyst CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -432,11 +719,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Product Manager & Tech Lead US Resume',
     shortTitle: 'Product Manager (SaaS / Growth)',
     category: 'Business & Finance',
+    layoutStyle: 'executive-band',
+    styleTag: 'Executive Band',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Greenhouse · Lever · Ashby',
     description: 'Emphasizes product strategy, PRDs, cross-functional launches, and retention/ARR growth.',
-    seoTitle: 'US Product Manager Resume Sample & Free .docx Template (2026)',
-    seoDescription: 'Download a free 1-page US Product Manager ATS resume template (.docx) with SaaS growth and launch bullets.',
+    seoTitle: 'US Product Manager Resume Sample & Free .docx / PDF Template (2026)',
+    seoDescription: 'Download a free 1-page US Product Manager ATS resume template (.docx & PDF) with SaaS growth and launch bullets.',
     keywords: ['US product manager resume', 'SaaS PM resume template', 'product owner CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -494,11 +783,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'F-1 / OPT New Graduate US Resume',
     shortTitle: 'F-1 / OPT New Grad (Entry-Level)',
     category: 'F-1 / New Grad',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Handshake · Workday · Greenhouse',
     description: 'Education-first 1-page format for international students and recent grads on OPT/STEM OPT.',
-    seoTitle: 'F-1 OPT New Graduate US Resume Sample & Free .docx Template',
-    seoDescription: 'Free 1-page US resume template (.docx) for F-1/OPT international students and recent university graduates.',
+    seoTitle: 'F-1 OPT New Graduate US Resume Sample & Free .docx / PDF Template',
+    seoDescription: 'Free 1-page US resume template (.docx & PDF) for F-1/OPT international students and recent university graduates.',
     keywords: ['F1 OPT resume template', 'new grad US resume sample', 'international student CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME]',
@@ -557,11 +848,13 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Postdoc & Cap-Exempt H-1B Research CV',
     shortTitle: 'Postdoc / Cap-Exempt H-1B CV',
     category: 'Academic & GRA/PhD',
+    layoutStyle: 'academic-serif',
+    styleTag: 'Academic Serif',
     pageFormat: '2–3 Page US Academic CV',
     atsSystems: 'University HR · NIH · National Labs',
     description: 'Comprehensive academic CV for university postdocs, research scientists, and cap-exempt H-1B roles.',
-    seoTitle: 'US Postdoc & Research Scientist Academic CV Sample (.docx Free)',
-    seoDescription: 'Free US Postdoc and Cap-Exempt H-1B Research Scientist CV template (.docx) with grants, peer-reviewed publications, and mentoring.',
+    seoTitle: 'US Postdoc & Research Scientist Academic CV Sample (.docx & PDF Free)',
+    seoDescription: 'Free US Postdoc and Cap-Exempt H-1B Research Scientist CV template (.docx & PDF) with grants, peer-reviewed publications, and mentoring.',
     keywords: ['US postdoc CV sample', 'cap exempt H1B resume', 'research scientist CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME], Ph.D.',
@@ -608,15 +901,144 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     ],
   },
   {
+    slug: 'civil-mechanical-engineer-us-resume',
+    title: 'Civil, Mechanical & Electrical Engineer (PE / EIT) Resume',
+    shortTitle: 'Civil / Mechanical Engineer (PE/EIT)',
+    category: 'Engineering & Ops',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Engineering Teal',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · AECOM / Jacobs / Bechtel ATS',
+    description: 'Built for US engineering firms: AutoCAD, Revit, SolidWorks, FE/EIT/PE licensure, and capital project budgets.',
+    seoTitle: 'US Civil & Mechanical Engineer (EIT/PE) Resume Sample (.docx & PDF)',
+    seoDescription: 'Free 1-page US Civil, Mechanical & Electrical Engineer resume template (.docx & PDF) formatted for US EPC and manufacturing firms.',
+    keywords: ['US civil engineer resume', 'mechanical engineer CV docx', 'EIT PE resume sample'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], EIT',
+      headline: 'Civil / Structural Engineer · AutoCAD · Revit · ASCE / ACI Standards',
+      contactLine: '[City, State / Country] | [Email] | [Phone] | FE / EIT Passed | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Licensed Engineer-in-Training (EIT) with 4+ years of structural design and site execution experience across $18M+ commercial and infrastructure projects. Proficient in AutoCAD, Revit, STAAD.Pro, and US IBC/ASCE-7 codes.',
+    skillGroups: [
+      { label: 'CAD & Simulation', items: 'AutoCAD, Revit, SolidWorks, STAAD.Pro, ETABS, ANSYS, Civil 3D' },
+      { label: 'Codes & Delivery', items: 'ASCE 7, ACI 318, AISC, OSHA 30-Hr, Primavera P6, RFIs & Submittals' },
+    ],
+    experienceHeading: 'ENGINEERING EXPERIENCE',
+    experiences: [
+      {
+        role: 'Project / Design Engineer',
+        organization: '[Engineering Consultancy / EPC Firm]',
+        location: '[City, Country]',
+        dates: 'Apr 2022 – Present',
+        bullets: [
+          'Designed reinforced concrete and steel framing for 6 commercial facilities ($18M total value) under IBC/ASCE-7 standards.',
+          'Coordinated BIM clash detection in Revit with MEP teams, eliminating 42 field RFIs before construction.',
+        ],
+      },
+      {
+        role: 'Junior Site Engineer',
+        organization: '[Construction Group]',
+        location: '[City, Country]',
+        dates: 'Jul 2020 – Mar 2022',
+        bullets: [
+          'Supervised daily QA/QC concrete testing and rebar inspections across a 12-story mixed-use project.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Civil / Mechanical Engineering',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'LICENSURE & CERTIFICATIONS',
+    extraItems: [
+      'NCEES Fundamentals of Engineering (FE) Passed — Engineer-in-Training (EIT)',
+      'OSHA 30-Hour Construction Safety · Autodesk Certified Professional',
+    ],
+    usTips: [
+      'List US standards (ASCE, ACI, AISC, ASME, IEEE) and CAD tools explicitly for US engineering ATS filters.',
+      'Mention dollar value of projects and RFI/schedule savings.',
+    ],
+  },
+  {
+    slug: 'supply-chain-logistics-manager',
+    title: 'Supply Chain, Procurement & Logistics Manager Resume',
+    shortTitle: 'Supply Chain & Logistics Manager',
+    category: 'Engineering & Ops',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Classic ATS',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Workday · SAP SuccessFactors · iCIMS',
+    description: 'Focused on global sourcing, inventory turns, SAP/Oracle ERP, and freight cost reductions.',
+    seoTitle: 'US Supply Chain & Logistics Manager Resume Sample (.docx & PDF)',
+    seoDescription: 'Free 1-page US Supply Chain, Procurement & Logistics Manager resume template (.docx & PDF).',
+    keywords: ['US supply chain resume', 'logistics manager CV docx', 'procurement analyst resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], CSCP',
+      headline: 'Supply Chain & Procurement Manager · Global Sourcing · SAP · S&OP',
+      contactLine: '[City, State / Country] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Supply Chain Manager with 5+ years optimizing global vendor networks, S&OP forecasting, and 3PL freight logistics across $30M+ annual spend. Cut stockouts by 32% and freight costs by $410K/year.',
+    skillGroups: [
+      { label: 'Supply Chain', items: 'S&OP, Strategic Sourcing, Demand Planning, 3PL / Freight, Incoterms 2020' },
+      { label: 'ERP & Analytics', items: 'SAP S/4HANA, Oracle NetSuite, SQL, Excel, Power BI, Tableau' },
+    ],
+    experienceHeading: 'EXPERIENCE',
+    experiences: [
+      {
+        role: 'Supply Chain & Procurement Manager',
+        organization: '[Manufacturing / Retail Firm]',
+        location: '[City, Country]',
+        dates: 'Mar 2022 – Present',
+        bullets: [
+          'Managed $30M+ global vendor spend across 24 suppliers in Asia and North America, negotiating 9% unit cost savings.',
+          'Implemented safety-stock optimization in SAP, cutting warehouse carrying costs by $320K while maintaining 98.5% fill rate.',
+        ],
+      },
+      {
+        role: 'Logistics & Inventory Analyst',
+        organization: '[Distribution Company]',
+        location: '[City, Country]',
+        dates: 'Jan 2020 – Feb 2022',
+        bullets: [
+          'Consolidated ocean & air 3PL lanes, reducing average port-to-warehouse lead time by 5 days.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Supply Chain Management / Industrial Engineering',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2019',
+      },
+    ],
+    extraSectionTitle: 'CERTIFICATIONS',
+    extraItems: [
+      'APICS Certified Supply Chain Professional (CSCP)',
+      'Lean Six Sigma Green Belt',
+    ],
+    usTips: [
+      'Put annual spend managed ($M), OTIF %, and freight/inventory savings upfront.',
+    ],
+  },
+  {
     slug: 'healthcare-allied-medical-resume',
     title: 'Allied Health, Pharmacist & Med Tech US Resume',
     shortTitle: 'Allied Health & Med Technologist',
     category: 'Healthcare & Nursing',
+    layoutStyle: 'minimal-teal',
+    styleTag: 'Clinical Teal',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Workday · Taleo · iCIMS',
     description: 'Structured for Medical Technologists (ASCP), Physical Therapists, and Clinical Pharmacists.',
-    seoTitle: 'US Allied Health & Medical Technologist Resume Sample (.docx Free)',
-    seoDescription: 'Free 1-page US Allied Health, Pharmacist, and Medical Technologist (ASCP) resume template (.docx).',
+    seoTitle: 'US Allied Health & Medical Technologist Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Allied Health, Pharmacist, and Medical Technologist (ASCP) resume template (.docx & PDF).',
     keywords: ['US medical technologist resume', 'ASCP MLS resume sample', 'US pharmacist CV docx'],
     sampleHeader: {
       name: '[YOUR FULL NAME], MLS (ASCPi)',
