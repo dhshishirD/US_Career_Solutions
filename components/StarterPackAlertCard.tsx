@@ -33,7 +33,7 @@ export default function StarterPackAlertCard({
     try {
       await getSupabase()
         .from('alert_subscribers')
-        .upsert({ email: cleaned, track }, { onConflict: 'email,track' });
+        .insert({ email: cleaned, track });
     } catch {
       // Allow download even if offline/table not yet created
     }
