@@ -3,9 +3,9 @@ import ResumeTemplatesClient from '@/components/ResumeTemplatesClient';
 import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
 
 export const metadata: Metadata = {
-  title: '26 Free US Resume Templates & US CV Format Samples (.docx & PDF) | US Career Solutions',
+  title: '36 Free US Resume Templates & 2-Page Senior CV Formats (.docx & PDF) | US Career Solutions',
   description:
-    'Download 26 free ATS-friendly US resume format & American CV templates (.docx & PDF) — Standard US Resume Format, Jake’s Resume, USAJOBS Federal, GRA/GTA Academic CV, Data Analyst, Registered Nurse (EB-3), Remote W-8BEN, and No-Experience Student samples.',
+    'Download 36 free US resume & academic CV templates (.docx & PDF) across 10 distinct styles — Classic ATS, Creative 2-Column, Photo, Dark Sidebar, Editorial Gold, 2-Page Executive, Teacher, Nurse, and Jake’s CS Resume.',
   keywords: [
     'us resume format',
     'us resume template',

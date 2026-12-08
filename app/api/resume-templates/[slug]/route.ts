@@ -18,6 +18,14 @@ function styleTokens(layout: UsLayoutStyle): { font: string; accent: string } {
   switch (layout) {
     case 'academic-serif':
       return { font: 'Georgia', accent: '0F172A' };
+    case 'editorial-gold':
+      return { font: 'Georgia', accent: 'B45309' };
+    case 'dark-sidebar':
+      return { font: 'Calibri', accent: '0F172A' };
+    case 'artistic-coral':
+      return { font: 'Calibri', accent: 'BE123C' };
+    case 'timeline-pro':
+      return { font: 'Calibri', accent: '6D28D9' };
     case 'minimal-teal':
       return { font: 'Calibri', accent: '0F766E' };
     case 'modern-split':

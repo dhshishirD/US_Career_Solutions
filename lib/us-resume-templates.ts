@@ -4,7 +4,11 @@ export type UsLayoutStyle =
   | 'executive-band'
   | 'photo-smart'
   | 'academic-serif'
-  | 'minimal-teal';
+  | 'minimal-teal'
+  | 'dark-sidebar'
+  | 'editorial-gold'
+  | 'artistic-coral'
+  | 'timeline-pro';
 
 export interface UsResumeExperience {
   role: string;
@@ -33,6 +37,10 @@ export interface UsResumeTemplate {
     | 'Business & Finance'
     | 'Creative & Photo'
     | 'Engineering & Ops'
+    | 'Education & Teaching'
+    | 'Executive & 2-Page Senior'
+    | 'Legal, HR & Medical'
+    | 'Sales & Customer Service'
     | 'F-1 / New Grad';
   layoutStyle: UsLayoutStyle;
   styleTag: string;
@@ -1032,8 +1040,8 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'Allied Health, Pharmacist & Med Tech US Resume',
     shortTitle: 'Allied Health & Med Technologist',
     category: 'Healthcare & Nursing',
-    layoutStyle: 'minimal-teal',
-    styleTag: 'Clinical Teal',
+    layoutStyle: 'modern-split',
+    styleTag: 'Smart 2-Column',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Workday · Taleo · iCIMS',
     description: 'Structured for Medical Technologists (ASCP), Physical Therapists, and Clinical Pharmacists.',
@@ -1594,8 +1602,8 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     title: 'New Grad Nurse (BSN) & CNA / Medical Assistant Resume',
     shortTitle: 'New Grad Nurse / CNA / Med Asst',
     category: 'Healthcare & Nursing',
-    layoutStyle: 'minimal-teal',
-    styleTag: 'Clinical Teal',
+    layoutStyle: 'classic-ats',
+    styleTag: 'Classic Clinical',
     pageFormat: '1-Page US Letter',
     atsSystems: 'Hospital HR · Workday · Taleo',
     description: 'Built for nursing students, new BSN grads, CNAs, and Medical Assistants showcasing clinical rotations, vitals, and EPIC charting.',
@@ -1714,6 +1722,684 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     ],
     usTips: [
       'Include average covers/tables per shift, POS software (Toast, Micros, Square), and ServSafe certification.',
+    ],
+  },
+  {
+    slug: 'teacher-educator-us-resume',
+    title: 'K-12 Teacher & Special Educator US Resume',
+    shortTitle: 'US K-12 & Elementary Teacher',
+    category: 'Education & Teaching',
+    layoutStyle: 'photo-smart',
+    styleTag: 'With Photo · Smart',
+    hasPhoto: true,
+    pageFormat: '1–2 Page US Letter',
+    atsSystems: 'SchoolSpring · Frontline · District HR',
+    description: 'Built for US school districts and international teachers: state licensure, IEPs, classroom differentiation, and student score growth.',
+    seoTitle: 'US Teacher Resume Sample & Free .docx / PDF Template (2026)',
+    seoDescription: 'Free US K-12 & Elementary Teacher resume template (.docx & PDF) highlighting state teaching license, ESL/STEM differentiation, and student outcomes.',
+    keywords: ['teacher resume', 'teacher resume examples', 'elementary teacher resume', 'preschool teacher resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], M.Ed.',
+      headline: 'Certified Elementary & STEM Educator · State Licensed · ESL Endorsed',
+      contactLine: '[City, State] | [Email] | [Phone] | State License #[XXXX]',
+    },
+    summary:
+      'Passionate State-Certified Educator with 6+ years teaching diverse K–8 classrooms. Improved standardized reading and math proficiency by 18% through differentiated instruction and data-driven RTI interventions.',
+    skillGroups: [
+      { label: 'Instruction', items: 'Curriculum Design, IEP / 504 Accommodations, ESL/ELL Scaffolding, Project-Based Learning' },
+      { label: 'EdTech', items: 'Google Classroom, Canvas, Nearpod, Seesaw, MAP Growth Analytics' },
+    ],
+    experienceHeading: 'TEACHING EXPERIENCE',
+    experiences: [
+      {
+        role: 'Lead Classroom Teacher — Grade 5',
+        organization: '[Public / Charter School District]',
+        location: '[City, State]',
+        dates: 'Aug 2022 – Present',
+        bullets: [
+          'Taught 26 students across ELA, Math, and Science, lifting state benchmark pass rates from 71% to 89%.',
+          'Partnered with special educators to execute 7 individualized IEPs and bilingual parent conferences.',
+        ],
+      },
+      {
+        role: 'ESL & Homeroom Teacher',
+        organization: '[International / Private Academy]',
+        location: '[City, Country]',
+        dates: 'Sep 2019 – Jun 2022',
+        bullets: [
+          'Designed phonics and reading fluency workshops for 110+ English learners.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Master of Education (M.Ed.) in Curriculum & Instruction',
+        institution: '[University Name]',
+        location: '[City, State]',
+        year: '2021',
+      },
+    ],
+    extraSectionTitle: 'LICENSURE & ENDORSEMENTS',
+    extraItems: [
+      'State Professional Educator License (Grades K–6) · ESL / TESOL Endorsement',
+      'CPR & First Aid Certified',
+    ],
+    usTips: [
+      'Put your State License status and ESL/SPED endorsements at the very top — US school districts filter on active credentials first.',
+    ],
+  },
+  {
+    slug: 'esl-higher-ed-lecturer-cv',
+    title: 'ESL Instructor & University Lecturer Academic CV',
+    shortTitle: 'ESL / College Lecturer (2-Page)',
+    category: 'Education & Teaching',
+    layoutStyle: 'academic-serif',
+    styleTag: '2-Page Academic',
+    pageFormat: '2-Page US Academic CV',
+    atsSystems: 'HigherEdJobs · Interfolio · Chronicle',
+    description: 'Two-page academic teaching CV for community college instructors, ESL lecturers, and adjunct professors.',
+    seoTitle: 'US College Lecturer & ESL Teacher CV Sample (.docx & PDF Free)',
+    seoDescription: 'Free 2-page US Lecturer & ESL Teacher CV template (.docx & PDF) for HigherEdJobs and Interfolio applications.',
+    keywords: ['esl teacher resume', 'teacher cv', 'experienced teacher resume', 'academic cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], M.A. TESOL',
+      headline: 'University Lecturer & ESL Specialist · Academic Writing · Curriculum Chair',
+      contactLine: '[City, State] | [Email] | [Phone] | Portfolio / Syllabi: [Link]',
+    },
+    summary:
+      'Higher-education lecturer with 8+ years teaching undergraduate composition, EAP, and TOEFL/IELTS prep. Authored department writing rubric adopted across 14 course sections.',
+    skillGroups: [
+      { label: 'Courses Taught', items: 'Academic Writing I & II, Business English, Linguistics, Research Methods' },
+      { label: 'LMS & Assessment', items: 'Canvas, Blackboard, Turnitin, Rubrics, OER Course Design' },
+    ],
+    experienceHeading: 'ACADEMIC APPOINTMENTS',
+    experiences: [
+      {
+        role: 'Senior ESL & Composition Lecturer',
+        organization: '[University / Community College]',
+        location: '[City, State / Country]',
+        dates: 'Aug 2021 – Present',
+        bullets: [
+          'Taught 4–5 undergraduate sections per semester (120+ students) with 4.8/5.0 student course evaluations.',
+          'Chaired curriculum committee revising freshman composition syllabi for AI-era academic integrity.',
+        ],
+      },
+      {
+        role: 'Writing Center Director / Instructor',
+        organization: '[College Name]',
+        location: '[City, Country]',
+        dates: 'Sep 2018 – Jul 2021',
+        bullets: [
+          'Supervised 10 peer writing tutors and ran 25+ thesis/dissertation workshops annually.',
+        ],
+      },
+      {
+        role: 'Graduate Teaching Fellow',
+        organization: '[University Dept of English]',
+        location: '[City, Country]',
+        dates: 'Aug 2016 – May 2018',
+        bullets: [
+          'Instructed introductory rhetoric and composition for first-year international undergraduates.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'M.A. in TESOL / Applied Linguistics',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2018',
+      },
+    ],
+    extraSectionTitle: 'CONFERENCE PRESENTATIONS & SERVICE',
+    extraItems: [
+      'TESOL International Convention Presenter (2024): "Scaffolded Peer Review for Multilingual Writers."',
+      'Peer Reviewer, Journal of Second Language Writing (2022–Present).',
+    ],
+    usTips: [
+      'List exact course titles taught, student evaluation averages, and committee service.',
+    ],
+  },
+  {
+    slug: 'senior-executive-2page-resume',
+    title: 'Senior Executive & VP Career Resume (2-Page Luxury Gold)',
+    shortTitle: 'Senior Executive / VP (2-Page Gold)',
+    category: 'Executive & 2-Page Senior',
+    layoutStyle: 'editorial-gold',
+    styleTag: 'Editorial Gold · 2-Pg',
+    pageFormat: '2-Page US Executive',
+    atsSystems: 'Executive Search · Korn Ferry · Spencer Stuart',
+    description: 'Distinguished 2-page editorial luxury layout built for seasoned professionals with 10–20+ years of leadership, board impact, and multi-million P&L.',
+    seoTitle: '2-Page Senior Executive & VP US Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 2-page Senior Executive & VP US resume template (.docx & PDF) with editorial gold styling, 15+ year career progression, and P&L metrics.',
+    keywords: ['executive resume', '2 page resume', 'two page resume', 'director resume', 'ceo resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Vice President of Strategy & Commercial Operations · $120M P&L · M&A',
+      contactLine: '[New York, NY / Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Seasoned Executive Leader with 16+ years scaling B2B enterprises from $35M to $140M ARR across North America and EMEA. Trusted board advisor skilled in turnaround execution, post-merger integration, and global team leadership (180+ staff).',
+    skillGroups: [
+      { label: 'Executive Mandate', items: 'P&L Expansion, M&A Due Diligence, Board Governance, Go-to-Market Transformation' },
+      { label: 'Operational Depth', items: 'Enterprise SaaS, Multi-Region Scaling, Capital Allocation, Executive Talent' },
+    ],
+    experienceHeading: 'EXECUTIVE LEADERSHIP HISTORY',
+    experiences: [
+      {
+        role: 'Vice President, Global Operations & Strategy',
+        organization: '[Fortune 500 / Growth-Equity Portfolio Co.]',
+        location: 'New York, NY',
+        dates: 'Jan 2021 – Present',
+        bullets: [
+          'Owned $120M P&L and 180-person organization across 5 hubs, expanding EBITDA margin from 14% to 24% in 3 years.',
+          'Led operational integration of 2 strategic acquisitions ($48M combined deal value) ahead of synergy targets.',
+        ],
+      },
+      {
+        role: 'Senior Director, Commercial Operations',
+        organization: '[Enterprise Corporation]',
+        location: 'Chicago, IL',
+        dates: 'Apr 2016 – Dec 2020',
+        bullets: [
+          'Scaled enterprise account retention from 84% to 95% and launched automated forecasting across 90 sales reps.',
+        ],
+      },
+      {
+        role: 'Regional Operations Manager',
+        organization: '[Global Consultancy / Firm]',
+        location: 'Boston, MA',
+        dates: 'Jun 2011 – Mar 2016',
+        bullets: [
+          'Directed multi-site client engagements ($15M+ portfolio) and built regional PMO governance from scratch.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Executive MBA (EMBA)',
+        institution: '[Top Business School]',
+        location: 'United States',
+        year: '2015',
+      },
+      {
+        degree: 'B.S. in Economics & Management',
+        institution: '[University Name]',
+        location: 'United States',
+        year: '2009',
+      },
+    ],
+    extraSectionTitle: 'BOARD ROLES & KEYNOTE SPEAKING',
+    extraItems: [
+      'Advisory Board Member, [Tech/Industry Council] (2022–Present)',
+      'Featured Panelist, Gartner Supply Chain & Ops Executive Forum (2024)',
+    ],
+    usTips: [
+      'For 10–20+ years of experience, a clean 2-page US resume is standard — Page 1 covers Summary + last 8 years; Page 2 covers earlier roles, education, and boards.',
+    ],
+  },
+  {
+    slug: 'cfo-vp-finance-2page-resume',
+    title: 'CFO, Controller & Senior Finance Leader (2-Page Dark Sidebar)',
+    shortTitle: 'CFO / Controller (2-Page Dark)',
+    category: 'Executive & 2-Page Senior',
+    layoutStyle: 'dark-sidebar',
+    styleTag: 'Dark Sidebar · 2-Pg',
+    pageFormat: '2-Page US Executive',
+    atsSystems: 'Executive Search · Workday · Big 4',
+    description: 'High-contrast dark charcoal sidebar with crisp white career history — built for CFOs, Controllers, and Senior Finance VPs.',
+    seoTitle: '2-Page CFO & Senior Finance Executive Resume (.docx & PDF Free)',
+    seoDescription: 'Free 2-page CFO, VP Finance & Controller US resume template (.docx & PDF) with sleek dark sidebar, fundraising, and SOX compliance metrics.',
+    keywords: ['cfo resume', 'finance manager resume', 'senior accountant resume', '2 page resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], CPA, MBA',
+      headline: 'Chief Financial Officer / VP of Finance · Capital Markets · GAAP · ERP',
+      contactLine: '[City, State] | [Email] | [Phone] | Active CPA License | linkedin.com/in/[handle]',
+    },
+    summary:
+      'CPA and Finance Executive with 14+ years leading corporate finance, Series B/C fundraising ($85M raised), SEC/GAAP reporting, and NetSuite/SAP transformations for high-growth and mid-market firms.',
+    skillGroups: [
+      { label: 'Core Finance', items: 'FP&A, US GAAP / IFRS, Audit Readiness, Debt & Equity Raise, Treasury, M&A' },
+      { label: 'Systems', items: 'NetSuite, SAP S/4HANA, Anaplan, Adaptive Insights, SQL, Power BI' },
+    ],
+    experienceHeading: 'FINANCE LEADERSHIP',
+    experiences: [
+      {
+        role: 'VP of Finance / Acting CFO',
+        organization: '[Mid-Market SaaS / Manufacturing Co.]',
+        location: 'Austin, TX',
+        dates: 'Mar 2021 – Present',
+        bullets: [
+          'Led $45M Series C equity + $20M venture debt round and managed board/investor reporting packages.',
+          'Cut month-end close from 14 business days to 5 days via NetSuite automation and intercompany controls.',
+        ],
+      },
+      {
+        role: 'Corporate Controller',
+        organization: '[Enterprise Group]',
+        location: 'Dallas, TX',
+        dates: 'Feb 2017 – Feb 2021',
+        bullets: [
+          'Managed 18-person accounting & tax team through 4 consecutive clean Big 4 financial audits.',
+        ],
+      },
+      {
+        role: 'Senior Audit Manager',
+        organization: '[Big 4 Accounting Firm]',
+        location: 'New York, NY',
+        dates: 'Sep 2012 – Jan 2017',
+        bullets: [
+          'Directed SOX 404 internal controls and SEC 10-K/10-Q reviews for Fortune 1000 clients.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'M.S. in Accountancy & MBA',
+        institution: '[University Name]',
+        location: 'United States',
+        year: '2012',
+      },
+    ],
+    extraSectionTitle: 'LICENSES & DEAL HIGHLIGHTS',
+    extraItems: [
+      'Certified Public Accountant (CPA) — Active State License',
+      'Led financial diligence for 3 cross-border M&A transactions ($110M+ enterprise value).',
+    ],
+    usTips: [
+      'Include fundraising totals, audit track record (clean Big 4 audits), and close-cycle speedups.',
+    ],
+  },
+  {
+    slug: 'graphic-designer-artistic-resume',
+    title: 'Graphic Designer & Creative Director (Artistic Studio)',
+    shortTitle: 'Graphic Designer (Artistic Studio)',
+    category: 'Creative & Photo',
+    layoutStyle: 'artistic-coral',
+    styleTag: 'Artistic Studio',
+    hasPhoto: true,
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Creative Studios · Agencies · Dribbble',
+    description: 'Expressive studio-styled layout with warm coral accents, skill chips, and optional headshot — built for Graphic Designers, Brand Leads & Video Editors.',
+    seoTitle: 'Graphic Designer & Creative US Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free artistic US Graphic Designer & Creative Director resume template (.docx & PDF) with portfolio highlights and brand campaign metrics.',
+    keywords: ['graphic designer resume', 'creative resume', 'creative director resume', 'art director resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Senior Graphic & Brand Designer · Visual Identity · Motion · Packaging',
+      contactLine: '[Los Angeles / Remote] | [Email] | Behance / Portfolio: [Link] | Instagram: [@handle]',
+    },
+    summary:
+      'Visual Storyteller and Brand Designer with 5+ years shaping memorable identities, packaging, and digital campaigns for DTC and tech brands. Delivered creative assets driving 42% higher ad click-through rates.',
+    skillGroups: [
+      { label: 'Creative Suite', items: 'Illustrator, Photoshop, InDesign, After Effects, Figma, Premiere Pro' },
+      { label: 'Specialties', items: 'Brand Identity, Typography, Packaging, Motion Graphics, Print Production' },
+    ],
+    experienceHeading: 'CREATIVE EXPERIENCE',
+    experiences: [
+      {
+        role: 'Lead Brand & Graphic Designer',
+        organization: '[Creative Agency / DTC Brand]',
+        location: 'Remote (US)',
+        dates: 'May 2022 – Present',
+        bullets: [
+          'Rebranded flagship packaging and social ad library across 18 SKUs, lifting retail sell-through by 34%.',
+          'Art-directed quarterly photo and motion shoots while managing 3 freelance illustrators.',
+        ],
+      },
+      {
+        role: 'Visual Designer',
+        organization: '[Studio Name]',
+        location: '[City, Country]',
+        dates: 'Jul 2020 – Apr 2022',
+        bullets: [
+          'Designed pitch decks, editorial layouts, and campaign visuals for 20+ startup launches.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.F.A. in Graphic Design & Visual Communication',
+        institution: '[Art / Design School]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'AWARDS & EXHIBITIONS',
+    extraItems: [
+      'Awwwards / Behance Featured Brand Identity (2024)',
+      'Adobe Creative Jam Finalist',
+    ],
+    usTips: [
+      'Creative agencies love personality and clean typography — pair this studio layout with a strong Behance/web portfolio link.',
+    ],
+  },
+  {
+    slug: 'architect-urban-designer-portfolio-cv',
+    title: 'Architect & Interior Designer (2-Page Editorial Portfolio CV)',
+    shortTitle: 'Architect / Interior Designer (2-Pg)',
+    category: 'Creative & Photo',
+    layoutStyle: 'editorial-gold',
+    styleTag: 'Editorial Gold · 2-Pg',
+    pageFormat: '2-Page Portfolio CV',
+    atsSystems: 'Architecture Firms · AIA · Gensler / HOK',
+    description: 'Sophisticated 2-page architectural CV highlighting BIM/Revit, LEED credentials, built square footage, and project phases (SD–CA).',
+    seoTitle: 'US Architect & Interior Designer CV Sample (.docx & PDF Free)',
+    seoDescription: 'Free 2-page US Architect & Interior Designer portfolio CV template (.docx & PDF) with AIA/LEED credentials and project phases.',
+    keywords: ['architecture resume', 'interior designer resume', 'architecture cv', 'project architect resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], AIA, LEED AP',
+      headline: 'Project Architect & Urban Designer · Revit BIM · Commercial & Mixed-Use',
+      contactLine: '[City, State] | [Email] | [Phone] | Portfolio PDF: [Link]',
+    },
+    summary:
+      'Licensed Architect with 8+ years leading schematic design, construction documents, and CA for 1.2M+ sq. ft. of commercial, civic, and mixed-use developments in the US and abroad.',
+    skillGroups: [
+      { label: 'BIM & 3D', items: 'Autodesk Revit, Rhino 3D, Grasshopper, AutoCAD, V-Ray, Enscape, Adobe CC' },
+      { label: 'Practice', items: 'SD / DD / CD / CA Phases, IBC / ADA Code Compliance, LEED BD+C, Spec Writing' },
+    ],
+    experienceHeading: 'ARCHITECTURAL PRACTICE',
+    experiences: [
+      {
+        role: 'Project Architect',
+        organization: '[Architecture & Design Practice]',
+        location: '[City, State]',
+        dates: 'Mar 2021 – Present',
+        bullets: [
+          'Led 6-person Revit BIM team delivering $42M mixed-use residential tower from DD through Construction Admin.',
+          'Coordinated structural, MEP, and facade consultants to achieve LEED Gold certification.',
+        ],
+      },
+      {
+        role: 'Architectural Designer',
+        organization: '[Design Studio]',
+        location: '[City, Country]',
+        dates: 'Jun 2017 – Feb 2021',
+        bullets: [
+          'Produced competition boards, 3D massing studies, and permit sets for 8 civic and hospitality projects.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Master of Architecture (M.Arch)',
+        institution: '[University School of Architecture]',
+        location: '[City, Country]',
+        year: '2017',
+      },
+    ],
+    extraSectionTitle: 'LICENSURE & SELECTED BUILT WORKS',
+    extraItems: [
+      'Registered Architect (NCARB / State License) · LEED AP BD+C',
+      'Harborview Innovation Hub (320,000 sq. ft., Completed 2024) — Lead Design Architect',
+    ],
+    usTips: [
+      'Always state project square footage, dollar budget, and exact AIA phases owned (SD, DD, CD, CA).',
+    ],
+  },
+  {
+    slug: 'nurse-practitioner-physician-2page',
+    title: 'Nurse Practitioner (NP), Travel RN & Physician (2-Page Senior Clinical)',
+    shortTitle: 'NP / Travel RN / Physician (2-Page)',
+    category: 'Healthcare & Nursing',
+    layoutStyle: 'timeline-pro',
+    styleTag: '2-Page Clinical Timeline',
+    pageFormat: '2-Page US Clinical CV',
+    atsSystems: 'Hospital Credentialing · Locum · Workday',
+    description: 'Comprehensive 2-page senior clinical timeline for Nurse Practitioners (NP), Travel RNs, and Physicians with hospital privileges and DEA/NPI.',
+    seoTitle: '2-Page Nurse Practitioner, Travel RN & Physician CV (.docx & PDF)',
+    seoDescription: 'Free 2-page US Nurse Practitioner (NP), Travel Nurse, and Physician CV template (.docx & PDF) with hospital rotations and board certs.',
+    keywords: ['nurse practitioner resume', 'travel nurse resume', 'resume for doctors', 'medical cv'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], MSN, APRN, FNP-C',
+      headline: 'Family Nurse Practitioner / Senior Travel RN · Primary & Acute Care',
+      contactLine: '[City, State] | [Email] | [Phone] | NPI #[XXXX] | Compact RN License',
+    },
+    summary:
+      'Board-Certified Family Nurse Practitioner and former ICU RN with 10+ years of clinical excellence across outpatient clinics, emergency departments, and multi-state hospital systems.',
+    skillGroups: [
+      { label: 'Clinical Scope', items: 'Differential Diagnosis, Chronic Disease Mgmt, Suturing, Telemetry, Prescriptive Authority' },
+      { label: 'Credentials & EHR', items: 'AANP FNP-C, DEA Active, Compact RN, EPIC, Cerner, Athenahealth' },
+    ],
+    experienceHeading: 'CLINICAL & HOSPITAL TIMELINE',
+    experiences: [
+      {
+        role: 'Nurse Practitioner (FNP-C) — Urgent & Primary Care',
+        organization: '[Regional Medical Group]',
+        location: '[City, State]',
+        dates: 'Jan 2022 – Present',
+        bullets: [
+          'Managed independent panel of 20–24 acute and chronic care patients daily with 97% patient satisfaction scores.',
+          'Interpreted labs, imaging, and EKGs while collaborating with specialists on complex referrals.',
+        ],
+      },
+      {
+        role: 'Travel ICU / ER Registered Nurse (Multi-State)',
+        organization: '[Level I Trauma Centers — TX, CA, NY]',
+        location: 'United States',
+        dates: 'Mar 2019 – Dec 2021',
+        bullets: [
+          'Completed 5 consecutive 13-week critical care assignments across 3 Level I trauma hospitals.',
+        ],
+      },
+      {
+        role: 'Staff Registered Nurse — Cardiovascular ICU',
+        organization: '[University Medical Center]',
+        location: '[City, State]',
+        dates: 'Jun 2016 – Feb 2019',
+        bullets: [
+          'Precepted 8 new-grad RNs on hemodynamic monitoring and post-open-heart recovery.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Master of Science in Nursing (MSN — Family Nurse Practitioner)',
+        institution: '[University School of Nursing]',
+        location: 'United States',
+        year: '2021',
+      },
+      {
+        degree: 'Bachelor of Science in Nursing (BSN)',
+        institution: '[University Name]',
+        location: 'United States',
+        year: '2016',
+      },
+    ],
+    extraSectionTitle: 'BOARD CERTIFICATIONS & LICENSES',
+    extraItems: [
+      'AANP Family Nurse Practitioner (FNP-C) · Active DEA & State Prescriptive Authority',
+      'Compact Multi-State RN License · ACLS, BLS, PALS, NIHSS',
+    ],
+    usTips: [
+      'Senior clinicians and travel nurses need 2 pages to list every hospital facility, bed count, trauma level, and multi-state license cleanly.',
+    ],
+  },
+  {
+    slug: 'legal-counsel-hr-director-2page',
+    title: 'Corporate Legal Counsel & HR Director (2-Page Dark Sidebar)',
+    shortTitle: 'Legal Counsel / HR Director (2-Pg)',
+    category: 'Legal, HR & Medical',
+    layoutStyle: 'dark-sidebar',
+    styleTag: 'Dark Sidebar · 2-Pg',
+    pageFormat: '2-Page US Executive',
+    atsSystems: 'Workday · Greenhouse · Legal Search',
+    description: 'Authoritative 2-page US format for Attorneys, Paralegals, HR Directors, and People Ops leaders handling contracts, visas, and compliance.',
+    seoTitle: 'US Legal Counsel, Paralegal & HR Director Resume (.docx & PDF)',
+    seoDescription: 'Free 2-page US Corporate Legal Counsel & HR Director resume template (.docx & PDF) with employment law, SHRM-SCP, and contract metrics.',
+    keywords: ['legal resume', 'hr manager resume', 'legal assistant resume', 'human resources resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME], J.D. / SHRM-SCP',
+      headline: 'Senior HR & Legal Compliance Lead · Employment Law · Global Mobility',
+      contactLine: '[City, State] | [Email] | [Phone] | Bar Admission / SHRM-SCP',
+    },
+    summary:
+      'Strategic Legal & People Operations Leader with 9+ years advising executives on US employment law, commercial SaaS contracts, H-1B/PERM immigration compliance, and multi-state HR scaling.',
+    skillGroups: [
+      { label: 'Legal & Compliance', items: 'MSA / SaaS Redlining, EEOC / FLSA / FMLA, H-1B & PERM Mobility, GDPR/CCPA' },
+      { label: 'HR & Systems', items: 'Workday, Rippling, Greenhouse, Total Rewards, Employee Relations' },
+    ],
+    experienceHeading: 'LEGAL & HR LEADERSHIP',
+    experiences: [
+      {
+        role: 'Director of People Operations & Compliance',
+        organization: '[Global Tech Employer (400+ Staff)]',
+        location: 'San Francisco, CA / Remote',
+        dates: 'Feb 2022 – Present',
+        bullets: [
+          'Reduced outside counsel spend by $260K/year by standardizing SaaS MSAs, NDAs, and multi-state offer templates.',
+          'Partnered with immigration counsel to manage 45+ H-1B, O-1, and EB-2 PERM sponsorship cases with 100% audit readiness.',
+        ],
+      },
+      {
+        role: 'HR Business Partner / Employment Specialist',
+        organization: '[Enterprise Firm]',
+        location: 'New York, NY',
+        dates: 'May 2018 – Jan 2022',
+        bullets: [
+          'Led performance calibration, compensation bands, and policy handbooks across 3 US offices.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'Juris Doctor (J.D.) / M.S. in Human Resource Management',
+        institution: '[University Name]',
+        location: 'United States',
+        year: '2017',
+      },
+    ],
+    extraSectionTitle: 'ADMISSIONS & CREDENTIALS',
+    extraItems: [
+      'SHRM Senior Certified Professional (SHRM-SCP) · State Bar Member',
+    ],
+    usTips: [
+      'Highlight dollar savings on outside counsel, headcount supported, and exact US compliance statutes (FLSA, FMLA, ERISA, PERM).',
+    ],
+  },
+  {
+    slug: 'sales-manager-account-exec-resume',
+    title: 'B2B Account Executive & Sales Manager (Artistic Quota Format)',
+    shortTitle: 'Account Executive / Sales Manager',
+    category: 'Sales & Customer Service',
+    layoutStyle: 'artistic-coral',
+    styleTag: 'Quota Impact · Bold',
+    pageFormat: '1–2 Page US Letter',
+    atsSystems: 'Salesforce · HubSpot · Gong · Lever',
+    description: 'High-energy US sales format putting quota attainment (138% YoY), ARR closed, and enterprise deal sizes front and center.',
+    seoTitle: 'US Account Executive & Sales Manager Resume (.docx & PDF Free)',
+    seoDescription: 'Free US B2B Account Executive & Sales Manager resume template (.docx & PDF) built around quota attainment, ARR, and President’s Club metrics.',
+    keywords: ['sales manager resume', 'sales resume', 'sales executive resume', 'business development resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Enterprise Account Executive · B2B SaaS · 138% Avg Quota Attainment',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Top-performing B2B Account Executive with 5+ years closing $50K–$350K ACV enterprise SaaS contracts. 3x President’s Club winner with $4.8M cumulative net-new ARR closed.',
+    skillGroups: [
+      { label: 'Sales Methodology', items: 'MEDDPICC, Challenger Sale, C-Suite Negotiation, Full-Cycle Outbound' },
+      { label: 'Revenue Stack', items: 'Salesforce, HubSpot, Gong, Outreach, LinkedIn Sales Navigator, Clari' },
+    ],
+    experienceHeading: 'REVENUE & SALES EXPERIENCE',
+    experiences: [
+      {
+        role: 'Enterprise Account Executive',
+        organization: '[B2B SaaS Company]',
+        location: 'Remote (US)',
+        dates: 'Mar 2022 – Present',
+        bullets: [
+          'Achieved 142% of $1.4M annual quota in FY2025 ($1.99M closed-won ARR) across Fortune 1000 logos.',
+          'Shortened enterprise sales cycle from 110 days to 74 days via multi-threaded executive POCs.',
+        ],
+      },
+      {
+        role: 'Mid-Market Account Executive',
+        organization: '[Tech Platform]',
+        location: 'Austin, TX',
+        dates: 'Jan 2020 – Feb 2022',
+        bullets: [
+          'Ranked #2 out of 28 reps nationwide with 129% quota attainment and 94% logo retention.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.S. in Business / Communications',
+        institution: '[University Name]',
+        location: 'United States',
+        year: '2019',
+      },
+    ],
+    extraSectionTitle: 'AWARDS & CLUBS',
+    extraItems: [
+      'President’s Club Winner (2023, 2024, 2025)',
+      'MEDDPICC Certified Enterprise Seller',
+    ],
+    usTips: [
+      'US sales directors scan for numbers in the first 5 seconds: quota %, ACV size, total ARR closed, and President’s Club.',
+    ],
+  },
+  {
+    slug: 'customer-success-service-resume',
+    title: 'Customer Success & Support Specialist US Resume',
+    shortTitle: 'Customer Success / Support Lead',
+    category: 'Sales & Customer Service',
+    layoutStyle: 'timeline-pro',
+    styleTag: 'Timeline · Clean',
+    pageFormat: '1-Page US Letter',
+    atsSystems: 'Zendesk · Gainsight · Intercom · Indeed',
+    description: 'Clean timeline format for US Customer Success Managers, Support Leads, and Remote CX Specialists focusing on NRR, CSAT, and ticket resolution.',
+    seoTitle: 'US Customer Success & Support Resume Sample (.docx & PDF Free)',
+    seoDescription: 'Free 1-page US Customer Success Manager & Customer Service resume template (.docx & PDF) with CSAT, NPS, and retention metrics.',
+    keywords: ['customer service resume', 'customer success manager resume', 'call center resume', 'support resume'],
+    sampleHeader: {
+      name: '[YOUR FULL NAME]',
+      headline: 'Customer Success Manager · 96% Retention · SaaS Onboarding · Zendesk',
+      contactLine: '[City, State or Remote] | [Email] | [Phone] | linkedin.com/in/[handle]',
+    },
+    summary:
+      'Empathetic Customer Success & Support Specialist with 4+ years managing $3.5M book of B2B SaaS accounts. Maintained 98% CSAT and 114% net revenue retention through proactive QBRs and onboarding.',
+    skillGroups: [
+      { label: 'CX & Retention', items: 'Onboarding, QBRs, Churn Mitigation, Escalation Handling, Knowledge Base' },
+      { label: 'Platforms', items: 'Gainsight, Zendesk, Intercom, Salesforce, Jira, Loom' },
+    ],
+    experienceHeading: 'CUSTOMER EXPERIENCE TIMELINE',
+    experiences: [
+      {
+        role: 'Customer Success Manager',
+        organization: '[US SaaS Company]',
+        location: 'Remote (US EST)',
+        dates: 'Apr 2023 – Present',
+        bullets: [
+          'Managed 55 mid-market accounts ($3.5M ARR), achieving 96% gross retention and $420K expansion upsells.',
+          'Built self-serve Loom onboarding academy that cut Tier-1 support tickets by 31%.',
+        ],
+      },
+      {
+        role: 'Senior Customer Support Specialist',
+        organization: '[Tech Support Hub]',
+        location: '[City, Country]',
+        dates: 'Feb 2021 – Mar 2023',
+        bullets: [
+          'Resolved 60+ daily Zendesk & live-chat tickets with a 98.4% CSAT rating and <12-minute first response.',
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: 'B.A. in Communications / Business',
+        institution: '[University Name]',
+        location: '[City, Country]',
+        year: '2020',
+      },
+    ],
+    extraSectionTitle: 'RECOGNITION',
+    extraItems: [
+      'Top CSAT Performer (4 Consecutive Quarters)',
+    ],
+    usTips: [
+      'Quantify CSAT %, NPS, ticket SLA, and book-of-business ARR managed.',
     ],
   },
 ];

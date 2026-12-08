@@ -28,7 +28,7 @@ const SCHOLARSHIP_LINKS: NavLink[] = [
 
 const TOOLS_LINKS: NavLink[] = [
   { href: '/tools', label: 'All Career Tools', description: 'Browse all 14 free US career tools' },
-  { href: '/resume-templates', label: 'US CV Library (26 Free .docx / PDF)', description: '26 US resume samples, photo, creative & ATS formats' },
+  { href: '/resume-templates', label: 'US CV Library (36 Free .docx / PDF)', description: '36 US resume samples: 10 styles, 2-page senior, photo & ATS' },
   { href: '/tools/ats-scanner', label: 'ATS Resume Scanner', description: 'Check resume match & keywords' },
   { href: '/tools/salary-tax-calculator', label: 'Salary & Tax Calculator', description: 'Federal & state take-home pay' },
   { href: '/tools/lca-salary-search', label: 'LCA Wage Search', description: 'Certified H-1B prevailing wages' },

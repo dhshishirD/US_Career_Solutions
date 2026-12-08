@@ -22,11 +22,15 @@ import { trackAction } from '@/lib/track-client';
 
 const CATEGORIES = [
   'All',
+  'Executive & 2-Page Senior',
   'Tech & Remote',
   'Academic & GRA/PhD',
   'Creative & Photo',
   'Healthcare & Nursing',
+  'Education & Teaching',
   'Business & Finance',
+  'Legal, HR & Medical',
+  'Sales & Customer Service',
   'Engineering & Ops',
   'F-1 / New Grad',
 ] as const;
