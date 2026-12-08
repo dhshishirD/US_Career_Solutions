@@ -26,15 +26,22 @@ const SCHOLARSHIP_LINKS: NavLink[] = [
   { href: '/tools/scholarship-predictor', label: 'Funding Predictor', description: 'Estimate assistantship eligibility' },
 ];
 
+const RESUME_LETTER_LINKS: NavLink[] = [
+  { href: '/resume-templates', label: 'US CV Library (43 Free)', description: 'A4 .docx, .txt, LaTeX .tex & PDF formats' },
+  { href: '/cover-letters', label: 'Cover & Application Letters (10)', description: 'Tech, W-8BEN, OPT, RN, H-2A, GRA & EB-2 NIW' },
+  { href: '/tools/ats-scanner', label: 'ATS Resume Scanner', description: 'Score match rate & missing US keywords' },
+  { href: '/tools/outreach-gen', label: 'Recruiter & Professor Outreach', description: 'AI cold emails & LinkedIn messages' },
+];
+
 const TOOLS_LINKS: NavLink[] = [
   { href: '/tools', label: 'All Career Tools', description: 'Browse all 14 free US career tools' },
-  { href: '/resume-templates', label: 'US CV Library (43 Free .docx / PDF)', description: '43 US resume samples: 10 styles, H-2A/H-2B, EB-2 NIW, photo & ATS' },
-  { href: '/cover-letters', label: 'Cover & Application Letters (10 Free)', description: 'Job, W-8BEN, OPT, RN, H-2A, GRA & EB-2 NIW letters (.docx / .txt)' },
   { href: '/tools/ats-scanner', label: 'ATS Resume Scanner', description: 'Check resume match & keywords' },
   { href: '/tools/salary-tax-calculator', label: 'Salary & Tax Calculator', description: 'Federal & state take-home pay' },
   { href: '/tools/lca-salary-search', label: 'LCA Wage Search', description: 'Certified H-1B prevailing wages' },
   { href: '/tools/visa-checker', label: 'Visa Sponsor Checker', description: 'Check company sponsorship history' },
   { href: '/tools/processing-times', label: 'USCIS Processing Times', description: 'Current petition wait estimates' },
+  { href: '/tools/eb2-niw-evaluator', label: 'EB-2 NIW Evaluator', description: 'Dhanasar 3-prong self-check' },
+  { href: '/tools/w8ben-validator', label: 'W-8BEN Validator', description: '0% US tax withholding check' },
 ];
 
 export default function Navbar() {
@@ -80,7 +87,7 @@ export default function Navbar() {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+      className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
@@ -171,6 +178,46 @@ export default function Navbar() {
                       <div className="text-sm font-semibold text-slate-900">{item.label}</div>
                       {item.description && (
                         <div className="text-xs text-slate-500 mt-0.5">{item.description}</div>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* CV & Letters */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown('cvletters')}
+                aria-expanded={activeDropdown === 'cvletters'}
+                className={`px-3 py-2 text-sm font-medium rounded-lg inline-flex items-center gap-1 transition-colors ${
+                  activeDropdown === 'cvletters'
+                    ? 'bg-slate-100 text-slate-900'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <span>CV &amp; Letters</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    activeDropdown === 'cvletters' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {activeDropdown === 'cvletters' && (
+                <div className="absolute left-0 mt-2 w-[440px] bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2.5 grid grid-cols-2 gap-1 z-50">
+                  {RESUME_LETTER_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeAll}
+                      className="p-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                    >
+                      <div className="text-sm font-semibold text-slate-900">{item.label}</div>
+                      {item.description && (
+                        <div className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                          {item.description}
+                        </div>
                       )}
                     </Link>
                   ))}
@@ -279,7 +326,7 @@ export default function Navbar() {
             <Link
               href="/jobs"
               onClick={closeAll}
-              className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-slate-900 to-blue-900 hover:from-slate-800 hover:to-blue-800 text-white text-sm font-semibold shadow-sm transition-all"
             >
               Find Jobs
             </Link>
@@ -319,6 +366,38 @@ export default function Navbar() {
               {mobileSection === 'jobs' && (
                 <div className="pl-3 space-y-1 border-l border-slate-200 mt-1">
                   {JOBS_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeAll}
+                      className="block py-2 text-sm text-slate-600 hover:text-slate-900"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* CV & Letters Accordion */}
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileSection(mobileSection === 'cvletters' ? null : 'cvletters')
+                }
+                className="w-full flex items-center justify-between py-2 text-sm font-semibold text-slate-900"
+              >
+                <span>CV &amp; Letters</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 transition-transform ${
+                    mobileSection === 'cvletters' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileSection === 'cvletters' && (
+                <div className="pl-3 space-y-1 border-l border-slate-200 mt-1">
+                  {RESUME_LETTER_LINKS.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}

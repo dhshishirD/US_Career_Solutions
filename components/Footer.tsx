@@ -3,50 +3,50 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 text-slate-600 border-t border-slate-200 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
+    <footer className="bg-slate-950 text-slate-300 border-t border-slate-900 mt-auto print:hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 pb-12">
           {/* Brand */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/icon.svg"
                 alt="US Career Solutions"
-                width={28}
-                height={28}
-                className="w-7 h-7 rounded-lg border border-slate-200 object-cover"
+                width={30}
+                height={30}
+                className="w-7.5 h-7.5 rounded-lg border border-slate-800 object-cover bg-white"
               />
-              <span className="text-base font-bold text-slate-900 tracking-tight">
-                US<span className="text-blue-600">Career</span>Solutions
+              <span className="text-base font-bold text-white tracking-tight">
+                US<span className="text-sky-400">Career</span>Solutions
               </span>
             </Link>
-            <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
-              Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, and practical career tools.
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+              Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, A4 resume templates, and practical career tools.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-slate-500">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-slate-400">
               <a
                 href="https://wa.me/8801981505761?text=Hi%20US%20Career%20Solutions%2C%20I%20need%20assistance"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 WhatsApp Support
               </a>
-              <span className="text-slate-300">·</span>
+              <span className="text-slate-700">·</span>
               <a
                 href="https://t.me/usacareeroppurtunity"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Telegram
               </a>
-              <span className="text-slate-300">·</span>
+              <span className="text-slate-700">·</span>
               <a
                 href="https://www.facebook.com/profile.php?id=61573335766965"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-slate-900 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Facebook
               </a>
@@ -55,38 +55,72 @@ export default function Footer() {
 
           {/* Jobs & Directories */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
+            <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3.5">
               Jobs &amp; Directories
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link href="/jobs" className="hover:text-slate-900 transition-colors">
+                <Link href="/jobs" className="hover:text-white transition-colors">
                   All US &amp; Remote Jobs
                 </Link>
               </li>
               <li>
-                <Link href="/jobs/cap-exempt-directory" className="hover:text-slate-900 transition-colors">
+                <Link href="/jobs/cap-exempt-directory" className="hover:text-white transition-colors">
                   Cap-Exempt H-1B
                 </Link>
               </li>
               <li>
-                <Link href="/jobs/nursing-schedule-a-directory" className="hover:text-slate-900 transition-colors">
+                <Link href="/jobs/nursing-schedule-a-directory" className="hover:text-white transition-colors">
                   Nursing Schedule A
                 </Link>
               </li>
               <li>
-                <Link href="/jobs/seasonal-h2-directory" className="hover:text-slate-900 transition-colors">
+                <Link href="/jobs/seasonal-h2-directory" className="hover:text-white transition-colors">
                   H-2A / H-2B Seasonal
                 </Link>
               </li>
               <li>
-                <Link href="/landing/us-remote-jobs-w8ben" className="hover:text-slate-900 transition-colors">
+                <Link href="/landing/us-remote-jobs-w8ben" className="hover:text-white transition-colors">
                   US Remote (W-8BEN)
                 </Link>
               </li>
               <li>
-                <Link href="/jobs/states" className="hover:text-slate-900 transition-colors">
+                <Link href="/jobs/states" className="hover:text-white transition-colors">
                   50-State Salary Radar
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* CVs & Letters */}
+          <div>
+            <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3.5">
+              CVs &amp; Letters
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-400">
+              <li>
+                <Link href="/resume-templates" className="hover:text-white transition-colors">
+                  43 A4 US CV Templates
+                </Link>
+              </li>
+              <li>
+                <Link href="/cover-letters" className="hover:text-white transition-colors">
+                  10 Cover &amp; App Letters
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/ats-scanner" className="hover:text-white transition-colors">
+                  ATS Resume Scanner
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/outreach-gen" className="hover:text-white transition-colors">
+                  Outreach Generator
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-white transition-colors">
+                  1-on-1 CV Rewrite
                 </Link>
               </li>
             </ul>
@@ -94,76 +128,71 @@ export default function Footer() {
 
           {/* Scholarships & Guides */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
+            <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3.5">
               Scholarships &amp; Guides
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link href="/scholarships" className="hover:text-slate-900 transition-colors">
+                <Link href="/scholarships" className="hover:text-white transition-colors">
                   USA Scholarships &amp; GRA/GTA
                 </Link>
               </li>
               <li>
-                <Link href="/scholarships/fee-waiver-directory" className="hover:text-slate-900 transition-colors">
+                <Link href="/scholarships/fee-waiver-directory" className="hover:text-white transition-colors">
                   Application Fee Waivers
                 </Link>
               </li>
               <li>
-                <Link href="/guides" className="hover:text-slate-900 transition-colors">
+                <Link href="/guides" className="hover:text-white transition-colors">
                   Career &amp; Visa Guides
                 </Link>
               </li>
               <li>
-                <Link href="/community" className="hover:text-slate-900 transition-colors">
+                <Link href="/community" className="hover:text-white transition-colors">
                   Community &amp; Peer Feed
                 </Link>
               </li>
               <li>
-                <Link href="/talent" className="hover:text-slate-900 transition-colors">
+                <Link href="/talent" className="hover:text-white transition-colors">
                   Talent Board
                 </Link>
               </li>
               <li>
-                <Link href="/recruiters" className="hover:text-slate-900 transition-colors">
+                <Link href="/recruiters" className="hover:text-white transition-colors">
                   For Recruiters
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Tools & Services */}
+          {/* Tools & Plans */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">
-              Tools &amp; Services
+            <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3.5">
+              Tools &amp; Plans
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link href="/tools" className="hover:text-slate-900 transition-colors">
-                  All Free Tools
+                <Link href="/tools" className="hover:text-white transition-colors">
+                  All 14 Free Tools
                 </Link>
               </li>
               <li>
-                <Link href="/tools/ats-scanner" className="hover:text-slate-900 transition-colors">
-                  ATS Resume Scanner
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/salary-tax-calculator" className="hover:text-slate-900 transition-colors">
+                <Link href="/tools/salary-tax-calculator" className="hover:text-white transition-colors">
                   Salary &amp; Tax Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/visa-checker" className="hover:text-slate-900 transition-colors">
+                <Link href="/tools/visa-checker" className="hover:text-white transition-colors">
                   Visa Sponsor Checker
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-slate-900 transition-colors">
-                  1-on-1 Career Services
+                <Link href="/tools/eb2-niw-evaluator" className="hover:text-white transition-colors">
+                  EB-2 NIW Evaluator
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-slate-900 transition-colors">
+                <Link href="/pricing" className="hover:text-white transition-colors">
                   Pricing
                 </Link>
               </li>
@@ -172,22 +201,22 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} US Career Solutions. Independent career &amp; scholarship platform.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/about" className="hover:text-slate-900 transition-colors">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/about" className="hover:text-slate-300 transition-colors">
               About
             </Link>
-            <Link href="/contact" className="hover:text-slate-900 transition-colors">
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">
               Contact
             </Link>
-            <Link href="/disclaimer" className="hover:text-slate-900 transition-colors">
+            <Link href="/disclaimer" className="hover:text-slate-300 transition-colors">
               Disclaimer
             </Link>
-            <Link href="/privacy" className="hover:text-slate-900 transition-colors">
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-slate-900 transition-colors">
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">
               Terms
             </Link>
           </div>
