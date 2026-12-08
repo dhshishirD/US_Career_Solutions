@@ -9,11 +9,13 @@ import {
   ArrowRight,
   ChevronRight,
   FileText,
+  Mail,
 } from 'lucide-react';
 import {
   US_RESUME_TEMPLATES,
   getResumeTemplateBySlug,
 } from '@/lib/us-resume-templates';
+import { getCoverLettersForResume } from '@/lib/cover-letters-data';
 import UsResumeSheet from '@/components/UsResumeSheet';
 import PrintPdfButton from '@/components/PrintPdfButton';
 import NativeAdSlot from '@/components/NativeAdSlot';
@@ -80,6 +82,8 @@ export default async function ResumeTemplateDetailPage({
     ...US_RESUME_TEMPLATES.filter((t) => t.slug !== tpl.slug && t.category === tpl.category),
     ...US_RESUME_TEMPLATES.filter((t) => t.slug !== tpl.slug && t.category !== tpl.category),
   ].slice(0, 6);
+
+  const matchingCoverLetters = getCoverLettersForResume(tpl.slug, tpl.category);
 
   const faqs = [
     {
@@ -255,6 +259,35 @@ export default async function ResumeTemplateDetailPage({
             </div>
           </div>
 
+          {matchingCoverLetters.length > 0 && (
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700">
+                <Mail className="w-4 h-4" />
+                Matching Cover &amp; Application Letters
+              </div>
+              <div className="space-y-2">
+                {matchingCoverLetters.map((cl) => (
+                  <Link
+                    key={cl.slug}
+                    href={`/cover-letters/${cl.slug}`}
+                    className="block rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 p-3 transition-colors"
+                  >
+                    <div className="text-xs font-bold text-slate-900">{cl.shortTitle}</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {cl.category} · .docx &amp; .txt
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/cover-letters"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline pt-1"
+              >
+                Browse All Cover Letters <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          )}
+
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
             <h2 className="text-sm font-bold text-slate-900">Need a Custom US CV Rewrite?</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -356,6 +389,38 @@ export default async function ResumeTemplateDetailPage({
               </Link>
             ))}
           </div>
+
+          {matchingCoverLetters.length > 0 && (
+            <div className="pt-5 border-t border-slate-100 space-y-3">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="text-sm font-extrabold text-slate-900">
+                  Pair This CV With a Matching Cover / Application Letter
+                </h3>
+                <Link
+                  href="/cover-letters"
+                  className="text-xs font-semibold text-indigo-700 hover:underline inline-flex items-center gap-1"
+                >
+                  All Cover Letters <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {matchingCoverLetters.map((cl) => (
+                  <Link
+                    key={cl.slug}
+                    href={`/cover-letters/${cl.slug}`}
+                    className="rounded-2xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 p-4 transition-colors space-y-1"
+                  >
+                    <div className="text-[10px] font-bold text-indigo-700">{cl.category}</div>
+                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <Mail className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <span className="truncate">{cl.shortTitle}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 line-clamp-2">{cl.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <StarterPackAlertCard defaultTrack="GRA/GTA Scholarships" />

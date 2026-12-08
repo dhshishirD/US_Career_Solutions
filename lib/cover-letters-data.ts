@@ -346,3 +346,84 @@ export const US_COVER_LETTERS: UsCoverLetterTemplate[] = [
 export function getCoverLetterBySlug(slug: string): UsCoverLetterTemplate | undefined {
   return US_COVER_LETTERS.find((c) => c.slug === slug);
 }
+
+const CATEGORY_TO_COVER_LETTERS: Record<string, string[]> = {
+  'Tech & Remote': [
+    'us-ats-software-engineer-cover-letter',
+    'remote-usd-contractor-w8ben-cover-letter',
+    'f1-opt-cap-exempt-h1b-cover-letter',
+  ],
+  'Academic & GRA/PhD': [
+    'gra-gta-professor-application-letter',
+    'graduate-statement-of-purpose-sop',
+    'eb2-niw-proposed-endeavor-recommendation-letter',
+    'j1-waiver-no-objection-support-letter',
+  ],
+  'Healthcare & Nursing': [
+    'schedule-a-registered-nurse-cover-letter',
+    'f1-opt-cap-exempt-h1b-cover-letter',
+  ],
+  'Engineering & Ops': [
+    'h2a-h2b-seasonal-trades-application-letter',
+    'us-ats-software-engineer-cover-letter',
+    'f1-opt-cap-exempt-h1b-cover-letter',
+  ],
+  'F-1 / New Grad': [
+    'f1-opt-cap-exempt-h1b-cover-letter',
+    'university-application-fee-waiver-letter',
+    'gra-gta-professor-application-letter',
+  ],
+  'Business & Finance': [
+    'us-ats-software-engineer-cover-letter',
+    'remote-usd-contractor-w8ben-cover-letter',
+    'f1-opt-cap-exempt-h1b-cover-letter',
+  ],
+  'Executive & 2-Page Senior': [
+    'us-ats-software-engineer-cover-letter',
+    'eb2-niw-proposed-endeavor-recommendation-letter',
+  ],
+  'Creative & Photo': [
+    'remote-usd-contractor-w8ben-cover-letter',
+    'us-ats-software-engineer-cover-letter',
+  ],
+  'Education & Teaching': [
+    'gra-gta-professor-application-letter',
+    'j1-waiver-no-objection-support-letter',
+  ],
+  'Legal, HR & Medical': [
+    'schedule-a-registered-nurse-cover-letter',
+    'f1-opt-cap-exempt-h1b-cover-letter',
+  ],
+  'Sales & Customer Service': [
+    'remote-usd-contractor-w8ben-cover-letter',
+    'us-ats-software-engineer-cover-letter',
+  ],
+};
+
+export function getCoverLettersForResume(
+  resumeSlug: string,
+  resumeCategory: string
+): UsCoverLetterTemplate[] {
+  const directMatches = US_COVER_LETTERS.filter(
+    (cl) => cl.relatedResumeSlug === resumeSlug
+  );
+  const categorySlugs = CATEGORY_TO_COVER_LETTERS[resumeCategory] || [
+    'us-ats-software-engineer-cover-letter',
+    'remote-usd-contractor-w8ben-cover-letter',
+  ];
+
+  const seen = new Set(directMatches.map((c) => c.slug));
+  const combined = [...directMatches];
+
+  for (const slug of categorySlugs) {
+    if (!seen.has(slug)) {
+      const found = getCoverLetterBySlug(slug);
+      if (found) {
+        combined.push(found);
+        seen.add(slug);
+      }
+    }
+  }
+
+  return combined.slice(0, 3);
+}
