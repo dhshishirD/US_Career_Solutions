@@ -97,17 +97,19 @@ export default function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* 1. Editorial Hero & Instant Search */}
         <section className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#0F172A] tracking-tight leading-[1.08]">
+          <h1 className="usc-fade-up text-3xl sm:text-5xl lg:text-[52px] font-black text-[#0F172A] tracking-tight leading-[1.08]">
             Verified US Visa Jobs, Remote USD Roles &amp; Funded Scholarships
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="usc-fade-up usc-delay-1 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
             Direct employer directories, university funding databases, A4 ATS resume templates, and practical career tools built for international professionals and students.
           </p>
 
-          <HomeHeroSearch />
+          <div className="usc-fade-up usc-delay-2">
+            <HomeHeroSearch />
+          </div>
 
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+          <div className="usc-fade-up usc-delay-3 pt-1 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
             <Link
               href="/jobs"
               className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 text-slate-700 hover:text-slate-900 font-medium shadow-2xs transition-all"
@@ -142,7 +144,7 @@ export default function HomePage() {
         </section>
 
         {/* 1b. Platform Scope Strip */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <section className="usc-fade-up usc-delay-3 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             { value: '43', label: 'A4 US CV Templates', sub: '.docx · .txt · .tex · PDF' },
             { value: '10', label: 'Cover & App Letters', sub: 'Jobs, GRA, OPT & EB-2 NIW' },
@@ -151,7 +153,7 @@ export default function HomePage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-white/90 rounded-2xl border border-slate-200/90 px-5 py-4 shadow-2xs"
+              className="usc-card-hover bg-white/90 rounded-2xl border border-slate-200/90 hover:border-[#0284C7]/40 hover:shadow-sm px-5 py-4 shadow-2xs"
             >
               <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 {stat.value}

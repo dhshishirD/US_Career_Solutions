@@ -127,7 +127,7 @@ export default function Navbar() {
                 />
               </button>
               {activeDropdown === 'jobs' && (
-                <div className="absolute left-0 mt-2 w-[440px] bg-white rounded-xl shadow-lg border border-slate-200 p-2 grid grid-cols-2 gap-1 z-50">
+                <div className="usc-dropdown-enter absolute left-0 mt-2 w-[440px] bg-white rounded-xl shadow-lg border border-slate-200 p-2 grid grid-cols-2 gap-1 z-50">
                   {JOBS_LINKS.map((item) => (
                     <Link
                       key={item.href}
@@ -167,7 +167,7 @@ export default function Navbar() {
                 />
               </button>
               {activeDropdown === 'scholarships' && (
-                <div className="absolute left-0 mt-2 w-72 bg-white rounded-xl shadow-lg border border-slate-200 p-2 space-y-1 z-50">
+                <div className="usc-dropdown-enter absolute left-0 mt-2 w-72 bg-white rounded-xl shadow-lg border border-slate-200 p-2 space-y-1 z-50">
                   {SCHOLARSHIP_LINKS.map((item) => (
                     <Link
                       key={item.href}
@@ -205,7 +205,7 @@ export default function Navbar() {
                 />
               </button>
               {activeDropdown === 'cvletters' && (
-                <div className="absolute left-0 mt-2 w-[440px] bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2.5 grid grid-cols-2 gap-1 z-50">
+                <div className="usc-dropdown-enter absolute left-0 mt-2 w-[440px] bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2.5 grid grid-cols-2 gap-1 z-50">
                   {RESUME_LETTER_LINKS.map((item) => (
                     <Link
                       key={item.href}
@@ -245,7 +245,7 @@ export default function Navbar() {
                 />
               </button>
               {activeDropdown === 'tools' && (
-                <div className="absolute left-0 mt-2 w-[440px] bg-white rounded-xl shadow-lg border border-slate-200 p-2 grid grid-cols-2 gap-1 z-50">
+                <div className="usc-dropdown-enter absolute left-0 mt-2 w-[440px] bg-white rounded-xl shadow-lg border border-slate-200 p-2 grid grid-cols-2 gap-1 z-50">
                   {TOOLS_LINKS.map((item) => (
                     <Link
                       key={item.href}
