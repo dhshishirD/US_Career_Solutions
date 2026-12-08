@@ -132,14 +132,48 @@ export default function ScamCheckerClient() {
       </div>
 
       {/* Official Verification Links */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <h2 className="text-base font-bold text-slate-900">
-          How to Verify a US Sponsor Yourself
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How to check if a job offer or offer letter is legit or fake?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Verify four signals: (1) the email comes from the company’s real corporate domain (not Gmail/Yahoo/WhatsApp), (2) you had a live video/voice interview, (3) no upfront payment is requested for visa processing, training, or equipment, and (4) the employer’s H-1B/H-2A/H-2B sponsorship record appears on official US DOL FLAG or USCIS databases.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Do legitimate US employers ever charge a fee for a visa or offer letter?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'No. Under US federal law, H-1B, H-2A, and H-2B petition filing fees must be paid by the sponsoring employer—any recruiter asking for bKash, wire, crypto, or gift cards for an offer letter is running a scam.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <h2 className="text-base font-bold text-[#0F172A]">
+          How to Check If a Job Offer Letter Is Genuine or Fake
         </h2>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          If you are wondering <strong>how to check if a job offer is legit</strong> or <strong>how to check if an offer letter is real or fake</strong>, never rely on a PDF logo alone. Cross-check the company domain in our{' '}
+          <Link href="/tools/visa-checker" className="text-[#2563EB] font-semibold hover:underline">
+            H-1B Sponsor Checker
+          </Link>{' '}
+          and official US government portals below:
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <Link
             href="/tools/visa-checker"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>Check Sponsor History</span>
             <span>→</span>
@@ -148,7 +182,7 @@ export default function ScamCheckerClient() {
             href="https://flag.dol.gov/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>US DOL FLAG Portal</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
@@ -157,7 +191,7 @@ export default function ScamCheckerClient() {
             href="https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>USCIS Scam Alerts</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-500" />

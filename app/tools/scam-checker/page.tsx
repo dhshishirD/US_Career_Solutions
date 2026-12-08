@@ -3,9 +3,16 @@ import type { Metadata } from 'next';
 import ScamCheckerClient from '@/components/tools/ScamCheckerClient';
 
 export const metadata: Metadata = {
-  title: 'US Job & Visa Scam Red-Flag Checker | Verify Offers Safely',
+  title: 'How to Check If a Job Offer Is Legit or Fake | US Offer Letter Checker',
   description:
-    'Check any US job offer, H-1B/H-2A/H-2B sponsor, or overseas recruiting agency for visa scam red flags before sharing documents or paying fees.',
+    'Learn how to check if a US job offer or offer letter is genuine or fake. Spot H-1B, H-2A, H-2B, and remote USD employment scam red flags instantly.',
+  keywords: [
+    'how to check if job offer is legit',
+    'how to check fake job offer',
+    'how to check if offer letter is genuine',
+    'how to check offer letter is real or fake',
+    'employment scam checker',
+  ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/tools/scam-checker',
   },

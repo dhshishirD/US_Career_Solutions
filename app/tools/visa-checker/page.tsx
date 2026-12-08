@@ -3,9 +3,16 @@ import type { Metadata } from 'next';
 import VisaCheckerClient from '@/components/tools/VisaCheckerClient';
 
 export const metadata: Metadata = {
-  title: 'US Company Visa Sponsorship & H-1B History Checker',
+  title: 'H-1B Sponsor Checker | Companies That Sponsor US Work Visas',
   description:
-    'Verify whether a US employer sponsors H-1B visas, Green Cards, or Cap-Exempt petitions before investing time in an application.',
+    'Free H-1B sponsor checker to verify US companies that sponsor work visas, Cap-Exempt H-1B employers, and EB-2/EB-3 Green Card sponsorships.',
+  keywords: [
+    'h1b sponsor checker',
+    'h1b visa sponsorship companies',
+    'companies that sponsor us work visas',
+    'visa sponsorship companies',
+    'jobs that offer visa sponsorship',
+  ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/tools/visa-checker',
   },

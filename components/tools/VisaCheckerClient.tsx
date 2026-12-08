@@ -274,6 +274,57 @@ export default function VisaCheckerPage() {
         </div>
       </div>
 
+      {/* SEO Guide, Keywords & FAQ */}
+      <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-6">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How do I check which US companies sponsor H-1B work visas?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Search any company name or domain in our H-1B Sponsor Checker above to inspect annual H-1B LCA filings, approval rates, and whether the employer is Cap-Exempt (lottery-free).',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What is the difference between cap-subject and Cap-Exempt H-1B employers?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Cap-subject companies must enter the annual March H-1B lottery, while Cap-Exempt H-1B employers (universities, teaching hospitals, and nonprofit research labs) can sponsor H-1B visas year-round without a lottery.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <div className="space-y-2">
+          <h2 className="text-xl font-black text-[#0F172A]">
+            Finding Companies That Sponsor US Work Visas (H-1B, Cap-Exempt &amp; EB-3)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Before tailoring an application, verify whether the employer appears in certified DOL filing history. Explore our{' '}
+            <Link href="/jobs/cap-exempt-directory" className="text-[#2563EB] font-semibold hover:underline">
+              Cap-Exempt H-1B Employers Directory
+            </Link>
+            ,{' '}
+            <Link href="/jobs/nursing-schedule-a-directory" className="text-[#2563EB] font-semibold hover:underline">
+              Schedule A Nurse Green Card Sponsors
+            </Link>
+            , and{' '}
+            <Link href="/cover-letters/f1-opt-cap-exempt-h1b-cover-letter" className="text-[#2563EB] font-semibold hover:underline">
+              F-1 OPT &amp; Cap-Exempt Cover Letter
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
     </div>
   );
 }

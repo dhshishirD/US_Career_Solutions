@@ -4,9 +4,16 @@ import CompareUniversitiesClient from '@/components/tools/CompareUniversitiesCli
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 
 export const metadata: Metadata = {
-  title: 'Compare US Universities: Stipends, Tuition Waivers & Living Costs',
+  title: 'Compare Universities in USA: Stipends, Tuition Waivers & Living Costs',
   description:
-    'Compare US graduate assistantships (GRA/GTA), living stipends, application fee waivers, and cost of living side by side across top US universities.',
+    'Compare US universities and colleges side by side—graduate assistantship (GRA/GTA) stipends, application fee waivers, GRE waivers, and living costs.',
+  keywords: [
+    'compare universities in usa',
+    'compare colleges usa',
+    'compare us universities',
+    'compare two universities in usa',
+    'degree comparison tool',
+  ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/tools/compare-universities',
   },

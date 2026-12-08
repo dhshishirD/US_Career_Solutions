@@ -256,14 +256,14 @@ export default function RecruitersPage() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-xl bg-white hover:bg-blue-600 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               >
-                <span>Submit for Verification & Publication</span>
+                <span>Submit for Verification &amp; Publication</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-2 text-[11px] text-slate-500 justify-center">
-                <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <AlertCircle className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                 <span>All listings are screened for corporate legitimacy to protect candidates from scams.</span>
               </div>
             </form>
@@ -272,6 +272,43 @@ export default function RecruitersPage() {
         </div>
 
       </div>
+
+      {/* Employer Hiring FAQ & Schema */}
+      <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How can US companies hire international contractors legally without sponsorship?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'US companies can engage overseas engineers, designers, and operations specialists as 1099/independent contractors using IRS Form W-8BEN with 0% US tax withholding.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <h2 className="text-lg font-black text-[#0F172A]">
+          Hiring Global Talent: W-8BEN Contractors vs. US Visa Sponsorship
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Whether you are a Cap-Exempt research institution, a healthcare system sponsoring Schedule A RNs, or a startup hiring W-8BEN remote USD contractors, candidates on US Career Solutions prepare with{' '}
+          <Link href="/resume-templates" className="text-[#2563EB] font-semibold hover:underline">
+            43 A4 US ATS Resume Templates
+          </Link>{' '}
+          and verified{' '}
+          <Link href="/tools/w8ben-validator" className="text-[#2563EB] font-semibold hover:underline">
+            W-8BEN Tax Readiness
+          </Link>
+          .
+        </p>
+      </section>
 
     </div>
   );
