@@ -49,7 +49,7 @@ export async function generateMetadata({
   );
 
   return {
-    title: `${tpl.seoTitle} | US Career Solutions`,
+    title: tpl.seoTitle,
     description: tpl.seoDescription,
     keywords: mergedKeywords,
     alternates: {

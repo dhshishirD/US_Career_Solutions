@@ -81,7 +81,7 @@ export default async function CoverLetterDetailPage({
       a: `Use the free .docx file to customize placeholders in Microsoft Word or Google Docs. Export an A4 PDF when attaching to an email or portal upload, or use the .txt download when pasting directly into Workday, Greenhouse, or an email body.`,
     },
     {
-      q: `How long should a US ${cl.shortTitle} be?`,
+      q: `How long should a ${cl.shortTitle.startsWith('US') ? cl.shortTitle : `US ${cl.shortTitle}`} be?`,
       a: `Keep standard US job cover letters and professor inquiry emails concise—around 180 to 300 words on a single A4 page. Formal Statements of Purpose (SOPs) or EB-2 NIW recommendation letters may run 1 to 2 pages depending on program or counsel guidelines.`,
     },
     {

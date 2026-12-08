@@ -3,7 +3,7 @@ import ResumeTemplatesClient from '@/components/ResumeTemplatesClient';
 import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
 
 export const metadata: Metadata = {
-  title: '43 Free US Resume Templates & A4 / 2-Page Senior CV Formats (.docx & PDF) | US Career Solutions',
+  title: '43 Free US Resume Templates & A4 / 2-Page Senior CV Formats (.docx & PDF)',
   description:
     'Download 43 free US resume & academic CV templates (.docx & PDF) across 10 distinct styles — Classic ATS, Creative 2-Column, Photo, Dark Sidebar, Editorial Gold, H-2A/H-2B Trades, EB-2 NIW, Teacher, Nurse, and Jake’s CS Resume.',
   keywords: [

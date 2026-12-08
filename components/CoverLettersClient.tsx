@@ -218,6 +218,9 @@ export default function CoverLettersClient() {
       {/* Quick Preview Modal */}
       {quickPreview && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Preview ${quickPreview.title}`}
           className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setQuickPreview(null)}
         >
