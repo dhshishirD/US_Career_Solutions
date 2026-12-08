@@ -185,15 +185,15 @@ Sincerely,
         </nav>
 
         {/* Hero Section */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border border-slate-800 p-8 sm:p-12 mb-8 overflow-hidden shadow-lg">
+        <div className="relative rounded-3xl bg-gradient-to-br from-[#0A1128] via-[#0F172A] to-[#1E3A8A] text-white border border-[#1E293B] p-8 sm:p-12 mb-8 overflow-hidden shadow-lg">
           <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#FCD34D] text-xs font-semibold uppercase tracking-wider mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
               <span>Fall 2026 &amp; Spring 2027 Admissions</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-              US Universities Application <span className="text-sky-300">Fee Waiver Directory</span> 2026
+              US Universities Application <span className="text-[#38BDF8]">Fee Waiver Directory</span> 2026
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
