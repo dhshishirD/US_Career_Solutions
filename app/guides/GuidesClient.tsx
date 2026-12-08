@@ -137,8 +137,8 @@ export default function GuidesClient({ guides }: Props) {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-            <span>Verified Intelligence Dossiers</span>
-            <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">
+            <span>All Guides</span>
+            <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">
               {filteredGuides.length} {filteredGuides.length === 1 ? 'guide' : 'guides'}
             </span>
           </h2>
@@ -158,8 +158,8 @@ export default function GuidesClient({ guides }: Props) {
         {filteredGuides.length === 0 ? (
           <div className="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
             <BookOpen className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-            <p className="text-sm font-bold text-slate-700">No blueprints match your search criteria</p>
-            <p className="text-xs text-slate-500 mt-1">Try clearing your filters or searching for terms like "ATS", "Nurse", "Scholarship", or "W-8BEN".</p>
+            <p className="text-sm font-bold text-slate-700">No guides match your search criteria</p>
+            <p className="text-xs text-slate-500 mt-1">Try clearing your filters or searching for terms like &quot;ATS&quot;, &quot;Nurse&quot;, &quot;Scholarship&quot;, or &quot;W-8BEN&quot;.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -176,17 +176,60 @@ export default async function GuideDetailPage({ params }: Props) {
               {guide.subtitle}
             </p>
 
-            {/* Author & Meta Bar */}
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-6 mt-6 border-t border-slate-100">
-              <span className="font-semibold text-slate-800">{guide.author.name}</span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
-                {guide.readTime}
-              </span>
-              <span>•</span>
-              <span>Updated {new Date(guide.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            {/* Author, Meta & Summarise with AI Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 pt-6 mt-6 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-semibold text-slate-800">{guide.author.name}</span>
+                <span>·</span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" />
+                  {guide.readTime}
+                </span>
+                <span>·</span>
+                <span>Updated {new Date(guide.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-medium text-slate-400">Summarise with AI:</span>
+                {[
+                  { name: 'ChatGPT', url: `https://chatgpt.com/?q=${encodeURIComponent(`Summarize this guide from US Career Solutions: https://www.uscareersolutions.online/guides/${guide.slug}`)}` },
+                  { name: 'Perplexity', url: `https://www.perplexity.ai/search?q=${encodeURIComponent(`Summarize https://www.uscareersolutions.online/guides/${guide.slug}`)}` },
+                  { name: 'Claude', url: `https://claude.ai/new?q=${encodeURIComponent(`Summarize this guide: https://www.uscareersolutions.online/guides/${guide.slug}`)}` },
+                ].map((ai) => (
+                  <a
+                    key={ai.name}
+                    href={ai.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 rounded-full border border-slate-200 bg-white hover:border-slate-300 text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+                  >
+                    {ai.name}
+                  </a>
+                ))}
+              </div>
             </div>
+          </div>
+
+          {/* Key Highlights Box */}
+          <div className="mb-8 rounded-2xl bg-blue-50/60 border border-blue-200/80 p-5 sm:p-6">
+            <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+              Key Highlights
+            </div>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+              {guide.excerpt}
+            </p>
+            {guide.tableOfContents.length > 0 && (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+                {guide.tableOfContents.slice(0, 4).map((toc) => (
+                  <li key={toc.id} className="flex items-center gap-1.5">
+                    <span className="text-blue-600 font-bold">›</span>
+                    <a href={`#${toc.id}`} className="hover:text-blue-700 hover:underline truncate">
+                      {toc.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Article HTML Content (split at middle <h2> for a clean in-article ad) */}
@@ -292,6 +335,30 @@ export default async function GuideDetailPage({ params }: Props) {
           </div>
 
           <AdSlot variant="sidebar" />
+
+          {/* Related Guides for Internal SEO */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              Related Guides
+            </h3>
+            <ul className="divide-y divide-slate-100 text-xs">
+              {MASTER_GUIDES.filter((g) => g.slug !== guide.slug)
+                .slice(0, 4)
+                .map((rel) => (
+                  <li key={rel.slug} className="py-2.5 first:pt-0 last:pb-0">
+                    <Link
+                      href={`/guides/${rel.slug}`}
+                      className="font-semibold text-slate-700 hover:text-blue-600 transition-colors block leading-snug"
+                    >
+                      {rel.title}
+                    </Link>
+                    <span className="text-[11px] text-slate-400 mt-0.5 block">
+                      {rel.readTime}
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          </div>
 
         </div>
 
