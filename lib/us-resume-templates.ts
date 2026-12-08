@@ -2284,6 +2284,7 @@ export const US_RESUME_TEMPLATES: UsResumeTemplate[] = [
     category: 'Sales & Customer Service',
     layoutStyle: 'artistic-coral',
     styleTag: 'Quota Impact · Bold',
+    hasPhoto: true,
     pageFormat: '1–2 Page US Letter',
     atsSystems: 'Salesforce · HubSpot · Gong · Lever',
     description: 'High-energy US sales format putting quota attainment (138% YoY), ARR closed, and enterprise deal sizes front and center.',

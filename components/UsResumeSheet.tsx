@@ -1,6 +1,6 @@
 import React from 'react';
-import { User } from 'lucide-react';
 import { UsResumeTemplate } from '@/lib/us-resume-templates';
+import DemoAvatar from '@/components/DemoAvatar';
 
 export default function UsResumeSheet({
   template,
@@ -84,11 +84,7 @@ export default function UsResumeSheet({
       return (
         <div className="bg-white border border-rose-200/80 rounded-lg overflow-hidden shadow-sm text-[9px] leading-snug text-slate-700 min-h-[164px]">
           <div className="bg-gradient-to-r from-rose-600 to-orange-500 text-white px-3 py-2 flex items-center gap-2">
-            {hasPhoto && (
-              <div className="w-7 h-7 rounded-full bg-white/20 border border-white/40 flex items-center justify-center shrink-0">
-                <User className="w-3.5 h-3.5 text-white" />
-              </div>
-            )}
+            {hasPhoto && <DemoAvatar slug={template.slug} size="sm" />}
             <div className="min-w-0">
               <div className="font-extrabold text-[10px] truncate">{sampleHeader.name}</div>
               <div className="text-[7.5px] text-rose-100 truncate">{sampleHeader.headline}</div>
@@ -196,9 +192,7 @@ export default function UsResumeSheet({
       return (
         <div className="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm text-[9px] leading-snug text-slate-700 p-3 space-y-2 min-h-[164px]">
           <div className="flex items-center gap-2.5 pb-2 border-b border-blue-100">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 border border-blue-200 flex items-center justify-center shrink-0 text-blue-600">
-              <User className="w-4 h-4" />
-            </div>
+            <DemoAvatar slug={template.slug} size="sm" />
             <div className="min-w-0">
               <div className="font-bold text-[10px] text-slate-900 truncate">{sampleHeader.name}</div>
               <div className="text-[8px] font-semibold text-blue-600 truncate">{sampleHeader.headline}</div>
@@ -445,12 +439,7 @@ export default function UsResumeSheet({
         </div>
       ) : isCoral ? (
         <div className="bg-gradient-to-r from-rose-600 to-orange-500 text-white px-7 py-6 flex flex-col sm:flex-row items-center gap-4">
-          {hasPhoto && (
-            <div className="w-16 h-16 rounded-full bg-white/20 border-2 border-white/50 flex flex-col items-center justify-center shrink-0">
-              <User className="w-7 h-7 text-white" />
-              <span className="text-[8px] font-bold uppercase">Photo</span>
-            </div>
-          )}
+          {hasPhoto && <DemoAvatar slug={template.slug} size="md" />}
           <div className="text-center sm:text-left space-y-1">
             <div className="text-xl sm:text-2xl font-extrabold tracking-tight">{sampleHeader.name}</div>
             <div className="text-xs sm:text-sm font-semibold text-rose-100">{sampleHeader.headline}</div>
@@ -459,10 +448,7 @@ export default function UsResumeSheet({
         </div>
       ) : isPhoto ? (
         <div className="px-6 sm:px-9 pt-7 pb-4 border-b border-slate-200 flex flex-col sm:flex-row items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 border-2 border-blue-200 flex flex-col items-center justify-center text-blue-700 shrink-0">
-            <User className="w-7 h-7" />
-            <span className="text-[8px] font-bold uppercase">Photo</span>
-          </div>
+          <DemoAvatar slug={template.slug} size="md" />
           <div className="text-center sm:text-left space-y-1">
             <div className="text-xl sm:text-2xl font-bold text-slate-900">{sampleHeader.name}</div>
             <div className="text-xs sm:text-sm font-semibold text-blue-700">{sampleHeader.headline}</div>
