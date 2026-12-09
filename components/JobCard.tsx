@@ -21,9 +21,12 @@ import {
   Copy,
   Check,
   X,
-  Send
+  Send,
+  FileText,
+  Mail
 } from 'lucide-react';
 import { JobPosting, VisaSponsorshipType } from '@/lib/types';
+import { getMatchedKitForJob } from '@/lib/job-matching';
 import DirectApplyModal from '@/components/DirectApplyModal';
 
 interface JobCardProps {
@@ -147,6 +150,14 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
     return `${days}d ago`;
   };
 
+  const matchedKit = getMatchedKitForJob(job);
+  const verifiedDate = new Date(job.lastVerifiedAt || job.postedDate).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+  const sourceLabel = job.sourceName || 'Official Portal';
+
   const shareUrl = `https://www.uscareersolutions.online/jobs`;
   const shareText = `Verified U.S. Opportunity: ${job.title} at ${job.company} (${job.salaryMin ? `$${job.salaryMin.toLocaleString()}/yr` : 'Competitive USD'}) — Apply on US Career Solutions:`;
 
@@ -267,6 +278,16 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
           )}
         </div>
 
+        {/* Trust & Freshness Line */}
+        <div className="mt-2.5 flex items-center gap-2 text-[11px] text-slate-500 flex-wrap">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#0284C7]">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Verified {verifiedDate}
+          </span>
+          <span className="text-slate-300">·</span>
+          <span>Source: <strong className="text-slate-700">{sourceLabel}</strong></span>
+        </div>
+
         {/* Short description */}
         <p className="mt-3 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
           {job.description}
@@ -330,34 +351,53 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
         </div>
       </div>
 
-      {/* Action footer */}
+      {/* Action footer: Matched CV/Letter + Direct Official Apply */}
       <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
-        <Link
-          href={`/tools/ats-scanner?jobTitle=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}&desc=${encodeURIComponent(job.description)}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl transition-colors whitespace-nowrap"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-          Tailor Resume
-        </Link>
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <Link
+            href={`/resume-templates/${matchedKit.resumeSlug}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F172A] bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+            title="Open matching A4 Resume Template"
+          >
+            <FileText className="w-3 h-3 text-[#2563EB]" />
+            {matchedKit.resumeLabel}
+          </Link>
+          <Link
+            href={`/cover-letters/${matchedKit.coverLetterSlug}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F172A] bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+            title="Open matching Cover Letter"
+          >
+            <Mail className="w-3 h-3 text-[#0284C7]" />
+            {matchedKit.coverLetterLabel}
+          </Link>
+          <Link
+            href={`/tools/ats-scanner?jobTitle=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}&desc=${encodeURIComponent(job.description)}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#0F172A] px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+            title="Scan your resume against this job"
+          >
+            <Sparkles className="w-3 h-3 text-[#F59E0B]" />
+            ATS
+          </Link>
+        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 ml-auto">
+          <Link
+            href="/services"
+            className="text-[11px] font-semibold text-slate-500 hover:text-[#2563EB] transition-colors whitespace-nowrap"
+          >
+            1-on-1 Help
+          </Link>
+
           <a
             href={job.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 rounded-xl transition-colors"
-            title="External Job Source"
-          >
-            <ExternalLink className="w-4 h-4" />
-          </a>
-
-          <Link
-            href={`/apply/choose-plan?jobId=${encodeURIComponent(job.id)}&title=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}`}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] px-4 py-2 rounded-xl shadow-xs transition-all whitespace-nowrap"
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Direct Apply</span>
-          </Link>
+            <span>Direct Official Apply</span>
+            <ExternalLink className="w-3 h-3 opacity-85" />
+          </a>
         </div>
       </div>
     </div>

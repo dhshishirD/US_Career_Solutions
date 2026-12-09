@@ -121,15 +121,15 @@ function JobsContent() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0284C7] uppercase tracking-wider mb-1">
             <Briefcase className="w-3.5 h-3.5" />
-            Verified Everyday Database
+            Verified Dated Opportunities · Direct Official Apply
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Explore Daily USA Job Opportunities
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight">
+            Explore Daily USA &amp; Remote USD Job Opportunities
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Filter by legal visa sponsorship status, Cap-Exempt institutions, and US remote contracts.
+          <p className="text-sm text-slate-600 mt-1">
+            Every role is dated, source-verified, auto-expired after 30 days, and paired with a matching A4 CV &amp; Cover Letter.
           </p>
         </div>
 
@@ -137,13 +137,41 @@ function JobsContent() {
         <div className="flex items-center gap-3">
           <button
             onClick={handleManualSync}
-            className="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-slate-700 hover:text-blue-600 shadow-sm transition-all"
+            className="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] shadow-xs transition-all"
             title="Fetch latest job postings from live feeds"
           >
-            <RotateCw className="w-3.5 h-3.5 text-blue-600" />
+            <RotateCw className="w-3.5 h-3.5 text-[#2563EB]" />
             Sync Fresh Jobs
           </button>
         </div>
+      </div>
+
+      {/* Quick Track Switcher */}
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        {[
+          { label: 'All Verified Roles', value: 'all' },
+          { label: 'Remote USD (W-8BEN)', value: 'US Remote (Contractor/W-8BEN)' },
+          { label: 'Cap-Exempt H-1B', value: 'Cap-Exempt H-1B' },
+          { label: 'Schedule A Nurse (EB-3)', value: 'Schedule A EB-3 Nurse' },
+          { label: 'OPT / STEM OPT', value: 'OPT/CPT Friendly' },
+          { label: 'H-2A / H-2B Seasonal', value: 'H-2B Seasonal Visa' },
+        ].map((tab) => {
+          const active = selectedSponsorship === tab.value;
+          return (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => setSelectedSponsorship(tab.value)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                active
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white shadow-xs'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:border-[#0284C7]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {syncMessage && (
