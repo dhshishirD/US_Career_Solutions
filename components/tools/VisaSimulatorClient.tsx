@@ -126,20 +126,22 @@ export default function VisaSimulatorPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-800 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3">
-          <ShieldCheck className="w-4 h-4 text-blue-600" />
-          AI Immigration Pathway Wizard (2026 USCIS Rules)
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
+            USCIS Immigration Pathway Simulator (2026)
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            US Work Visa &amp; Green Card Eligibility Simulator
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+            Compare your fit across 6 US work visa and permanent residency pathways—including Cap-Exempt H-1B, Schedule A Nurse EB-3, O-1A, and EB-2 National Interest Waiver (NIW).
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          US Visa & Green Card Eligibility Simulator
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Discover your statistical eligibility across 6 official US immigration pathways. Find out if you can <strong>bypass the H-1B annual lottery</strong> via Cap-Exempt institutions, direct Schedule A Nurse Green Cards, or self-petitioned EB-2 NIW.
-        </p>
       </div>
 
       {/* Progress Stepper */}
@@ -157,7 +159,7 @@ export default function VisaSimulatorPage() {
               {step === 5 && 'Step 5: Your Personalized US Pathway Report'}
             </span>
           </div>
-          <span className="text-xs text-slate-400 font-semibold">
+          <span className="text-xs text-slate-600 font-semibold">
             {step < 5 ? `Step ${step} of 4` : 'Analysis Complete'}
           </span>
         </div>
@@ -168,7 +170,7 @@ export default function VisaSimulatorPage() {
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               Where were you born / what is your country of citizenship?
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               US Green Card priority dates are governed by country of chargeability (birthplace), which impacts EB-2 and EB-3 waiting times.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -190,7 +192,7 @@ export default function VisaSimulatorPage() {
                   }`}
                 >
                   <p className="text-xs font-bold text-slate-900">{c.label}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">{c.sub}</p>
+                  <p className="text-[11px] text-slate-600 mt-1">{c.sub}</p>
                 </button>
               ))}
             </div>
@@ -230,7 +232,7 @@ export default function VisaSimulatorPage() {
                   }`}
                 >
                   <p className="text-xs font-bold text-slate-900">{d.label}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">{d.sub}</p>
+                  <p className="text-[11px] text-slate-600 mt-1">{d.sub}</p>
                 </button>
               ))}
             </div>
@@ -332,7 +334,7 @@ export default function VisaSimulatorPage() {
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               Select all special credentials or achievements that apply to you:
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               These factors trigger high eligibility for O-1 extraordinary ability visas and self-petitioned EB-2 NIW Green Cards.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -362,7 +364,7 @@ export default function VisaSimulatorPage() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900">{ach.label}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{ach.desc}</p>
+                      <p className="text-[11px] text-slate-600 mt-0.5">{ach.desc}</p>
                     </div>
                   </button>
                 );
@@ -421,7 +423,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     Cap-Exempt H-1B (Universities & Hospitals)
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     Higher education institutions, teaching hospitals, and affiliated non-profit research labs file H-1B petitions anytime with 100% approval rates.
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -448,7 +450,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     Schedule A Nurse Direct EB-3
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     US hospitals sponsor international NCLEX-passed nurses directly for permanent residency, skipping the PERM labor certification step under current rules (DOL has proposed eliminating Schedule A; not final, so confirm before relying on it).
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -475,7 +477,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     EB-2 National Interest Waiver (NIW)
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     Self-petition for a Green Card without needing an employer sponsor if your work in STEM/AI/Healthcare has substantial intrinsic merit to the US.
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -502,7 +504,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     Global Remote USD Contractor (W-8BEN)
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     Earn \$3,000 to \$12,000/mo working directly for US tech companies, AI labs, and agencies from your home country with zero visa requirements.
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -529,7 +531,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     O-1A Extraordinary Ability Visa
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     For individuals with demonstrated record of extraordinary achievement in science, education, business, or athletics. Unlimited renewals.
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -556,7 +558,7 @@ export default function VisaSimulatorPage() {
                   <h3 className="font-extrabold text-slate-900 text-sm mb-1">
                     Standard Commercial H-1B Lottery
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     65,000 standard cap + 20,000 US Master\'s exemption. Requires commercial employer sponsorship registered each March.
                   </p>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-3">
@@ -653,13 +655,49 @@ export default function VisaSimulatorPage() {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>
-            USCIS regulations, Form I-140 filing criteria, and visa bulletin priority dates are updated periodically by the US Department of State.
-          </p>
-          <Link href="/guides" className="text-blue-600 font-bold hover:underline shrink-0">
-            Read Complete Visa Blueprints &rarr;
-          </Link>
+        <div className="pt-4 border-t border-slate-100 space-y-3 text-xs text-slate-700">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p>
+              Official references:{' '}
+              <a href="https://www.uscis.gov/working-in-the-united-states" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">
+                USCIS Working in the United States (uscis.gov)
+              </a>{' '}
+              &amp;{' '}
+              <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">
+                DOS Monthly Visa Bulletin (state.gov)
+              </a>.
+            </p>
+            <Link href="/guides" className="text-[#1D4ED8] font-bold hover:underline shrink-0">
+              Read Complete Visa Blueprints &rarr;
+            </Link>
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'Can I bypass the H-1B lottery if I work for a US university or teaching hospital?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Yes. Under INA § 214(g)(5), accredited universities, affiliated nonprofits, and nonprofit research organizations are H-1B cap-exempt and can sponsor year-round without the lottery.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'What is the difference between EB-2 NIW and O-1A?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'EB-2 NIW is an immigrant (Green Card) self-petition that waives PERM labor certification for endeavors of national importance, while O-1A is a temporary work visa requiring an employer/agent sponsor and extraordinary ability evidence.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
         </div>
       </div>
 

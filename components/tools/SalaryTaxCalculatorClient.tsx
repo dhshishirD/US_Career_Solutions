@@ -129,28 +129,30 @@ export default function SalaryTaxCalculatorPage() {
   }, [calcMode, annualSalary, selectedState, filingStatus, remoteCountry, hourlyRate, weeklyHours]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3">
-          <DollarSign className="w-4 h-4 text-emerald-600" />
-          Official 2026 US Payroll & Tax Intelligence
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <DollarSign className="w-3.5 h-3.5 text-blue-300" />
+            2026 US Payroll, FICA &amp; W-8BEN Tax Planning
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            US Salary &amp; Take-Home Pay Tax Calculator (All 50 States)
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+            Estimate your net take-home pay across all 50 US states after 2026 federal brackets, FICA (Social Security &amp; Medicare), F-1 STEM OPT FICA exemptions, and W-8BEN remote contractor rules.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          US Take-Home Salary & Remote W-8BEN Tax Calculator
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Accurately calculate your actual in-pocket cash earnings across US states, F-1 STEM OPT FICA exemptions, and Global Remote W-8BEN bilateral tax treaties.
-        </p>
       </div>
 
       {/* Mode Switcher Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {[
-          { id: 'w2', label: '🇺🇸 US Resident / H-1B / EB-3 (W-2)', desc: 'Standard State & Federal Net Pay' },
-          { id: 'f1-opt', label: '🎓 F-1 Student / STEM OPT (FICA Exempt)', desc: 'Saves 7.65% Social Security/Medicare Tax' },
-          { id: 'remote-w8ben', label: '🌐 Global Remote USD Contractor (W-8BEN)', desc: 'Direct USD Wire via Form W-8BEN' },
+          { id: 'w2', label: 'US Resident / H-1B / EB-3 (W-2)', desc: 'Standard State & Federal Net Pay' },
+          { id: 'f1-opt', label: 'F-1 Student / STEM OPT (FICA Exempt)', desc: 'Saves 7.65% Social Security/Medicare Tax' },
+          { id: 'remote-w8ben', label: 'Global Remote USD Contractor (W-8BEN)', desc: 'Direct USD Wire via Form W-8BEN' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -191,7 +193,7 @@ export default function SalaryTaxCalculatorPage() {
                   onChange={(e) => setHourlyRate(Number(e.target.value))}
                   className="w-full accent-blue-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-600 mt-1">
                   <span>$15/hr (Entry Remote)</span>
                   <span>$50/hr (Mid Senior)</span>
                   <span>$150/hr (Staff/Architect)</span>
@@ -245,7 +247,7 @@ export default function SalaryTaxCalculatorPage() {
                   onChange={(e) => setAnnualSalary(Number(e.target.value))}
                   className="w-full accent-blue-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+                <div className="flex justify-between text-[10px] text-slate-600 mt-1">
                   <span>$40k (Entry)</span>
                   <span>$120k (Prevailing L2)</span>
                   <span>$250k+ (Staff Lead)</span>
@@ -345,7 +347,7 @@ export default function SalaryTaxCalculatorPage() {
               <span className="text-3xl sm:text-5xl font-black text-emerald-700">
                 ${Math.round(calculations.netMonthly).toLocaleString()}
               </span>
-              <span className="text-xs sm:text-sm text-slate-500 font-semibold">/ month net cash</span>
+              <span className="text-xs sm:text-sm text-slate-600 font-semibold">/ month net cash</span>
             </div>
 
             <p className="text-xs text-slate-600 mt-1">
@@ -354,11 +356,11 @@ export default function SalaryTaxCalculatorPage() {
 
             <div className="mt-6 pt-6 border-t border-slate-200 grid grid-cols-2 gap-4 text-xs">
               <div>
-                <span className="text-slate-500">Gross Monthly:</span>
+                <span className="text-slate-600">Gross Monthly:</span>
                 <p className="font-bold text-slate-900 text-sm">${Math.round(calculations.grossMonthly).toLocaleString()}</p>
               </div>
               <div>
-                <span className="text-slate-500">Effective Tax Rate:</span>
+                <span className="text-slate-600">Effective Tax Rate:</span>
                 <p className="font-bold text-amber-700 text-sm">{calculations.effectiveTaxRate.toFixed(1)}%</p>
               </div>
             </div>
@@ -517,14 +519,49 @@ export default function SalaryTaxCalculatorPage() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-slate-100 text-xs text-slate-500 leading-relaxed space-y-2">
+        <div className="pt-6 border-t border-slate-100 text-xs text-slate-600 leading-relaxed space-y-2">
           <h3 className="text-sm font-bold text-slate-900">Tax year 2026 assumptions and sources</h3>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Federal brackets and standard deduction: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">IRS tax inflation adjustments for 2026 (Rev. Proc. 2025-32)</a></li>
-            <li>Social Security wage base of $184,500 and the 6.2% rate: <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">SSA contribution and benefit base</a>. Medicare is 1.45% on all wages.</li>
+            <li>Federal brackets and standard deduction: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">IRS tax inflation adjustments for 2026 (Rev. Proc. 2025-32)</a></li>
+            <li>Social Security wage base of $184,500 and the 6.2% rate: <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">SSA contribution and benefit base</a>. Medicare is 1.45% on all wages.</li>
             <li>Not modeled: the 0.9% Additional Medicare Tax on high earners, pre-tax deductions, tax credits, and separate local taxes (the New York option uses one blended estimated rate).</li>
           </ul>
           <p>This calculator gives an estimate for planning and is not tax advice. Last reviewed against 2026 figures in November 2026.</p>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'What is the take-home pay on a $100,000 US salary in 2026?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'For a single filer in a no-income-tax state like Texas, the 2026 standard deduction ($16,100) leaves $83,900 taxable income: roughly $13,170 federal tax and $7,650 FICA, yielding about $79,180/year (~$6,600/month) before 401(k) or health insurance.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'Does the F-1 OPT FICA tax exemption apply to all international students?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Under IRC Section 3121(b)(19), F-1 students are generally exempt from Social Security (6.2%) and Medicare (1.45%) taxes while they are nonresident aliens for tax purposes—typically their first 5 calendar years in the US.',
+                    },
+                  },
+                  {
+                    '@type': 'Question',
+                    name: 'How does Form W-8BEN work for remote independent contractors?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Form W-8BEN certifies foreign non-resident status to US clients. When services are performed 100% outside the US, compensation is generally foreign-source income with 0% US tax withholding.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
         </div>
       </div>
 

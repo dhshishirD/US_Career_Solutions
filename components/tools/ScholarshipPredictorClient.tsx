@@ -134,45 +134,45 @@ Best regards,
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <head>
-        <title>USA Scholarship Predictor 2026 [100% Full-Ride & Assistantship Calculator] | US Career Solutions</title>
-        <meta name="description" content="Calculate your odds of winning a 100% full-ride tuition waiver and Graduate Assistantship (GRA/GTA) stipend ($2,500/mo) at top US universities for Fall 2026." />
-      </head>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-1.5 bg-purple-50 border border-purple-200 text-purple-800 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3">
-          <GraduationCap className="w-4 h-4 text-purple-600" />
-          Zero-Tuition USA Academic Intelligence
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <GraduationCap className="w-3.5 h-3.5 text-blue-300" />
+            US Graduate Funding &amp; Assistantship Readiness
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            USA Graduate Scholarship &amp; Assistantship Funding Predictor
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+            Benchmark your GPA, GRE, and research background for US MS/PhD Graduate Research (GRA) and Teaching Assistantships (GTA), and generate tailored professor outreach emails.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          USA University Funding Predictor & Professor Pitch AI
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Predict your statistical probability for a <strong>100% Full Tuition Waiver + $2,500/mo GRA/GTA salary</strong>, and generate academic cold outreach emails that get replies from US professors.
-        </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center justify-center gap-3 mb-8">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <button
+          type="button"
           onClick={() => setActiveTab('calculator')}
           className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
             activeTab === 'calculator'
-              ? 'bg-white text-slate-900 shadow-md ring-2 ring-purple-600/20'
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+              ? 'bg-[#0F172A] text-white shadow-xs'
+              : 'bg-white text-slate-700 border border-slate-200 hover:border-[#1D4ED8]'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-purple-600" />
-          100% Tuition Waiver Probability Predictor
+          <Sparkles className="w-4 h-4" />
+          Assistantship Competitiveness Predictor
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('pitch-gen')}
           className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
             activeTab === 'pitch-gen'
-              ? 'bg-white text-slate-900 shadow-md ring-2 ring-purple-600/20'
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+              ? 'bg-[#0F172A] text-white shadow-xs'
+              : 'bg-white text-slate-700 border border-slate-200 hover:border-[#1D4ED8]'
           }`}
         >
           <Send className="w-4 h-4 text-purple-600" />
@@ -191,7 +191,7 @@ Best regards,
                   {wizardStep === 2 && 'Step 2: Academic & Research Profile'}
                   {wizardStep === 3 && 'Step 3: Your US Funding & University Matches'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Estimate GRA/GTA assistantship probability and matched US universities.
                 </p>
               </div>
@@ -276,7 +276,7 @@ Best regards,
                     onChange={(e) => setGpa(Number(e.target.value))}
                     className="w-full accent-slate-900 cursor-pointer"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <div className="flex justify-between text-[11px] text-slate-600 mt-1">
                     <span>2.50 (Minimum)</span>
                     <span>3.40 (Competitive)</span>
                     <span>4.00 (Top Honors)</span>
@@ -506,7 +506,7 @@ Best regards,
 
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-2 font-mono text-slate-800">
                   <p className="font-bold text-purple-900">
-                    <span className="text-slate-500 font-sans">Subject: </span>{pitch.subject}
+                    <span className="text-slate-600 font-sans">Subject: </span>{pitch.subject}
                   </p>
                   <pre className="whitespace-pre-wrap font-sans text-xs text-slate-700 leading-relaxed">
                     {pitch.body}
@@ -559,16 +559,27 @@ Best regards,
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-semibold">
-          <a href="/scholarships/fee-waiver-directory" className="text-[#2563EB] hover:underline">
+        <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold">
+          <a href="/scholarships/fee-waiver-directory" className="text-[#1D4ED8] hover:underline">
             US Fee Waiver Directory (20 Schools) →
           </a>
-          <a href="/cover-letters/gra-gta-professor-application-letter" className="text-[#2563EB] hover:underline">
+          <a href="/tools/compare-universities" className="text-[#1D4ED8] hover:underline">
+            Compare US Universities Side by Side →
+          </a>
+          <a href="/cover-letters/gra-gta-professor-application-letter" className="text-[#1D4ED8] hover:underline">
             GRA/GTA Professor Inquiry Letter (.docx) →
           </a>
-          <a href="/resume-templates/graduate-research-assistant-cv" className="text-[#2563EB] hover:underline">
+          <a href="/resume-templates/graduate-research-assistant-cv" className="text-[#1D4ED8] hover:underline">
             GRA/GTA Academic CV (.docx) →
           </a>
+        </div>
+
+        <div className="pt-4 border-t border-slate-200 text-xs text-slate-700 space-y-1.5">
+          <strong className="text-slate-900 block">Official Federal &amp; Institutional References:</strong>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><a href="https://studyinthestates.dhs.gov/students/work/working-in-the-united-states" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline">US DHS Study in the States: F-1 On-Campus Employment &amp; Assistantships (dhs.gov)</a></li>
+            <li><a href="https://nces.ed.gov/collegenavigator/" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline">NCES College Navigator: Official US Tuition &amp; Financial Aid Data (ed.gov)</a></li>
+          </ul>
         </div>
 
         <script

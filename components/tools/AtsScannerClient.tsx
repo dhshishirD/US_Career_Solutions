@@ -300,18 +300,20 @@ function ATSScannerContent() {
         <SearchParamsSync onChange={applySearchParams} />
       </Suspense>
       
-      {/* Header with High-Volume SEO Keywords ($4 - $18 CPC) */}
-      <div className="max-w-3xl mb-8">
-        <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-          Free ATS Friendly Resume Builder & Score Checker
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-blue-300" />
+            Workday, Greenhouse &amp; Lever ATS Compatibility
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Free ATS Resume Scanner &amp; Keyword Matcher
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+            Scan your resume against any US job description to spot missing role keywords, formatting risks, and quantifiable impact gaps—then export a clean, parser-safe `.docx` file.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Free ATS Resume Builder & Checker
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Create, check, and download 100% free ATS friendly resume templates that pass Workday, Greenhouse, and Lever scanners. Check if your resume is ATS friendly in seconds, inject missing keywords, and export parser-safe .docx files instantly.
-        </p>
       </div>
 
       {/* Preset Quick-Buttons */}
@@ -345,7 +347,7 @@ function ATSScannerContent() {
                 <Target className="w-4 h-4 text-blue-600" />
                 1. Target Job Description (ATS Keyword Source)
               </label>
-              <span className="text-xs text-slate-400">Paste requirements</span>
+              <span className="text-xs text-slate-600">Paste requirements</span>
             </div>
             
             <input
@@ -400,7 +402,7 @@ function ATSScannerContent() {
                     <p className="text-xs sm:text-sm font-bold text-slate-800 mb-1">
                       Upload your Resume (.docx, .doc, .pdf, or .txt)
                     </p>
-                    <p className="text-xs text-slate-500 mb-4">
+                    <p className="text-xs text-slate-600 mb-4">
                       Direct server-side extraction parses your CV with 100% text fidelity
                     </p>
                     <label className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all">
@@ -420,7 +422,7 @@ function ATSScannerContent() {
                         <FileCheck2 className="w-5 h-5 text-blue-600" />
                         <div>
                           <p className="text-xs font-bold text-slate-900 truncate max-w-[200px] sm:max-w-xs">{attachedFileName}</p>
-                          <p className="text-[11px] text-slate-500">{attachedFileSize}</p>
+                          <p className="text-[11px] text-slate-600">{attachedFileSize}</p>
                         </div>
                       </div>
                       <button
@@ -432,7 +434,7 @@ function ATSScannerContent() {
                       </button>
                     </div>
 
-                    <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                    <p className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-2">
                       Extracted Resume Text (Editable):
                     </p>
                     <textarea
@@ -472,7 +474,7 @@ function ATSScannerContent() {
 
         {/* Action Button Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <div className="flex items-center gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-3 text-xs text-slate-600">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               100% Private & Client Encrypted
@@ -530,7 +532,7 @@ function ATSScannerContent() {
                   </div>
                   <div className="text-left">
                     <p className="text-xs font-bold text-slate-200">Overall Match</p>
-                    <p className="text-[11px] text-slate-400">Workday / Greenhouse</p>
+                    <p className="text-[11px] text-slate-600">Workday / Greenhouse</p>
                   </div>
                 </div>
 
@@ -573,7 +575,7 @@ function ATSScannerContent() {
                 <Target className="w-4 h-4 text-rose-600" />
                 Missing Critical Keywords (Required by ATS Parsers)
               </h3>
-              <p className="text-xs text-slate-500 mb-4">
+              <p className="text-xs text-slate-600 mb-4">
                 These keywords appear prominently in the job description but were missing or weak in your CV:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -599,7 +601,7 @@ function ATSScannerContent() {
                     <Sparkles className="w-4 h-4 text-blue-600" />
                     High-Impact Bullet Point Makeovers (Google XYZ Formula)
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Transformed from passive duty descriptions into high-scoring quantified achievements:
                   </p>
                 </div>
@@ -639,7 +641,7 @@ function ATSScannerContent() {
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5 text-slate-500" />
+                            <Copy className="w-3.5 h-3.5 text-slate-600" />
                             Copy Bullet
                           </>
                         )}
@@ -700,16 +702,28 @@ function ATSScannerContent() {
             </p>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
-          <span className="text-slate-600">Need a clean, ATS-parseable A4 resume or plain-text export?</span>
-          <div className="flex flex-wrap gap-3">
-            <a href="/resume-templates" className="text-[#2563EB] hover:underline">
-              43 A4 US Resume Templates (.docx / .txt / .tex) →
-            </a>
-            <a href="/cover-letters" className="text-[#2563EB] hover:underline">
-              10 Matching Cover Letters →
-            </a>
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+            <span className="text-slate-700">Need a clean, ATS-parseable A4 resume or plain-text export?</span>
+            <div className="flex flex-wrap gap-3">
+              <a href="/resume-templates" className="text-[#1D4ED8] hover:underline">
+                43 A4 US Resume Templates (.docx / .txt / .tex) →
+              </a>
+              <a href="/cover-letters" className="text-[#1D4ED8] hover:underline">
+                10 Matching Cover Letters →
+              </a>
+            </div>
           </div>
+          <p className="text-xs text-slate-600 pt-2 border-t border-slate-200">
+            Official US occupational taxonomy reference:{' '}
+            <a href="https://www.onetonline.org/" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline font-medium">
+              O*NET OnLine (US Department of Labor, onetonline.org)
+            </a>{' '}
+            &amp;{' '}
+            <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline font-medium">
+              BLS Occupational Outlook Handbook (bls.gov)
+            </a>.
+          </p>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

@@ -327,7 +327,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
       <div className="max-w-7xl mx-auto">
         
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto pb-2">
+        <nav className="flex items-center gap-2 text-xs text-slate-600 mb-8 overflow-x-auto pb-2">
           <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link href="/tools" className="hover:text-slate-900 transition-colors">Tools</Link>
@@ -335,18 +335,20 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
           <span className="text-blue-600 font-semibold">EB-1A & O-1A Extraordinary Ability Scorer</span>
         </nav>
 
-        {/* Hero Header */}
-        <div className="text-center max-w-4xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 text-xs font-semibold uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            8 CFR § 204.5(h)(3) & § 214.2(o) Regulatory Diagnostic
+        {/* Branded Executive Navy Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-sm border border-slate-800">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              8 CFR § 204.5(h)(3) &amp; § 214.2(o) Regulatory Diagnostic
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3 leading-tight">
+              EB-1A &amp; O-1A Extraordinary Ability Visa Eligibility Evaluator
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Evaluate your profile against the 8–10 USCIS extraordinary ability regulatory criteria, audit Kazarian two-step merits risk, and generate a structured evidence checklist.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 mb-6">
-            EB-1A & O-1A <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400">Extraordinary Ability Scorer</span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-500 leading-relaxed max-w-3xl mx-auto">
-            Evaluate your profile against the 10 statutory criteria under federal immigration regulations. Audit your Kazarian two-step merits risk, identify RFE vulnerabilities, and generate a 1-click legal action filing memo.
-          </p>
         </div>
 
         {/* Navigation Tabs */}
@@ -356,7 +358,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'wizard'
                 ? 'border-amber-500 text-amber-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                : 'border-transparent text-slate-600 hover:text-slate-800'
             }`}
           >
             <Award className="w-4 h-4" />
@@ -367,7 +369,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'kazarian'
                 ? 'border-amber-500 text-amber-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                : 'border-transparent text-slate-600 hover:text-slate-800'
             }`}
           >
             <Scale className="w-4 h-4" />
@@ -378,7 +380,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'memo'
                 ? 'border-amber-500 text-amber-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                : 'border-transparent text-slate-600 hover:text-slate-800'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -389,7 +391,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
             className={`pb-4 px-3 sm:px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'regulations'
                 ? 'border-amber-500 text-amber-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                : 'border-transparent text-slate-600 hover:text-slate-800'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -407,7 +409,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
               {/* Profile Config Bar */}
               <div className="bg-white border border-slate-200 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Target Visa Classification
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -416,7 +418,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                       className={`p-3 rounded-2xl border text-sm font-bold transition-all ${
                         visaType === 'eb1a'
                           ? 'bg-amber-500/20 border-amber-500/50 text-amber-700'
-                          : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:text-slate-800'
+                          : 'bg-slate-100/40 border-slate-200 text-slate-600 hover:text-slate-800'
                       }`}
                     >
                       EB-1A (Green Card)
@@ -426,7 +428,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                       className={`p-3 rounded-2xl border text-sm font-bold transition-all ${
                         visaType === 'o1a'
                           ? 'bg-amber-500/20 border-amber-500/50 text-amber-700'
-                          : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:text-slate-800'
+                          : 'bg-slate-100/40 border-slate-200 text-slate-600 hover:text-slate-800'
                       }`}
                     >
                       O-1A (Work Visa)
@@ -435,7 +437,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Field / Critical Domain
                   </label>
                   <select
@@ -471,7 +473,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     onChange={(e) => setCitations(parseInt(e.target.value))}
                     className="w-full accent-amber-500 bg-slate-100 rounded-lg h-2"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">High citations corroborate Criterion #5 (Original Contribution).</p>
+                  <p className="text-[11px] text-slate-600 mt-1">High citations corroborate Criterion #5 (Original Contribution).</p>
                 </div>
 
                 <div>
@@ -488,7 +490,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     onChange={(e) => setIndependentLetters(parseInt(e.target.value))}
                     className="w-full accent-amber-500 bg-slate-100 rounded-lg h-2"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">Disinterested experts who have never worked with you.</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Disinterested experts who have never worked with you.</p>
                 </div>
               </div>
 
@@ -499,7 +501,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     <Layers className="w-5 h-5 text-amber-700" />
                     The 10 Regulatory Evidentiary Criteria (8 CFR § 204.5(h)(3))
                   </h2>
-                  <span className="text-xs font-mono text-slate-500">
+                  <span className="text-xs font-mono text-slate-600">
                     Claimed: <strong className="text-amber-700">{totalClaimedProngs}/10</strong> (Min 3 required)
                   </span>
                 </div>
@@ -525,7 +527,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-amber-700 border border-slate-200">
                               Criterion #{criterion.number}
                             </span>
-                            <span className="text-[11px] font-mono text-slate-500">
+                            <span className="text-[11px] font-mono text-slate-600">
                               {criterion.cfrCitation}
                             </span>
                           </div>
@@ -541,7 +543,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'strong' 
                                 ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-slate-600 hover:text-slate-800'
                             }`}
                           >
                             Strong
@@ -551,7 +553,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'moderate' 
                                 ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/20' 
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-slate-600 hover:text-slate-800'
                             }`}
                           >
                             Moderate
@@ -561,7 +563,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'weak' 
                                 ? 'bg-amber-500 text-slate-900 shadow-lg shadow-amber-500/20' 
-                                : 'text-slate-500 hover:text-slate-800'
+                                : 'text-slate-600 hover:text-slate-800'
                             }`}
                           >
                             Weak
@@ -571,7 +573,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
                               currentStatus === 'none' 
                                 ? 'bg-slate-100 text-slate-600' 
-                                : 'text-slate-500 hover:text-slate-600'
+                                : 'text-slate-600 hover:text-slate-600'
                             }`}
                           >
                             None
@@ -579,7 +581,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                         </div>
                       </div>
 
-                      <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                      <p className="text-xs text-slate-600 leading-relaxed mb-4">
                         {criterion.description}
                       </p>
 
@@ -588,7 +590,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                           Qualifying Evidence Examples:
                         </div>
-                        <ul className="text-xs text-slate-500 space-y-1 list-disc pl-5">
+                        <ul className="text-xs text-slate-600 space-y-1 list-disc pl-5">
                           {criterion.evidenceExamples.map((ex, idx) => (
                             <li key={idx}>{ex}</li>
                           ))}
@@ -608,7 +610,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 {/* Score Header */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                       Statutory Readiness Score
                     </span>
                     <span className={`text-xs font-bold px-3 py-1 rounded-full border ${tierColor}`}>
@@ -617,7 +619,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   </div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-5xl font-black text-slate-900">{finalScore}</span>
-                    <span className="text-slate-500 font-bold text-xl">/ 100</span>
+                    <span className="text-slate-600 font-bold text-xl">/ 100</span>
                   </div>
                 </div>
 
@@ -634,7 +636,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 {/* Kazarian Step Breakdown */}
                 <div className="space-y-3 border-t border-slate-200 pt-6">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Step 1 Threshold (3 Prongs):</span>
+                    <span className="text-slate-600">Step 1 Threshold (3 Prongs):</span>
                     <span className="font-bold text-slate-900">
                       {totalClaimedProngs >= 3 ? (
                         <span className="text-emerald-700 flex items-center gap-1">
@@ -649,22 +651,22 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Strong Prongs (Definite):</span>
+                    <span className="text-slate-600">Strong Prongs (Definite):</span>
                     <span className="font-bold text-emerald-700">{strongCount}</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Moderate Prongs (Needs Evidence):</span>
+                    <span className="text-slate-600">Moderate Prongs (Needs Evidence):</span>
                     <span className="font-bold text-blue-600">{moderateCount}</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Independent Expert Letters:</span>
+                    <span className="text-slate-600">Independent Expert Letters:</span>
                     <span className="font-bold text-amber-700">{independentLetters} Letters</span>
                   </div>
 
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Citation Multiplier:</span>
+                    <span className="text-slate-600">Citation Multiplier:</span>
                     <span className="font-bold text-amber-700">{citations}+</span>
                   </div>
                 </div>
@@ -679,7 +681,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                 </button>
 
                 {/* E-E-A-T Disclaimer */}
-                <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                <p className="text-[11px] text-slate-600 text-center leading-relaxed">
                   Adjudicated under official USCIS Policy Manual Chapter 6 (Extraordinary Ability) & 9th Cir. Kazarian precedents.
                 </p>
 
@@ -701,7 +703,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   <h2 className="text-2xl font-bold text-slate-900">
                     The Kazarian Two-Part Adjudication Standard
                   </h2>
-                  <p className="text-xs text-slate-500 font-mono">
+                  <p className="text-xs text-slate-600 font-mono">
                     Kazarian v. USCIS, 596 F.3d 1115 (9th Cir. 2010) & USCIS Policy Manual Vol 6, Part F
                   </p>
                 </div>
@@ -720,7 +722,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     <h3 className="text-base font-bold text-slate-900">
                       Objective Evidentiary Threshold
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       The officer determines by a preponderance of the evidence whether the petition includes documentation satisfying <strong>at least 3 of the 10 regulatory criteria</strong> under 8 CFR § 204.5(h)(3). At this stage, the officer cannot impose extra-statutory requirements.
                     </p>
                   </div>
@@ -732,7 +734,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     <h3 className="text-base font-bold text-slate-900">
                       Totality of the Circumstances
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       Even if 3 criteria are technically met, the officer conducts a qualitative review of all evidence to decide if you have sustained <strong>national or international acclaim</strong> and rank among <strong>the small percentage at the very top</strong> of your field.
                     </p>
                   </div>
@@ -746,7 +748,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   <p className="text-xs text-slate-600 leading-relaxed">
                     Most denials and RFEs happen at Step 2 when petitioners present bare-minimum evidence (e.g., 3 minor peer reviews, 1 small paper, and a standard job title). To win at Step 2:
                   </p>
-                  <ul className="text-xs text-slate-500 space-y-1.5 list-disc pl-5">
+                  <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-5">
                     <li>Provide 4–6 independent recommendation letters explaining the tangible commercial or scientific impact of your work in plain English.</li>
                     <li>Highlight citations from unaffiliated global researchers who applied your code, algorithm, or methodology in their own high-impact projects.</li>
                     <li>Prove commercial traction using enterprise customer logos, contract values, and venture funding rounds.</li>
@@ -767,7 +769,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                     <FileText className="w-6 h-6 text-amber-700" />
                     Statutory Filing Action Memorandum
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Exportable petition strategy document formatted for immigration attorneys and USCIS Form I-140 / I-129 packets.
                   </p>
                 </div>
@@ -801,7 +803,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   <h3 className="text-base font-bold text-amber-700">
                     INA § 203(b)(1)(A) — Extraordinary Ability Definition
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed font-mono">
+                  <p className="text-xs text-slate-600 leading-relaxed font-mono">
                     "Visas shall first be made available... to qualified immigrants who have extraordinary ability in the sciences, arts, education, business, or athletics which has been demonstrated by sustained national or international acclaim and whose achievements have been recognized in the field through extensive documentation."
                   </p>
                 </div>
@@ -810,7 +812,7 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
                   <h3 className="text-base font-bold text-blue-600">
                     8 CFR § 214.2(o)(3)(iii) — O-1A Nonimmigrant Standard
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Unlike EB-1A (which requires green card level sustained acclaim), O-1A classification requires proving that the beneficiary has "a level of expertise indicating that the person is one of the small percentage who have arisen to the very top of the field of endeavor." Venture-backed founders and senior AI engineers frequently qualify for O-1A as a fast-track springboard before filing EB-1A.
                   </p>
                 </div>
@@ -819,15 +821,24 @@ Generated via US Career Solutions Statutory Intelligence Engine (www.uscareersol
           </div>
         )}
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
-          <span className="text-slate-600">Documenting citations, patents, and judging evidence?</span>
-          <div className="flex flex-wrap gap-3">
-            <a href="/resume-templates/eb2-niw-eb1a-petition-cv" className="text-[#2563EB] hover:underline">
-              EB-1A / O-1 Petition CV (.docx) →
-            </a>
-            <a href="/cover-letters/eb2-niw-proposed-endeavor-recommendation-letter" className="text-[#2563EB] hover:underline">
-              Expert Support Letter Template →
-            </a>
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+            <span className="text-slate-700">Documenting citations, patents, and judging evidence?</span>
+            <div className="flex flex-wrap gap-3">
+              <a href="/resume-templates/eb2-niw-eb1a-petition-cv" className="text-[#1D4ED8] hover:underline">
+                EB-1A / O-1 Petition CV (.docx) →
+              </a>
+              <a href="/cover-letters/eb2-niw-proposed-endeavor-recommendation-letter" className="text-[#1D4ED8] hover:underline">
+                Expert Support Letter Template →
+              </a>
+            </div>
+          </div>
+          <div className="pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
+            <strong className="text-slate-900 block">Official USCIS Regulatory Sources:</strong>
+            <ul className="list-disc pl-5 space-y-1">
+              <li><a href="https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-2" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline">USCIS Policy Manual: Extraordinary Ability (EB-1A) Adjudication (uscis.gov)</a></li>
+              <li><a href="https://www.uscis.gov/policy-manual/volume-2-part-m-chapter-4" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] underline">USCIS Policy Manual: O-1A Beneficiaries of Extraordinary Ability (uscis.gov)</a></li>
+            </ul>
           </div>
           <script
             type="application/ld+json"
