@@ -135,9 +135,6 @@ Registered Nurse (NCLEX-RN Licensed)`;
             </div>
           </div>
         </div>
-            Fast-track your US Registered Nurse career without predatory agency lock-ins. Compare state Board of Nursing (BON) endorsement rules, CGFNS CES requirements, and apply directly to top academic hospital networks sponsoring EB-3 Green Cards.
-          </p>
-        </div>
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-4xl mx-auto shadow-xs">
