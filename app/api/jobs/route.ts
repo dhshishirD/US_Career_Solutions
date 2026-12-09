@@ -72,10 +72,16 @@ export async function GET(request: NextRequest) {
     }
 
     if (sponsorship && sponsorship !== 'all') {
-      if (sponsorship === 'U.S. Citizen / GC (Direct Hire)' || sponsorship.toLowerCase().includes('citizen')) {
-        // All US jobs and domestic positions are 100% eligible for US Citizens & Green Card holders without sponsorship
+      if (sponsorship === 'H2_SEASONAL') {
+        if (
+          job.visaSponsorship !== 'H-2A Agricultural Visa' &&
+          job.visaSponsorship !== 'H-2B Seasonal Visa'
+        ) {
+          return false;
+        }
+      } else if (sponsorship === 'U.S. Citizen / GC (Direct Hire)' || sponsorship.toLowerCase().includes('citizen')) {
         if (job.visaSponsorship === 'US Remote (Contractor/W-8BEN)') {
-          // Still permit, but give priority to domestic or all
+          return false;
         }
       } else if (job.visaSponsorship !== sponsorship) {
         return false;
@@ -90,8 +96,10 @@ export async function GET(request: NextRequest) {
       return false;
     }
 
-    if (minSalary > 0 && job.salaryMin && job.salaryMin < minSalary) {
-      return false;
+    if (minSalary > 0) {
+      if (!job.salaryMin) return false;
+      const annualized = job.salaryPeriod === 'hour' ? job.salaryMin * 2080 : job.salaryMin;
+      if (annualized < minSalary) return false;
     }
 
     return true;

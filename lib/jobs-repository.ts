@@ -65,7 +65,9 @@ export function normalizeStaticJob(job: JobPosting): JobPosting {
 }
 
 export async function getActiveJobs(limit = 150): Promise<JobPosting[]> {
-  const staticNormalized = getJobsList().map(normalizeStaticJob);
+  const staticNormalized = getJobsList()
+    .map(normalizeStaticJob)
+    .sort((a, b) => new Date(b.postedDate).getTime() - new Date(a.postedDate).getTime());
 
   try {
     const supabase = getIngestSupabase();

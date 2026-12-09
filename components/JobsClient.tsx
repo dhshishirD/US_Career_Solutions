@@ -118,60 +118,82 @@ function JobsContent() {
         <SearchParamsSync onChange={applySearchParams} />
       </Suspense>
       
-      {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0284C7] uppercase tracking-wider mb-1">
-            <Briefcase className="w-3.5 h-3.5" />
-            Verified Dated Opportunities · Direct Official Apply
+      {/* Executive Jobs Hero */}
+      <div className="rounded-3xl bg-gradient-to-br from-[#0A1128] via-[#0F172A] to-[#1E3A8A] text-white p-7 sm:p-10 shadow-lg space-y-6">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div className="space-y-2 max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FCD34D] uppercase tracking-wider">
+              <Briefcase className="w-3.5 h-3.5 text-[#F59E0B]" />
+              Verified Dated Opportunities · Direct Official Apply
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              Explore Daily USA &amp; Remote USD Job Opportunities
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Every role is dated, source-verified, auto-expired after 30 days, and paired with a matching A4 CV &amp; Cover Letter.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight">
-            Explore Daily USA &amp; Remote USD Job Opportunities
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Every role is dated, source-verified, auto-expired after 30 days, and paired with a matching A4 CV &amp; Cover Letter.
-          </p>
-        </div>
 
-        {/* Sync Button */}
-        <div className="flex items-center gap-3">
           <button
             onClick={handleManualSync}
-            className="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] shadow-xs transition-all"
+            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all shrink-0 self-start"
             title="Fetch latest job postings from live feeds"
           >
-            <RotateCw className="w-3.5 h-3.5 text-[#2563EB]" />
+            <RotateCw className="w-3.5 h-3.5 text-[#38BDF8]" />
             Sync Fresh Jobs
           </button>
         </div>
-      </div>
 
-      {/* Quick Track Switcher */}
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        {[
-          { label: 'All Verified Roles', value: 'all' },
-          { label: 'Remote USD (W-8BEN)', value: 'US Remote (Contractor/W-8BEN)' },
-          { label: 'Cap-Exempt H-1B', value: 'Cap-Exempt H-1B' },
-          { label: 'Schedule A Nurse (EB-3)', value: 'Schedule A EB-3 Nurse' },
-          { label: 'OPT / STEM OPT', value: 'OPT/CPT Friendly' },
-          { label: 'H-2A / H-2B Seasonal', value: 'H-2B Seasonal Visa' },
-        ].map((tab) => {
-          const active = selectedSponsorship === tab.value;
-          return (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setSelectedSponsorship(tab.value)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
-                active
-                  ? 'bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:border-[#0284C7]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+        {/* Inline Hero Search */}
+        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2.5">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search role, company, skill, or US state (e.g. React, RN, Texas, W-8BEN)..."
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-[#0F172A] text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-sm transition-all whitespace-nowrap"
+          >
+            Search Verified Jobs
+          </button>
+        </form>
+
+        {/* Quick Track Switcher */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {[
+            { label: 'All Verified Roles', value: 'all' },
+            { label: 'Remote USD (W-8BEN)', value: 'US Remote (Contractor/W-8BEN)' },
+            { label: 'Cap-Exempt H-1B', value: 'Cap-Exempt H-1B' },
+            { label: 'Schedule A Nurse (EB-3)', value: 'Schedule A EB-3 Nurse' },
+            { label: 'OPT / STEM OPT', value: 'OPT/CPT Friendly' },
+            { label: 'H-2A / H-2B Seasonal', value: 'H2_SEASONAL' },
+          ].map((tab) => {
+            const active = selectedSponsorship === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => {
+                  setSelectedSponsorship(tab.value);
+                  setSelectedCategory('all');
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                  active
+                    ? 'bg-white text-[#0F172A] shadow-xs'
+                    : 'bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {syncMessage && (
@@ -287,17 +309,20 @@ function JobsContent() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               >
                 <option value="all">All Job Categories</option>
-                <option value="Customer Support & Helpdesk">Customer Support & Helpdesk (Entry Level)</option>
-                <option value="Data, AI Training & Annotation">Data, AI Training & Annotation (Remote)</option>
-                <option value="Virtual Assistant & Admin">Virtual Assistant & Admin</option>
-                <option value="Healthcare & Nursing">Healthcare & Nursing (Sponsorship)</option>
-                <option value="Software & Tech">Software & Tech</option>
-                <option value="Business & Finance">Business & Finance</option>
+                <option value="Software & Tech">Software &amp; Tech</option>
+                <option value="Data, AI Training & Annotation">Data, AI Training &amp; Annotation</option>
+                <option value="Customer Support & Helpdesk">Customer Support &amp; Helpdesk</option>
+                <option value="Virtual Assistant & Admin">Virtual Assistant &amp; Admin</option>
+                <option value="Healthcare & Nursing">Healthcare &amp; Nursing (Schedule A)</option>
                 <option value="Engineering">Engineering</option>
-                <option value="Marketing & Sales">Marketing & Sales</option>
+                <option value="Business & Finance">Business &amp; Finance</option>
+                <option value="Marketing & Sales">Marketing &amp; Sales</option>
+                <option value="Agricultural & Farming">Agricultural &amp; Farming (H-2A)</option>
+                <option value="Hospitality, Resorts & Seasonal">Hospitality &amp; Seasonal (H-2B)</option>
+                <option value="Operations & Other">Operations &amp; Other</option>
               </select>
             </div>
 
@@ -345,61 +370,11 @@ function JobsContent() {
 
         {/* Jobs Results Column */}
         <div className="lg:col-span-3 space-y-4">
-          
-          {/* Search Input Bar */}
-          <form onSubmit={handleSearchSubmit} className="flex gap-2">
-            <div className="relative flex-grow">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search job title, company, farm, resort, or visa type..."
-                className="w-full text-sm bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              className="px-5 py-2.5 text-sm font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-700 shadow-sm transition-all"
-            >
-              Search
-            </button>
-          </form>
-
-          {/* High-Volume Popular Quick Filters */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-            <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] shrink-0 mr-1">Popular:</span>
-            {[
-              { label: 'US Citizen / GC Direct Hire', sponsor: 'U.S. Citizen / GC (Direct Hire)', cat: 'all' },
-              { label: 'H-2A Farm & Harvest', sponsor: 'H-2A Agricultural Visa', cat: 'Agricultural & Farming' },
-              { label: 'H-2B Resort & Seasonal', sponsor: 'H-2B Seasonal Visa', cat: 'Hospitality, Resorts & Seasonal' },
-              { label: 'Nurse EB-3 Green Card', sponsor: 'Schedule A EB-3 Nurse', cat: 'all' },
-              { label: 'Cap-Exempt H-1B', sponsor: 'Cap-Exempt H-1B', cat: 'all' },
-              { label: 'Global USD (W-8BEN)', sponsor: 'US Remote (Contractor/W-8BEN)', cat: 'all' },
-            ].map(p => (
-              <button
-                key={p.label}
-                type="button"
-                onClick={() => {
-                  setSelectedSponsorship(p.sponsor);
-                  if (p.cat !== 'all') setSelectedCategory(p.cat);
-                }}
-                className={`shrink-0 px-3 py-1.5 rounded-lg border font-semibold transition-all ${
-                  selectedSponsorship === p.sponsor
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:text-blue-600'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
           {/* Statutory Worker Anti-Scam Notice */}
-          <div className="p-3 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-3.5 bg-slate-50 border-l-2 border-l-[#0284C7] rounded-r-xl text-xs text-slate-700 flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold">Verified Statutory Worker Protections (DOL 20 CFR § 655.135):</span> Employers & recruiters are strictly prohibited by US federal law from charging recruitment, placement, or visa processing fees to H-2A agricultural and H-2B seasonal workers. Certified H-2A jobs guarantee inspected free housing and state Adverse Effect Wage Rates (AEWR).
+              <span className="font-bold text-[#0F172A]">Verified Worker Protections (DOL 20 CFR § 655.135):</span> Employers &amp; recruiters are prohibited by US federal law from charging recruitment, placement, or visa processing fees to H-2A and H-2B workers.
             </div>
           </div>
 
