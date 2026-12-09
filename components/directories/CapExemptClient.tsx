@@ -29,6 +29,7 @@ export default function CapExemptDirectoryPage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedState, setSelectedState] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(12);
   const [copiedPitch, setCopiedPitch] = useState<boolean>(false);
 
   // Filter Logic
@@ -217,7 +218,7 @@ Sincerely,
 
       {/* Employer Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filtered.map(emp => (
+        {filtered.slice(0, visibleCount).map(emp => (
           <div
             key={emp.id}
             className="usc-card-hover bg-white rounded-2xl border border-slate-200 border-t-2 border-t-[#2563EB] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
@@ -284,6 +285,18 @@ Sincerely,
           </div>
         ))}
       </div>
+
+      {filtered.length > visibleCount && (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 12)}
+            className="px-6 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] text-xs font-bold shadow-2xs transition-all"
+          >
+            See 12 More Institutions ({filtered.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
 
       {filtered.length === 0 && (
         <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">

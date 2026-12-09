@@ -40,6 +40,7 @@ function JobsContent() {
   const [remoteOnly, setRemoteOnly] = useState<boolean>(false);
   const [minSalary, setMinSalary] = useState<number>(0);
   const [jobs, setJobs] = useState<JobPosting[]>(INITIAL_JOBS);
+  const [visibleCount, setVisibleCount] = useState(12);
   const [isLoading, setIsLoading] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
@@ -65,6 +66,7 @@ function JobsContent() {
       if (res.ok) {
         const data = await res.json();
         setJobs(data.jobs || []);
+        setVisibleCount(12);
       }
     } catch (err) {
       console.error('Error fetching jobs:', err);
@@ -407,9 +409,20 @@ function JobsContent() {
             </div>
           ) : jobs.length > 0 ? (
             <div className="space-y-4">
-              {jobs.map(job => (
+              {jobs.slice(0, visibleCount).map(job => (
                 <JobCard key={job.id} job={job} />
               ))}
+              {jobs.length > visibleCount && (
+                <div className="pt-2 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 12)}
+                    className="px-6 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] text-xs font-bold shadow-2xs transition-all"
+                  >
+                    See 12 More Opportunities ({jobs.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">

@@ -35,6 +35,7 @@ export default function FeeWaiverDirectoryPage() {
   const [selectedGre, setSelectedGre] = useState('all');
   const [selectedWaiverType, setSelectedWaiverType] = useState('all');
   const [selectedDiscipline, setSelectedDiscipline] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(8);
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [emailApplicantName, setEmailApplicantName] = useState('');
   const [emailProfName, setEmailProfName] = useState('');
@@ -343,8 +344,8 @@ Sincerely,
         </div>
 
         {/* Directory Grid */}
-        <div className="space-y-6 mb-12">
-          {filteredUniversities.map((uni) => (
+        <div className="space-y-6 mb-8">
+          {filteredUniversities.slice(0, visibleCount).map((uni) => (
             <div
               key={uni.id}
               className="bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 sm:p-7 transition-all duration-200 shadow-xs hover:shadow-md"
@@ -455,6 +456,18 @@ Sincerely,
             </div>
           ))}
         </div>
+
+        {filteredUniversities.length > visibleCount && (
+          <div className="mb-12 text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 8)}
+              className="px-6 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] text-xs font-bold shadow-2xs transition-all"
+            >
+              See 8 More Universities ({filteredUniversities.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
 
         {/* CONTENT GAP SOLVER 1: The Professor Cold-Email Formula */}
         <section className="bg-white border border-emerald-500/30 rounded-3xl p-8 sm:p-10 mb-12 shadow-2xl">

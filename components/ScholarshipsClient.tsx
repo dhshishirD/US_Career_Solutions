@@ -41,6 +41,7 @@ export default function ScholarshipsClient() {
   // Suspense boundary. When the page itself called it, Next.js skipped server rendering and crawlers
   // received only a "Loading" fallback. Now the full content is in the initial HTML.
   const [selectedDegree, setSelectedDegree] = useState<string>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(10);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [scholarships] = useState<USAScholarship[]>(USA_SCHOLARSHIPS);
   const [activeShareId, setActiveShareId] = useState<string | null>(null);
@@ -338,8 +339,8 @@ export default function ScholarshipsClient() {
       </div>
 
       {/* Scholarships Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-        {filtered.map((item) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        {filtered.slice(0, visibleCount).map((item) => (
           <div
             key={item.id}
             className="usc-card-hover bg-white rounded-2xl border border-slate-200 border-t-2 border-t-[#2563EB] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative"
@@ -470,6 +471,18 @@ export default function ScholarshipsClient() {
           </div>
         ))}
       </div>
+
+      {filtered.length > visibleCount && (
+        <div className="mb-14 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 10)}
+            className="px-6 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#2563EB] text-xs font-bold shadow-2xs transition-all"
+          >
+            See 10 More Scholarships ({filtered.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
 
       {/* No Results Empty State */}
       {filtered.length === 0 && (
