@@ -28,11 +28,18 @@ export const metadata: Metadata = {
     canonical: 'https://www.uscareersolutions.online/resume-templates',
   },
   openGraph: {
-    title: '26 Free US Resume Templates & US CV Format Samples (.docx & PDF)',
+    title: '43 Free US Resume Templates & A4 / 2-Page Senior CV Formats (.docx & PDF)',
     description:
-      'Preview distinct US Letter resume styles (ATS, Creative 2-Column, Photo, Executive, Academic Serif) and download editable .docx or PDF free.',
+      'Preview 43 distinct US resume styles (ATS, Creative 2-Column, Photo, Executive, Academic Serif) and download editable .docx or PDF free.',
     url: 'https://www.uscareersolutions.online/resume-templates',
+    siteName: 'US Career Solutions',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '43 Free US Resume Templates & US CV Formats (.docx & PDF)',
+    description:
+      'Download 43 free US resume & academic CV templates across ATS, Executive, Academic, Nursing & Skilled Trades.',
   },
 };
 

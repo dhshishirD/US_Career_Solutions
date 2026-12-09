@@ -46,7 +46,13 @@ export async function generateMetadata({
       title: cl.seoTitle,
       description: cl.seoDescription,
       url,
+      siteName: 'US Career Solutions',
       type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: cl.seoTitle,
+      description: cl.seoDescription,
     },
   };
 }

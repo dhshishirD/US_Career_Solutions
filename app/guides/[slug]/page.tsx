@@ -44,7 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: guide.excerpt,
       type: 'article',
       url: `https://www.uscareersolutions.online/guides/${guide.slug}`,
+      siteName: 'US Career Solutions',
       publishedTime: guide.publishedDate
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.title,
+      description: guide.excerpt,
     },
     alternates: {
       canonical: `https://www.uscareersolutions.online/guides/${guide.slug}`,

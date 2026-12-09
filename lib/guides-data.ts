@@ -183,8 +183,8 @@ export const MASTER_GUIDES: GuideArticle[] = [
       <h2 id="visascreen-requirements">3. VisaScreen Certificate & CGFNS Credentialing</h2>
       <p>Before an immigrant visa or Green Card can be issued, Section 343 of the Illegal Immigration Reform and Immigrant Responsibility Act requires all foreign healthcare professionals to possess a valid <strong>VisaScreen Certificate</strong>.</p>
       
-      <div style="margin: 20px 0; padding: 20px; background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #38bdf8; border-radius: 8px;">
-        <h4 style="margin-top: 0; color: #0369a1; font-weight: 700;">📋 English Proficiency Minimums</h4>
+      <div style="margin: 20px 0; padding: 20px; background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #1d4ed8; border-radius: 8px;">
+        <h4 style="margin-top: 0; color: #0f172a; font-weight: 700;">English Proficiency Minimums (HRSA / CGFNS)</h4>
         <ul style="margin-bottom: 0;">
           <li><strong>IELTS Academic:</strong> Overall 6.5 with a minimum of 7.0 in Speaking.</li>
           <li><strong>OET (Occupational English Test):</strong> Minimum grade of B in all 4 sub-tests.</li>
@@ -192,14 +192,24 @@ export const MASTER_GUIDES: GuideArticle[] = [
         </ul>
       </div>
 
-      <h2 id="salary-and-benefits">4. Prevailing Wage Standards & Compensation</h2>
-      <p>Federal law prohibits sponsoring employers from paying international nurses less than the locally determined Prevailing Wage. Depending on the U.S. metropolitan area and specialty (ICU, ER, Telemetry, Med-Surg), annual salaries range from <strong>$72,000 to over $115,000</strong> plus relocation assistance, shift differentials, and comprehensive health insurance.</p>
+      <h2 id="hospital-sponsorship">4. Hospital Direct Hire vs. Staffing Agency Models</h2>
+      <p>International Registered Nurses generally pursue sponsorship either directly through a US hospital network or through a third-party nurse staffing agency. Direct-hire hospital employment typically offers standard staff RN pay, health/retirement benefits, and no multi-year agency buyout clauses, whereas staffing agencies often require 24- to 36-month placement commitments. Always review contract terms carefully and verify any job offer before sharing documents.</p>
+
+      <h2 id="salary-and-benefits">5. Prevailing Wage Standards &amp; Compensation</h2>
+      <p>Federal law prohibits sponsoring employers from paying international nurses less than the locally determined Prevailing Wage (DOL Form ETA-9141). Depending on the U.S. metropolitan area, state, and clinical specialty (ICU, ER, Telemetry, Med-Surg), RN wages vary substantially—confirm regional benchmarks on the <a href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm" target="_blank" rel="noopener noreferrer">BLS Occupational Outlook Handbook</a> and browse our <a href="/jobs/nursing-schedule-a-directory">Schedule A Nurse Direct-Hire Directory</a>.</p>
+
+      <h3>Official Regulatory Sources</h3>
+      <ul>
+        <li><a href="https://www.uscis.gov/policy-manual/volume-6-part-e-chapter-7" target="_blank" rel="noopener noreferrer">USCIS Policy Manual: Schedule A Designation (Group I)</a></li>
+        <li><a href="https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent" target="_blank" rel="noopener noreferrer">US DOL Permanent Labor Certification &amp; 20 CFR § 656.5</a></li>
+        <li><a href="https://www.cgfns.org/services/certification/visascreen-visa-credentials-assessment/" target="_blank" rel="noopener noreferrer">CGFNS VisaScreen® Credentials Assessment</a></li>
+      </ul>
     `,
     relatedTool: {
-      name: 'Visa Sponsor Radar',
-      description: 'Search verified healthcare systems and hospital networks actively filing Schedule A Green Cards.',
-      link: '/tools/visa-checker',
-      buttonText: 'Explore Hospital Sponsors'
+      name: 'Schedule A Nursing Directory',
+      description: 'Explore 50-state RN license endorsement rules and direct-hire Schedule A hospital sponsors.',
+      link: '/jobs/nursing-schedule-a-directory',
+      buttonText: 'Open Schedule A Nurse Directory'
     }
   },
   {
@@ -545,7 +555,7 @@ export const MASTER_GUIDES: GuideArticle[] = [
     tableOfContents: [
       { id: 'what-is-cap-exempt', title: '1. What Qualifies an Employer as Cap-Exempt?' },
       { id: 'the-4-categories', title: '2. The 4 Categories of Non-Lottery Sponsors' },
-      { id: 'top-employers-breakdown', title: '3. Top 50 Cap-Exempt Sponsoring Institutions' },
+      { id: 'top-employers-breakdown', title: '3. Representative Cap-Exempt Sponsoring Institutions' },
       { id: 'concurrent-h1b-hack', title: '4. The Concurrent H-1B Strategy (Work for For-Profit Too)' },
       { id: 'how-to-land-sponsor', title: '5. How to Target and Land Cap-Exempt Jobs' }
     ],
@@ -631,16 +641,23 @@ export const MASTER_GUIDES: GuideArticle[] = [
 
       <h2 id="how-to-land-sponsor">5. How to Target and Land Cap-Exempt Jobs</h2>
       <ul>
-        <li><strong>Search HigherEdJobs & Chronicle of Higher Education:</strong> Over 80% of university IT, engineering, data analytics, and administrative roles are posted on specialized academic career boards.</li>
-        <li><strong>Target Research Staff & Engineering Titles:</strong> Universities employ thousands of non-faculty professionals as <em>Software Engineers</em>, <em>Cloud Architects</em>, <em>Database Administrators</em>, and <em>Financial Analysts</em>.</li>
-        <li><strong>Leverage the US Career Solutions Visa Radar:</strong> Filter our real-time database specifically for Cap-Exempt organizations to view active DOL filings and prevailing wages.</li>
+        <li><strong>Search HigherEdJobs &amp; Chronicle of Higher Education:</strong> Many university IT, engineering, data analytics, and research staff roles are posted on specialized academic career boards rather than general tech sites.</li>
+        <li><strong>Target Research Staff &amp; Engineering Titles:</strong> Universities employ non-faculty professionals as <em>Software Engineers</em>, <em>Cloud Architects</em>, <em>Database Administrators</em>, and <em>Research Analysts</em> eligible for Cap-Exempt H-1B sponsorship.</li>
+        <li><strong>Browse Our 52-Institution Directory:</strong> Filter accredited universities, teaching hospitals, and national labs in our <a href="/jobs/cap-exempt-directory">H-1B Cap-Exempt Employers Directory</a>.</li>
+      </ul>
+
+      <h3>Official Regulatory Sources</h3>
+      <ul>
+        <li><a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process" target="_blank" rel="noopener noreferrer">USCIS H-1B Cap &amp; Electronic Registration Rules (uscis.gov)</a></li>
+        <li><a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer">8 CFR § 214.2(h)(8) — H-1B Numerical Limitations &amp; Exemptions</a></li>
+        <li><a href="https://www.uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer">USCIS Premium Processing (Form I-907)</a></li>
       </ul>
     `,
     relatedTool: {
-      name: 'Visa Sponsor Radar',
-      description: 'Filter a curated list of Cap-Exempt Universities, Hospitals, and Research Non-Profits.',
-      link: '/tools/visa-checker',
-      buttonText: 'Search Cap-Exempt Sponsors'
+      name: 'Cap-Exempt H-1B Directory',
+      description: 'Browse 52 curated Cap-Exempt Universities, Teaching Hospitals, and Research Non-Profits.',
+      link: '/jobs/cap-exempt-directory',
+      buttonText: 'Open Cap-Exempt Directory'
     }
   },
   {
@@ -1052,9 +1069,9 @@ export const MASTER_GUIDES: GuideArticle[] = [
   },
   {
     slug: 'how-to-open-us-bank-account-receive-usd-remotely',
-    title: 'How to Open a US Dollar Bank Account & Receive USD Remotely [2026 Guide] | Wise, Payoneer & Mercury',
-    subtitle: 'The step-by-step financial infrastructure blueprint for international remote contractors, freelancers, and students to receive, hold, and withdraw USD with zero cross-border hassle.',
-    excerpt: 'Working remotely for US clients? Learn how to open a verified US Dollar account with local ACH routing numbers from abroad using Wise, Payoneer, and Mercury with 0% US tax withholding.',
+    title: 'How to Open a US Dollar Bank Account & Receive USD Remotely (2026 Guide)',
+    subtitle: 'How international remote contractors and freelancers receive USD via local ACH routing details using cross-border fintech accounts.',
+    excerpt: 'Working remotely for US clients? Learn how cross-border USD receiving accounts work with ACH routing numbers and IRS Form W-8BEN. Contains affiliate links.',
     category: 'Remote USD Careers',
     readTime: '10 min read',
     publishedDate: '2026-09-08T00:00:00.000Z',
@@ -1130,14 +1147,24 @@ export const MASTER_GUIDES: GuideArticle[] = [
       <h2 id="w8ben-tax-integration">4. Pairing Your Bank with Form W-8BEN for 0% US Withholding</h2>
       <p>Before issuing your first payment, your client will request an electronic <strong>Form W-8BEN</strong>. By certifying your non-U.S. tax status and indicating your foreign address, the client deposits <strong>100% of your gross USD earnings</strong> into your Wise/Payoneer account with zero federal withholding.</p>
 
-      <h2 id="local-withdrawal">5. Fast Withdrawal to Local Bank Accounts & Mobile Wallets</h2>
-      <p>Once USD funds arrive in your digital balance, you can transfer money to your local commercial bank in your local currency within seconds. Most transfers are completed instantly or within 1 business day at transparent mid-market exchange rates.</p>
+      <h2 id="local-withdrawal">5. Fast Withdrawal to Local Bank Accounts &amp; Mobile Wallets</h2>
+      <p>Once USD funds arrive in your digital balance, you can transfer money to your local commercial bank in your local currency. Transfer speeds, exchange rates, and fees vary by provider and country—always confirm current pricing on the provider&apos;s fee schedule before opening an account.</p>
+
+      <div style="margin: 20px 0; padding: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;">
+        <strong>Affiliate &amp; Tax Disclosure:</strong> Some provider links in this guide (such as Wise) are affiliate links, meaning US Career Solutions may earn a commission at no extra cost to you. Form W-8BEN certifies foreign non-resident status; 0% US tax withholding generally applies only when services are performed 100% outside the United States or covered by an applicable IRS tax treaty. This guide is informational and not tax or financial advice.
+      </div>
+
+      <h3>Official Tax &amp; Compliance Sources</h3>
+      <ul>
+        <li><a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener noreferrer">IRS: About Form W-8BEN (irs.gov)</a></li>
+        <li><a href="https://www.irs.gov/individuals/international-taxpayers/tax-treaties" target="_blank" rel="noopener noreferrer">IRS: United States Income Tax Treaties (irs.gov)</a></li>
+      </ul>
     `,
     relatedTool: {
-      name: 'US Take-Home Pay & Tax Calculator',
-      description: 'Calculate your exact net USD take-home pay under remote Form W-8BEN contractor treaties.',
-      link: '/tools/salary-tax-calculator',
-      buttonText: 'Calculate Remote Earnings'
+      name: 'Form W-8BEN Validator',
+      description: 'Validate your Form W-8BEN details and check IRS tax treaty withholding rates by country.',
+      link: '/tools/w8ben-validator',
+      buttonText: 'Open W-8BEN Validator'
     }
   }
   ,

@@ -59,7 +59,13 @@ export async function generateMetadata({
       title: tpl.seoTitle,
       description: tpl.seoDescription,
       url: `https://www.uscareersolutions.online/resume-templates/${tpl.slug}`,
+      siteName: 'US Career Solutions',
       type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: tpl.seoTitle,
+      description: tpl.seoDescription,
     },
   };
 }
