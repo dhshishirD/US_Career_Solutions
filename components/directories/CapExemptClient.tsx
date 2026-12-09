@@ -134,24 +134,24 @@ Sincerely,
       <div className="mb-8 p-6 bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
           <div className="space-y-1.5">
-            <div className="text-amber-700 font-bold flex items-center gap-1.5">
-              <span>🏛️</span> Zero Lottery Risk
+            <div className="text-slate-900 font-bold flex items-center gap-1.5">
+              <Building2 className="w-4 h-4 text-[#1D4ED8]" /> Zero Lottery Risk
             </div>
             <p className="text-slate-600 text-xs leading-relaxed">
               Cap-exempt petitions can be filed on any business day of the year. There is no March lottery registration or randomized computer selection.
             </p>
           </div>
           <div className="space-y-1.5">
-            <div className="text-blue-700 font-bold flex items-center gap-1.5">
-              <span>⚡</span> 15-Business-Day Premium Processing
+            <div className="text-slate-900 font-bold flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-[#1D4ED8]" /> 15-Business-Day Premium Processing
             </div>
             <p className="text-slate-600 text-xs leading-relaxed">
               Employers can pay for premium processing (Form I-907), which commits USCIS to act on most H-1B petitions within 15 business days. This can help onboard candidates whose F-1 OPT is about to expire.
             </p>
           </div>
           <div className="space-y-1.5">
-            <div className="text-emerald-700 font-bold flex items-center gap-1.5">
-              <span>🔄</span> Concurrent H-1B Work Rights
+            <div className="text-slate-900 font-bold flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700" /> Concurrent H-1B Work Rights
             </div>
             <p className="text-slate-600 text-xs leading-relaxed">
               Under 8 CFR § 214.2(h)(2)(i)(G), holding a cap-exempt H-1B allows you to work part-time for a private cap-subject company simultaneously.
@@ -179,7 +179,7 @@ Sincerely,
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2">
           
           {/* Quick State Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+          <div className="flex items-center flex-wrap gap-1.5 text-xs">
             <span className="text-slate-600 font-bold uppercase tracking-wider text-[10px] shrink-0 mr-1">States:</span>
             {[
               { label: 'All States', code: 'all' },

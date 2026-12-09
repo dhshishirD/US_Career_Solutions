@@ -80,7 +80,7 @@ export default function ScamCheckerClient() {
         };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       {/* Branded Executive Hero */}
       <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-800">
         <div className="inline-flex items-center gap-1.5 bg-rose-500/15 border border-rose-400/30 text-rose-200 px-3 py-1 rounded-full text-xs font-semibold mb-3">

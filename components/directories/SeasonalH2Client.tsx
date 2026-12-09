@@ -133,7 +133,7 @@ ${name}`;
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto shadow-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-4xl mx-auto shadow-xs">
           {[
             { id: 'calendar', label: 'State Harvest & Seasonality Calendar', icon: Calendar },
             { id: 'employers', label: 'Certified Employer Directory', icon: Building2 },

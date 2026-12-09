@@ -80,7 +80,7 @@ export default function VisaCheckerPage() {
       </div>
 
       {/* Search Box */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-4xl mb-8">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs w-full mb-8">
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-grow">
             <Search className="w-5 h-5 text-slate-600 absolute left-4 top-3.5" />
@@ -94,13 +94,13 @@ export default function VisaCheckerPage() {
                   setHasSearched(false);
                 }
               }}
-              placeholder="Search any US employer (e.g. Microsoft, Stanford, Mayo Clinic, Amazon, Automattic)..."
-              className="w-full text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              placeholder="Search company or domain (e.g. Microsoft, Mayo Clinic, Amazon)..."
+              className="w-full text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-3 text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md transition-all whitespace-nowrap"
+            className="px-6 py-3 text-sm font-bold bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-xl shadow-xs transition-all whitespace-nowrap"
           >
             Lookup Sponsor
           </button>
@@ -110,35 +110,40 @@ export default function VisaCheckerPage() {
         <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 flex-wrap text-xs">
           <span className="font-semibold text-slate-600 mr-1">Filter Directory:</span>
           <button
+            type="button"
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${activeTab === 'all' ? 'bg-white text-slate-900' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+            className={`px-3.5 py-1.5 rounded-lg font-semibold border transition-colors ${activeTab === 'all' ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8]'}`}
           >
             All Verified ({TOP_SPONSOR_COMPANIES.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('cap-exempt')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1 ${activeTab === 'cap-exempt' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}`}
+            className={`px-3.5 py-1.5 rounded-lg font-semibold border transition-colors flex items-center gap-1.5 ${activeTab === 'cap-exempt' ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8]'}`}
           >
             <GraduationCap className="w-3.5 h-3.5" />
             Cap-Exempt (No Lottery)
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('healthcare')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1 ${activeTab === 'healthcare' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-800 hover:bg-rose-100'}`}
+            className={`px-3.5 py-1.5 rounded-lg font-semibold border transition-colors flex items-center gap-1.5 ${activeTab === 'healthcare' ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8]'}`}
           >
             <HeartPulse className="w-3.5 h-3.5" />
             Healthcare / Schedule A
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('tech')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1 ${activeTab === 'tech' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-800 hover:bg-blue-100'}`}
+            className={`px-3.5 py-1.5 rounded-lg font-semibold border transition-colors flex items-center gap-1.5 ${activeTab === 'tech' ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8]'}`}
           >
             <Cpu className="w-3.5 h-3.5" />
-            Big Tech & Scaleups
+            Big Tech &amp; Scaleups
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('remote')}
-            className={`px-3 py-1.5 rounded-lg font-medium transition-colors flex items-center gap-1 ${activeTab === 'remote' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
+            className={`px-3.5 py-1.5 rounded-lg font-semibold border transition-colors flex items-center gap-1.5 ${activeTab === 'remote' ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8]'}`}
           >
             <Globe2 className="w-3.5 h-3.5" />
             Global Remote (W-8BEN)

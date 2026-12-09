@@ -140,7 +140,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto shadow-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-4xl mx-auto shadow-xs">
           {[
             { id: 'states', label: '50-State BON Endorsement Matrix', icon: MapPin },
             { id: 'hospitals', label: 'Direct-Hire Hospital Directory', icon: Building2 },
