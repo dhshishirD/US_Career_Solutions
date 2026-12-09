@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { getActiveJobs, getJobBySlug } from '@/lib/jobs-repository';
 import { getMatchedKitForJob } from '@/lib/job-matching';
+import OrgLogo from '@/components/OrgLogo';
 
 export const revalidate = 1800;
 
@@ -31,16 +32,22 @@ export async function generateMetadata({
   if (!job) return {};
 
   const title = `${job.title} at ${job.company} (${job.visaSponsorship})`;
-  const description = `${job.title} at ${job.company} (${job.location}). ${job.visaSponsorship}. Verified ${new Date(
+  const description = `Apply for ${job.title} at ${job.company} in ${job.location}. ${job.visaSponsorship} eligibility, verified ${new Date(
     job.lastVerifiedAt || job.postedDate
   ).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} from ${
     job.sourceName || 'Official Portal'
-  }.`;
+  }. Includes ATS keywords & matched CV.`;
   const url = `https://www.uscareersolutions.online/jobs/${job.slug}`;
 
   return {
     title,
     description,
+    keywords: [
+      `${job.title.toLowerCase()}`,
+      `${job.company.toLowerCase()} careers`,
+      `${job.visaSponsorship.toLowerCase()}`,
+      ...(job.skills || []).slice(0, 5).map((s) => s.toLowerCase()),
+    ],
     alternates: { canonical: url },
     openGraph: {
       title,
@@ -78,6 +85,32 @@ export default async function JobDetailPage({
     year: 'numeric',
   });
 
+  const visaGuidance =
+    job.visaSponsorship === 'US Remote (Contractor/W-8BEN)'
+      ? `No US work visa is required when working 100% outside the United States. Prepare IRS Form W-8BEN (0% US tax withholding) and set up USD payouts via Wise Business or Deel.`
+      : job.visaSponsorship === 'Cap-Exempt H-1B'
+        ? `${job.company} qualifies as a Cap-Exempt H-1B employer—petitions can be filed year-round without entering the March H-1B lottery.`
+        : job.visaSponsorship === 'Schedule A EB-3 Nurse'
+          ? `Registered Nurses under Schedule A Group I bypass the 18–24 month PERM labor certification. Have your NCLEX-RN pass, English score, and CGFNS VisaScreen ready.`
+          : job.visaSponsorship === 'H-2A Agricultural Visa' || job.visaSponsorship === 'H-2B Seasonal Visa'
+            ? `Under US DOL rules (20 CFR § 655.135), ${job.company} and its recruiters cannot charge you placement or visa fees. Confirm exact season dates and AEWR wage rates on the official portal.`
+            : `Highlight your US work eligibility (${job.visaSponsorship}) clearly in your cover letter and tailor your resume to ${job.company}'s exact requirements.`;
+
+  const jobFaqs = [
+    {
+      q: `How do I apply for ${job.title} at ${job.company}?`,
+      a: `Use the official employer link above (${job.sourceName || 'Direct Portal'}). Before submitting, tailor your ${matchedKit.resumeLabel} with key skills (${(job.skills || []).slice(0, 4).join(', ') || 'from the role description'}) and attach a concise ${matchedKit.coverLetterLabel}.`,
+    },
+    {
+      q: `What visa or work authorization applies to this ${job.company} role?`,
+      a: visaGuidance,
+    },
+    {
+      q: `Is this ${job.company} listing verified and free to apply?`,
+      a: `Yes. Verified on ${verifiedDateStr} from ${job.sourceName || 'Official Portal'}. Legitimate US employers never charge candidates application or visa placement fees.`,
+    },
+  ];
+
   const pageUrl = `https://www.uscareersolutions.online/jobs/${job.slug}`;
 
   const jsonLdGraph: Record<string, unknown>[] = [
@@ -88,6 +121,14 @@ export default async function JobDetailPage({
         { '@type': 'ListItem', position: 2, name: 'Jobs', item: 'https://www.uscareersolutions.online/jobs' },
         { '@type': 'ListItem', position: 3, name: `${job.title} — ${job.company}`, item: pageUrl },
       ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: jobFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
   ];
 
@@ -189,9 +230,12 @@ export default async function JobDetailPage({
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-[#0F172A] tracking-tight leading-tight">
-            {job.title}
-          </h1>
+          <div className="flex items-start gap-4">
+            <OrgLogo name={job.company} url={job.sourceUrl} />
+            <h1 className="text-2xl sm:text-4xl font-black text-[#0F172A] tracking-tight leading-tight">
+              {job.title}
+            </h1>
+          </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
             <span className="inline-flex items-center gap-1.5 font-bold text-[#0F172A]">
@@ -298,6 +342,64 @@ export default async function JobDetailPage({
           </Link>
         </div>
       </div>
+
+      {/* Job-Specific Application Playbook & SEO FAQs */}
+      <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-6">
+        <div className="space-y-2">
+          <h2 className="text-lg sm:text-xl font-black text-[#0F172A]">
+            How to Apply &amp; Win: {job.title} at {job.company}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {visaGuidance}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1.5">
+            <div className="font-bold text-[#2563EB]">1. Match ATS Keywords</div>
+            <p className="text-slate-600 leading-relaxed">
+              Include these exact skills naturally in your summary and bullets:{' '}
+              <strong className="text-[#0F172A]">{(job.skills || []).slice(0, 4).join(', ') || job.category}</strong>.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1.5">
+            <div className="font-bold text-[#0284C7]">2. Attach Matched A4 Kit</div>
+            <p className="text-slate-600 leading-relaxed">
+              Pair our{' '}
+              <Link href={`/resume-templates/${matchedKit.resumeSlug}`} className="text-[#2563EB] font-semibold hover:underline">
+                {matchedKit.resumeLabel}
+              </Link>{' '}
+              with the{' '}
+              <Link href={`/cover-letters/${matchedKit.coverLetterSlug}`} className="text-[#2563EB] font-semibold hover:underline">
+                {matchedKit.coverLetterLabel}
+              </Link>.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1.5">
+            <div className="font-bold text-[#0F172A]">3. Verify &amp; Follow Up</div>
+            <p className="text-slate-600 leading-relaxed">
+              Apply directly on {job.company}&apos;s portal and send a 3-line outreach note via our{' '}
+              <Link href="/tools/outreach-gen" className="text-[#2563EB] font-semibold hover:underline">
+                Outreach Generator
+              </Link>.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-slate-100 space-y-3">
+          <h3 className="text-sm font-extrabold text-[#0F172A]">
+            Frequently Asked Questions
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {jobFaqs.map((faq) => (
+              <div key={faq.q} className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
+                <h4 className="text-xs font-bold text-[#0F172A]">{faq.q}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Similar Active Jobs */}
       {similarJobs.length > 0 && (

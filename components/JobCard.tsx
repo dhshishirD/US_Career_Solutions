@@ -14,9 +14,6 @@ import {
   CheckCircle2,
   ShieldCheck,
   Globe2,
-  ChevronDown,
-  ChevronUp,
-  Lightbulb,
   Share2,
   Copy,
   Check,
@@ -38,7 +35,6 @@ interface JobCardProps {
 
 export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }: JobCardProps) {
   const [saved, setSaved] = useState(isInitiallySaved);
-  const [showPlaybook, setShowPlaybook] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -299,38 +295,6 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
             <div className="text-slate-400 font-medium">Eligibility</div>
             <div className="font-semibold text-[#2563EB] mt-0.5 truncate">{job.visaSponsorship}</div>
           </div>
-        </div>
-
-        {/* Expandable How-to-Apply Playbook */}
-        <div className="pt-2 border-t border-slate-100">
-          <button
-            type="button"
-            onClick={() => setShowPlaybook(!showPlaybook)}
-            className="flex items-center justify-between w-full text-xs font-semibold text-slate-600 hover:text-[#2563EB] py-1"
-          >
-            <span className="flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 text-[#F59E0B]" />
-              How to Apply &amp; Win This Job
-            </span>
-            {showPlaybook ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-
-          {showPlaybook && (
-            <div className="mt-2 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
-                <div>
-                  <strong>ATS Keywords:</strong> <span className="text-[#2563EB] font-semibold">{job.skills.slice(0, 3).join(', ')}</span>.
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
-                <div>
-                  <strong>Prep Kit:</strong> Tailor your {matchedKit.resumeLabel} and attach the {matchedKit.coverLetterLabel}.
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

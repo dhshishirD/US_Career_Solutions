@@ -23,6 +23,33 @@ interface RawExternalJob {
   jobCategory?: string;
 }
 
+const SKILL_MATCHERS: [RegExp, string][] = [
+  [/\btypescript\b/i, 'TypeScript'],
+  [/\breact\b/i, 'React'],
+  [/\bnext\.?js\b/i, 'Next.js'],
+  [/\bpython\b/i, 'Python'],
+  [/\bnode\.?js\b/i, 'Node.js'],
+  [/\baws\b/i, 'AWS'],
+  [/\bkubernetes\b/i, 'Kubernetes'],
+  [/\bdocker\b/i, 'Docker'],
+  [/\bsql\b|\bpostgres/i, 'SQL / PostgreSQL'],
+  [/\bai\b|\bllm\b|\bmachine learning\b/i, 'AI / LLM'],
+  [/\bdevops\b|\bsre\b/i, 'DevOps / SRE'],
+  [/\bwordpress\b/i, 'WordPress'],
+  [/\bshopify\b/i, 'Shopify'],
+  [/\bseo\b/i, 'SEO'],
+  [/\bcopywrit|\bcontent writ/i, 'Content Writing'],
+  [/\bcustomer support\b|\bservice desk\b|\bhelpdesk\b/i, 'Technical Support'],
+  [/\bsales\b|\baccount exec/i, 'B2B Sales'],
+  [/\bfigma\b|\bui\/ux\b/i, 'UI/UX Design'],
+];
+
+function extractRoleSkills(title: string, desc: string, fallback: string[]): string[] {
+  const combined = `${title} ${desc}`;
+  const found = SKILL_MATCHERS.filter(([rx]) => rx.test(combined)).map(([, label]) => label);
+  return found.length > 0 ? found.slice(0, 5) : fallback;
+}
+
 export function detectVisaSponsorship(
   company: string,
   title: string,
@@ -125,7 +152,7 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
             'Strong English language communication (written and asynchronous)',
             'Reliable workspace and motivation for distributed global teamwork'
           ],
-          skills: ['Communication', 'Remote Collaboration', 'Problem Solving'],
+          skills: extractRoleSkills(item.title, desc, [category, 'Remote USD']),
           sourceName: 'Remotive',
           sourceUrl: item.url || 'https://remotive.com',
           atsType: 'direct',
@@ -185,7 +212,7 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
             'Proven track record in remote operations and technical communication',
             'Independent problem solving in asynchronous work environments'
           ],
-          skills: ['Remote Work', 'English Fluency', 'Specialized Knowledge'],
+          skills: extractRoleSkills(item.title, desc, ['Remote Operations', 'Async Collaboration']),
           sourceName: 'Jobicy',
           sourceUrl: item.url || item.urlApply || 'https://jobicy.com',
           atsType: 'direct',
