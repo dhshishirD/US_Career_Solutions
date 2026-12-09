@@ -12,6 +12,10 @@ export const metadata: Metadata = {
     'hire remote usd contractors w8ben',
     'us visa sponsorship hiring',
   ],
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: 'https://www.uscareersolutions.online/recruiters',
   },

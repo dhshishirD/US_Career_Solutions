@@ -408,7 +408,7 @@ export default function SalaryTaxCalculatorPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-black text-emerald-950 flex items-center gap-1.5">
-                  <span className="text-base">📱</span> Share Your Paycheck Breakdown
+                  Share Your Paycheck Breakdown
                 </p>
                 <p className="text-[11px] text-emerald-700 mt-0.5">Send your net take-home calculation to WhatsApp friends or study groups.</p>
               </div>

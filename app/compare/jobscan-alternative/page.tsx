@@ -7,8 +7,35 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.uscareersolutions.online/compare/jobscan-alternative",
   },
-  title: "Free Jobscan & Resume.io Alternative — AI ATS Scanner & US Career Radar",
-  description: "Looking for a 100% free alternative to Jobscan, Resume.io, and Teal? US Career Solutions provides free AI ATS resume match scoring, verified daily US remote jobs (W-8BEN), and fully-funded scholarships without expensive subscriptions.",
+  title: "Free Jobscan & Resume.io Alternative — ATS Scanner & US Career Hub",
+  description: "Compare US Career Solutions with Jobscan and Resume.io: free ATS resume keyword matching, US and W-8BEN remote job feeds, and graduate assistantship directories without monthly subscriptions.",
+  keywords: [
+    "free jobscan alternative",
+    "free resume.io alternative",
+    "free ats resume scanner",
+    "ats keyword matcher free",
+  ],
+  openGraph: {
+    type: "website",
+    url: "https://www.uscareersolutions.online/compare/jobscan-alternative",
+    siteName: "US Career Solutions",
+    title: "Free Jobscan & Resume.io Alternative — ATS Scanner & US Career Hub",
+    description: "Free ATS resume keyword matching, US visa job feeds, and graduate funding directories without monthly subscriptions.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Jobscan & Resume.io Alternative (ATS Scanner)",
+    description: "Compare free ATS keyword matching, US job feeds, and graduate funding tools.",
+  },
+};
+
+const COMPARE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.uscareersolutions.online" },
+    { "@type": "ListItem", position: 2, name: "Compare", item: "https://www.uscareersolutions.online/compare/jobscan-alternative" },
+  ],
 };
 
 export default function JobscanAlternativePage() {
@@ -64,48 +91,54 @@ export default function JobscanAlternativePage() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(COMPARE_SCHEMA) }}
+      />
       
-      {/* Hero Header */}
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
-          <Sparkles className="w-4 h-4 text-emerald-600" />
-          The #1 Free Jobscan & Resume.io Alternative
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Why Pay a Monthly Subscription for Jobscan When You Can Get AI ATS Scoring <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">Free?</span>
-        </h1>
-        <p className="mt-4 text-base text-slate-600 leading-relaxed">
-          Stop getting blocked by expensive subscription paywalls. <strong>US Career Solutions</strong> gives you unlimited AI ATS match scoring, daily verified US remote jobs (W-8BEN), and fully-funded university scholarships—all in one place.
-        </p>
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+            Free Jobscan &amp; Resume.io Alternative
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Free ATS Resume Scanner vs. Paid Monthly Subscriptions
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Compare <strong className="text-white">US Career Solutions</strong> against traditional paid ATS scanners: unlimited free keyword matching, US visa &amp; W-8BEN remote job feeds, and graduate funding directories in one place.
+          </p>
 
-        <div className="mt-8 flex items-center justify-center gap-4 flex-wrap">
-          <Link
-            href="/tools/ats-scanner"
-            className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-lg hover:shadow-blue-500/25 transition-all flex items-center gap-2"
-          >
-            <Sparkles className="w-4 h-4" />
-            Test Your Resume Score (Free)
-          </Link>
-          <Link
-            href="/jobs"
-            className="px-6 py-3.5 rounded-xl bg-white text-slate-800 hover:bg-slate-50 font-bold text-sm border border-slate-200 shadow-sm transition-all flex items-center gap-2"
-          >
-            <Briefcase className="w-4 h-4 text-blue-600" />
-            Explore US & Remote Jobs
-          </Link>
+          <div className="mt-6 flex items-center gap-3 flex-wrap">
+            <Link
+              href="/tools/ats-scanner"
+              className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-2"
+            >
+              <Sparkles className="w-4 h-4" />
+              Test Your Resume Score (Free)
+            </Link>
+            <Link
+              href="/jobs"
+              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition-colors flex items-center gap-2"
+            >
+              <Briefcase className="w-4 h-4 text-blue-300" />
+              Explore US &amp; Remote Jobs
+            </Link>
+          </div>
         </div>
       </div>
 
       {/* Comparison Table */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-16">
-        <div className="p-6 sm:p-8 bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden mb-12">
+        <div className="p-6 sm:p-8 bg-slate-900 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-black">Detailed Feature Comparison</h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">See how US Career Solutions compares with traditional paid resume tools.</p>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">Side-by-side breakdown of core ATS scanning and US career tools (competitor pricing varies by plan and date).</p>
           </div>
-          <span className="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-800 px-3 py-1.5 rounded-full">
-            ★ Save up to $500/year
+          <span className="text-xs font-bold text-emerald-300 bg-emerald-950 border border-emerald-800 px-3 py-1.5 rounded-full">
+            No Monthly Subscription Required
           </span>
         </div>
 

@@ -37,23 +37,36 @@ export default function VisaSponsorshipJobsLandingPage() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.uscareersolutions.online" },
+              { "@type": "ListItem", position: 2, name: "US Jobs", item: "https://www.uscareersolutions.online/jobs" },
+              { "@type": "ListItem", position: 3, name: "Visa Sponsorship Jobs", item: "https://www.uscareersolutions.online/landing/visa-sponsorship-jobs" },
+            ],
+          }),
+        }}
+      />
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
-          <ShieldCheck className="w-4 h-4 text-blue-600" />
-          Verified US Visa Sponsorship Directory
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
+            US Visa Sponsorship &amp; Cap-Exempt Jobs Hub (2026)
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Jobs in the USA with Visa Sponsorship &amp; Cap-Exempt Filings
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Browse US roles across <strong className="text-white">Cap-Exempt H-1B</strong> universities, Schedule A nursing, seasonal H-2A/H-2B, and corporate H-1B sponsors—each linking directly to the employer&apos;s own application page.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Verified Jobs in USA with <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-            Visa Sponsorship & Cap-Exempt Filings
-          </span>
-        </h1>
-        <p className="mt-4 text-base text-slate-600 leading-relaxed">
-          Stop guessing which companies sponsor international talent. Browse verified employers offering <strong>Cap-Exempt H-1B (no annual lottery quota)</strong>, healthcare green cards, and corporate H-1B visa support.
-        </p>
       </div>
 
       {/* How to use this page */}

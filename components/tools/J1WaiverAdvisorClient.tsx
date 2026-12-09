@@ -319,14 +319,14 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
 
             {/* Right Column: Instant Diagnostic Result */}
             <div className="lg:col-span-5 space-y-6">
-              <div className={`rounded-2xl border p-6 sm:p-8 space-y-6 shadow-xl ${
+              <div className={`rounded-2xl border-2 p-6 sm:p-8 space-y-6 shadow-xs ${
                 verdictType === 'DEFINITELY_SUBJECT'
-                  ? 'bg-rose-950/40 border-rose-600/60 shadow-rose-900/10'
+                  ? 'bg-rose-50 border-rose-300'
                   : verdictType === 'LIKELY_SUBJECT'
-                  ? 'bg-amber-950/40 border-amber-600/60 shadow-amber-900/10'
+                  ? 'bg-amber-50 border-amber-300'
                   : verdictType === 'ADVISORY_NEEDED'
-                  ? 'bg-blue-50 border-blue-600/60 shadow-blue-900/10'
-                  : 'bg-emerald-50 border-emerald-600/60 shadow-emerald-900/10'
+                  ? 'bg-blue-50 border-blue-300'
+                  : 'bg-emerald-50 border-emerald-300'
               }`}>
                 
                 {/* Result Header Badge */}

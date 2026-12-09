@@ -9,31 +9,87 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.uscareersolutions.online/landing/us-remote-jobs-w8ben",
   },
-  title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home",
-  description: "Explore verified daily US remote contractor jobs open to international applicants. Work from your home country, earn $45,000 - $80,000+ USD per year under IRS Form W-8BEN with no US work visa required.",
+  title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home (2026)",
+  description: "Explore US remote contractor jobs open to international applicants. Work from your home country and earn in USD under IRS Form W-8BEN with no US work visa required.",
+  keywords: [
+    "us remote jobs for foreigners",
+    "w8ben remote jobs usd",
+    "work for us company from abroad",
+    "international remote contractor jobs",
+  ],
+  openGraph: {
+    type: "website",
+    url: "https://www.uscareersolutions.online/landing/us-remote-jobs-w8ben",
+    siteName: "US Career Solutions",
+    title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home",
+    description: "Explore US remote contractor roles open to international applicants under IRS Form W-8BEN.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD",
+    description: "Work for US companies remotely from abroad under IRS Form W-8BEN.",
+  },
+};
+
+const W8BEN_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.uscareersolutions.online" },
+        { "@type": "ListItem", position: 2, name: "US Jobs", item: "https://www.uscareersolutions.online/jobs" },
+        { "@type": "ListItem", position: 3, name: "US Remote Jobs (W-8BEN)", item: "https://www.uscareersolutions.online/landing/us-remote-jobs-w8ben" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Do I need a US work visa for W-8BEN remote contractor jobs?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. Non-US residents working 100% outside the United States for US companies generally sign IRS Form W-8BEN as independent contractors without needing an H-1B or US work authorization.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do international contractors verify Form W-8BEN withholding rules?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Review IRS Form W-8BEN instructions on irs.gov and check your country's tax treaty status in our Form W-8BEN Validator before invoicing.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function USRemoteJobsLandingPage() {
   const remoteJobs = INITIAL_JOBS.filter(j => j.isRemote || j.visaSponsorship === 'US Remote (Contractor/W-8BEN)');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(W8BEN_SCHEMA) }}
+      />
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
-          <Globe2 className="w-4 h-4 text-emerald-600" />
-          International Remote Contractor Hub (W-8BEN)
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <Globe2 className="w-3.5 h-3.5 text-emerald-300" />
+            International Remote Contractor Hub (IRS Form W-8BEN)
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Work for US Companies &amp; Earn in USD from Your Home Country
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            You do not need an H-1B visa or Green Card to work with US tech, customer support, and AI teams. Qualified international professionals contract under <strong className="text-white">IRS Form W-8BEN</strong> with direct USD payouts.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Work for US Companies & <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">
-            Earn in USD from Your Home Country
-          </span>
-        </h1>
-        <p className="mt-4 text-base text-slate-600 leading-relaxed">
-          You do not need an H-1B visa or Green Card to access American salaries. US tech, customer care, and AI companies hire global talent under standard <strong>Form W-8BEN international contractor agreements</strong> with direct USD bank payouts.
-        </p>
       </div>
 
       {/* Legal Explainer Box */}
