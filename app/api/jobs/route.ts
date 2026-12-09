@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getActiveJobs } from '@/lib/jobs-repository';
 
+export const dynamic = 'force-dynamic';
+
 const STATE_SYNONYMS: Record<string, string[]> = {
   california: ['ca', 'california', 'san francisco', 'los angeles', 'silicon valley', 'mountain view', 'sunnyvale'],
   ca: ['ca', 'california', 'san francisco', 'los angeles', 'silicon valley'],

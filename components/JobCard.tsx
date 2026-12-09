@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   Building2, 
@@ -41,6 +41,11 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
   const [showPlaybook, setShowPlaybook] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const [showApplyModal, setShowApplyModal] = useState(false);
 
   const toggleSave = () => {
@@ -153,11 +158,14 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
 
   const matchedKit = getMatchedKitForJob(job);
   const jobSlug = getJobSlug(job);
-  const verifiedDate = new Date(job.lastVerifiedAt || job.postedDate).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const verifiedDate = mounted
+    ? new Date(job.lastVerifiedAt || job.postedDate).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : String(job.lastVerifiedAt || job.postedDate).slice(0, 10);
+  const postedAgoLabel = mounted ? timeAgo(job.postedDate) : String(job.postedDate).slice(0, 10);
   const sourceLabel = job.sourceName || 'Official Portal';
 
   const shareUrl = `https://www.uscareersolutions.online/jobs`;
@@ -179,7 +187,7 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
             <div className="min-w-0">
               <div className="text-xs font-bold text-[#0F172A] truncate">{job.company}</div>
               <div className="text-[11px] text-slate-500 truncate">
-                {job.category} · {timeAgo(job.postedDate)}
+                {job.category} · {postedAgoLabel}
               </div>
             </div>
           </div>

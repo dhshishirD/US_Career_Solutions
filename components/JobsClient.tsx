@@ -15,8 +15,7 @@ import {
   Globe2, 
   X,
   AlertCircle,
-  MapPin,
-  Compass
+  MapPin
 } from 'lucide-react';
 import JobCard from '@/components/JobCard';
 import { JobPosting, VisaSponsorshipType, JobCategory } from '@/lib/types';
@@ -118,33 +117,32 @@ function JobsContent() {
         <SearchParamsSync onChange={applySearchParams} />
       </Suspense>
       
-      {/* Executive Jobs Hero */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#0A1128] via-[#0F172A] to-[#1E3A8A] text-white p-7 sm:p-10 shadow-lg space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-          <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#FCD34D] uppercase tracking-wider">
-              <Briefcase className="w-3.5 h-3.5 text-[#F59E0B]" />
+      {/* Clean Executive Jobs Header */}
+      <div className="bg-white rounded-2xl border border-slate-200 border-t-2 border-t-[#2563EB] p-6 sm:p-7 shadow-xs space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="text-[11px] font-bold text-[#0284C7] uppercase tracking-wider mb-1">
               Verified Dated Opportunities · Direct Official Apply
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              Explore Daily USA &amp; Remote USD Job Opportunities
+            <h1 className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight">
+              Verified US &amp; Remote USD Jobs
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Every role is dated, source-verified, auto-expired after 30 days, and paired with a matching A4 CV &amp; Cover Letter.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Dated, source-verified openings auto-expired after 30 days—each paired with a matching A4 CV &amp; Cover Letter.
             </p>
           </div>
 
           <button
             onClick={handleManualSync}
-            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-all shrink-0 self-start"
+            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F172A] transition-all shrink-0 self-start md:self-center"
             title="Fetch latest job postings from live feeds"
           >
-            <RotateCw className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <RotateCw className="w-3.5 h-3.5 text-[#2563EB]" />
             Sync Fresh Jobs
           </button>
         </div>
 
-        {/* Inline Hero Search */}
+        {/* Search + Track Filter Tabs */}
         <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -153,19 +151,18 @@ function JobsContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search role, company, skill, or US state (e.g. React, RN, Texas, W-8BEN)..."
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-[#0F172A] text-xs sm:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[#0F172A] text-xs sm:text-sm placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-sm transition-all whitespace-nowrap"
+            className="px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
           >
-            Search Verified Jobs
+            Search
           </button>
         </form>
 
-        {/* Quick Track Switcher */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center gap-2">
           {[
             { label: 'All Verified Roles', value: 'all' },
             { label: 'Remote USD (W-8BEN)', value: 'US Remote (Contractor/W-8BEN)' },
@@ -183,16 +180,39 @@ function JobsContent() {
                   setSelectedSponsorship(tab.value);
                   setSelectedCategory('all');
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
                   active
-                    ? 'bg-white text-[#0F172A] shadow-xs'
-                    : 'bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20'
+                    ? 'bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white shadow-2xs'
+                    : 'bg-slate-50 border border-slate-200 text-slate-700 hover:border-[#0284C7]'
                 }`}
               >
                 {tab.label}
               </button>
             );
           })}
+        </div>
+
+        {/* Compact Track Hubs & State Radar Strip */}
+        <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-semibold text-[#0F172A]">Track Hubs:</span>
+            <Link href="/jobs/track/remote-usd-w8ben" className="hover:text-[#2563EB]">Remote W-8BEN</Link>
+            <Link href="/jobs/track/cap-exempt-h1b" className="hover:text-[#2563EB]">Cap-Exempt H-1B</Link>
+            <Link href="/jobs/track/schedule-a-nursing" className="hover:text-[#2563EB]">Nursing EB-3</Link>
+            <Link href="/jobs/track/h2a-h2b-seasonal" className="hover:text-[#2563EB]">H-2A / H-2B</Link>
+            <Link href="/jobs/track/f1-opt-stem" className="hover:text-[#2563EB]">OPT / STEM</Link>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-semibold text-[#0F172A]">Top States:</span>
+            {['california', 'texas', 'new-york', 'washington', 'massachusetts'].map((st) => (
+              <Link key={st} href={`/jobs/states/${st}`} className="uppercase hover:text-[#2563EB] font-medium">
+                {st === 'new-york' ? 'NY' : st === 'california' ? 'CA' : st === 'texas' ? 'TX' : st === 'washington' ? 'WA' : 'MA'}
+              </Link>
+            ))}
+            <Link href="/jobs/states" className="text-[#2563EB] font-semibold hover:underline">
+              All 10 States →
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -202,42 +222,6 @@ function JobsContent() {
           {syncMessage}
         </div>
       )}
-
-      {/* Explore by US State Banner */}
-      <div className="mt-6 p-5 rounded-2xl bg-white border border-slate-200 text-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
-        <div className="flex items-center gap-3.5">
-          <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex-shrink-0">
-            <Compass className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">Geographic Career Intelligence</div>
-            <h2 className="text-base font-bold text-slate-900">Explore Jobs by Top US States (Salaries, State Tax &amp; Top H-1B Sponsors)</h2>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            { name: 'California', slug: 'california', code: 'CA' },
-            { name: 'Texas', slug: 'texas', code: 'TX' },
-            { name: 'New York', slug: 'new-york', code: 'NY' },
-            { name: 'Washington', slug: 'washington', code: 'WA' },
-            { name: 'Massachusetts', slug: 'massachusetts', code: 'MA' },
-          ].map(st => (
-            <Link
-              key={st.slug}
-              href={`/jobs/states/${st.slug}`}
-              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-600 border border-slate-200 hover:border-blue-600 text-slate-700 hover:text-white transition-colors"
-            >
-              {st.code} ({st.name})
-            </Link>
-          ))}
-          <Link
-            href="/jobs/states"
-            className="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors shadow-sm"
-          >
-            All 10 States →
-          </Link>
-        </div>
-      </div>
 
       {/* Main Layout: Filters Sidebar + Job Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-8">

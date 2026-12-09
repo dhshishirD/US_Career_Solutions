@@ -929,7 +929,7 @@ export const INITIAL_JOBS: JobPosting[] = [
   // 5. HEALTHCARE & REGISTERED NURSES (DIRECT GREEN CARD SCHEDULE A)
   // ==========================================
   {
-    id: 'job-nurse-001',
+    id: 'job-nurse-101',
     title: 'Staff Registered Nurse - Intensive Care Unit (Schedule A Direct Green Card)',
     company: 'Mayo Clinic',
     location: 'Rochester, MN (Relocation Assistance + Direct Sponsorship)',
@@ -959,7 +959,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     isFeatured: true
   },
   {
-    id: 'job-nurse-002',
+    id: 'job-nurse-102',
     title: 'Critical Care Staff Nurse (Schedule A EB-3 Direct Hospital Sponsorship)',
     company: 'Cleveland Clinic',
     location: 'Cleveland, OH (Full Relocation + Green Card Filing)',
@@ -989,7 +989,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     isFeatured: true
   },
   {
-    id: 'job-nurse-003',
+    id: 'job-nurse-103',
     title: 'Medical-Surgical Registered Nurse (NCLEX Direct Hire Sponsorship)',
     company: 'Houston Methodist Hospital',
     location: 'Houston, TX (Texas Medical Center)',
