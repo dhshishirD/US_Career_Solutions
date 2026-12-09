@@ -97,20 +97,37 @@ Sincerely,
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       
-      {/* Page Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-          <ShieldCheck className="w-4 h-4 text-amber-600" />
-          USCIS INA § 214(g)(5) Statutory Database
+      {/* Branded Executive Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-300/30 text-amber-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <ShieldCheck className="w-4 h-4 text-amber-300" />
+            USCIS INA § 214(g)(5) Statutory Database
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            {CAP_EXEMPT_EMPLOYERS.length} Cap-Exempt H-1B Employers &amp; University Directory
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Bypass the annual 85,000 H-1B lottery cap. Explore accredited U.S. universities, non-profit research institutes, and teaching hospital networks that can file <strong className="text-white">H-1B petitions year-round, with no lottery registration</strong>. This is a curated starting list—always confirm sponsorship eligibility with the employer&apos;s international office.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5 text-xs font-semibold">
+            <Link
+              href="/tools/visa-checker"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-slate-950 hover:bg-slate-100 transition-colors"
+            >
+              Check Cap-Subject H-1B Sponsors &rarr;
+            </Link>
+            <Link
+              href="/tools/scam-checker"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+              Verify Offer Letter Legitimacy
+            </Link>
+          </div>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          {CAP_EXEMPT_EMPLOYERS.length} Cap-Exempt H-1B Employers & University Directory
-        </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Bypass the annual 85,000 H-1B lottery cap. Explore accredited U.S. universities, non-profit research institutes, and hospital networks that can file <strong>H-1B petitions year-round, with no lottery registration</strong>. This is a curated starting list, not a complete or guaranteed list of sponsors.
-        </p>
       </div>
 
       {/* Statutory Explanation Card */}
@@ -148,7 +165,7 @@ Sincerely,
         
         {/* Search Bar */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-3.5" />
           <input
             type="text"
             value={searchQuery}
@@ -163,7 +180,7 @@ Sincerely,
           
           {/* Quick State Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-            <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] shrink-0 mr-1">States:</span>
+            <span className="text-slate-600 font-bold uppercase tracking-wider text-[10px] shrink-0 mr-1">States:</span>
             {[
               { label: 'All States', code: 'all' },
               { label: 'California (CA)', code: 'CA' },
@@ -192,17 +209,17 @@ Sincerely,
 
           {/* Sector Selector */}
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Sector:</span>
+            <span className="text-slate-600 font-bold uppercase tracking-wider text-[10px]">Sector:</span>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Organization Sectors</option>
-              <option value="Higher Education">🏛️ Higher Education</option>
-              <option value="Non-Profit Research">🔬 Non-Profit Research</option>
-              <option value="Teaching Hospital / Medical Network">🏥 Teaching Hospitals</option>
-              <option value="National Laboratory (FFRDC)">⚡ National Laboratories</option>
+              <option value="Higher Education">Higher Education</option>
+              <option value="Non-Profit Research">Non-Profit Research</option>
+              <option value="Teaching Hospital / Medical Network">Teaching Hospitals</option>
+              <option value="National Laboratory (FFRDC)">National Laboratories</option>
             </select>
           </div>
 
@@ -211,7 +228,7 @@ Sincerely,
       </div>
 
       {/* Directory Results Counter */}
-      <div className="flex items-center justify-between text-xs text-slate-500 mb-4 px-1">
+      <div className="flex items-center justify-between text-xs text-slate-600 mb-4 px-1">
         <span>Showing <strong>{filtered.length}</strong> curated Cap-Exempt institutions</span>
         <span>Statutory Authority: <strong>8 CFR § 214.2(h)(8)</strong></span>
       </div>
@@ -232,7 +249,7 @@ Sincerely,
                     <div className="text-xs font-bold text-[#0F172A] truncate">
                       {emp.category === 'Teaching Hospital / Medical Network' ? 'Medical Network' : emp.category}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-slate-600 truncate">
                       {emp.city}, {emp.state}
                     </div>
                   </div>
@@ -255,11 +272,11 @@ Sincerely,
               {/* Option B 3-Box Spec Grid */}
               <div className="grid grid-cols-2 gap-2.5 text-xs">
                 <div className="bg-slate-50 rounded-xl px-3 py-2">
-                  <div className="text-slate-400 font-medium">Lottery Status</div>
+                  <div className="text-slate-600 font-medium">Lottery Status</div>
                   <div className="font-bold text-[#0F172A] mt-0.5 truncate">Year-Round (Exempt)</div>
                 </div>
                 <div className="bg-slate-50 rounded-xl px-3 py-2">
-                  <div className="text-slate-400 font-medium">Focus</div>
+                  <div className="text-slate-600 font-medium">Focus</div>
                   <div className="font-semibold text-[#0F172A] mt-0.5 truncate">
                     {emp.topFields.slice(0, 2).join(', ')}
                   </div>
@@ -269,7 +286,7 @@ Sincerely,
 
             {/* Quiet Option B Action Footer */}
             <div className="bg-slate-50/90 border-t border-slate-200/80 px-5 sm:px-6 py-3 flex items-center justify-between gap-3 text-xs">
-              <span className="text-[11px] font-mono text-slate-500 truncate">
+              <span className="text-[11px] font-mono text-slate-600 truncate">
                 {emp.statutoryBasis}
               </span>
               <a
@@ -302,7 +319,7 @@ Sincerely,
         <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">
           <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="text-base font-bold text-slate-700">No matching institutions found</h3>
-          <p className="text-xs text-slate-500 mt-1">Try resetting your state or search query filters.</p>
+          <p className="text-xs text-slate-600 mt-1">Try resetting your state or search query filters.</p>
           <button
             onClick={() => { setSearchQuery(''); setSelectedState('all'); setSelectedCategory('all'); }}
             className="mt-4 text-xs font-bold text-blue-600 hover:text-blue-800"
@@ -321,12 +338,15 @@ Sincerely,
         <p>
           Being on this list does not mean an employer has an open job or will sponsor you. Use the careers link on each card, then ask the hiring team about H-1B sponsorship before you apply.
         </p>
-        <ul className="list-disc pl-5 space-y-1">
-          <li>Statutory categories: <a href="https://nafsa.org/professional-resources/browse-by-interest/uscis-memo-h-1b-cap-exemption-under-ac21" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">NAFSA summary of the USCIS cap-exemption guidance (AC21)</a></li>
-          <li>Premium processing times: <a href="https://www.uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">USCIS: How do I request premium processing?</a></li>
-          <li>Regulation: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">8 CFR 214.2(h)(8)(ii)(F)</a></li>
+        <ul className="list-disc pl-5 space-y-1 text-slate-700">
+          <li>Statutory categories: <a href="https://nafsa.org/professional-resources/browse-by-interest/uscis-memo-h-1b-cap-exemption-under-ac21" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">NAFSA summary of the USCIS cap-exemption guidance (AC21)</a></li>
+          <li>Premium processing times: <a href="https://www.uscis.gov/forms/how-do-i-request-premium-processing" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">USCIS: How do I request premium processing?</a></li>
+          <li>Regulation: <a href="https://www.law.cornell.edu/cfr/text/8/214.2" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">8 CFR 214.2(h)(8)(ii)(F)</a></li>
         </ul>
-        <p className="text-slate-500">General information, not legal advice. Employer details can change; check each employer&apos;s own site.</p>
+        <p className="text-slate-600">
+          General information, not legal advice. Employer details can change; check each employer&apos;s own site, or test any suspicious offer in our{' '}
+          <Link href="/tools/scam-checker" className="text-blue-700 font-semibold underline">Job Offer Scam Checker</Link>.
+        </p>
       </div>
 
       {/* Outreach Pitch Copy Tool */}

@@ -177,7 +177,7 @@ Sincerely,
 
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
+        <nav className="flex items-center gap-2 text-xs text-slate-600 mb-6">
           <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
           <span>/</span>
           <Link href="/scholarships" className="hover:text-emerald-700 transition-colors">Scholarships & Education</Link>
@@ -227,39 +227,39 @@ Sincerely,
         {/* Live KPI Telemetry Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-600 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Active Fee Waivers</span>
               <GraduationCap className="w-4 h-4 text-blue-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.count} Universities</div>
-            <p className="text-xs text-slate-500 mt-1">Verified for Fall 2026</p>
+            <p className="text-xs text-slate-600 mt-1">Verified for Fall 2026</p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-600 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Potential Savings</span>
               <DollarSign className="w-4 h-4 text-emerald-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-emerald-700">${stats.savings.toLocaleString()} USD</div>
-            <p className="text-xs text-slate-500 mt-1">Applying to listed programs</p>
+            <p className="text-xs text-slate-600 mt-1">Applying to listed programs</p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-600 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">No GRE Required</span>
               <Percent className="w-4 h-4 text-indigo-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900">{stats.greWaivedPct}% of Programs</div>
-            <p className="text-xs text-slate-500 mt-1">GRE Optional / Waived</p>
+            <p className="text-xs text-slate-600 mt-1">GRE Optional / Waived</p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
+            <div className="flex items-center justify-between text-slate-600 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Full Funding Rate</span>
               <Award className="w-4 h-4 text-blue-700" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-blue-700">{stats.fundedPct}% Available</div>
-            <p className="text-xs text-slate-500 mt-1">Full Tuition + GTA/GRA Stipend</p>
+            <p className="text-xs text-slate-600 mt-1">Full Tuition + GTA/GRA Stipend</p>
           </div>
         </div>
 
@@ -267,7 +267,7 @@ Sincerely,
         <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-xs">
           <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
               <input
                 type="text"
                 placeholder="Search university (e.g. Northeastern, Michigan, Purdue, Arlington, Robotics, CS)..."
@@ -325,7 +325,7 @@ Sincerely,
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-200">
+          <div className="flex items-center justify-between text-xs text-slate-600 pt-2 border-t border-slate-200">
             <span>Showing <strong className="text-emerald-700">{filteredUniversities.length}</strong> matching university fee waivers</span>
             {(searchQuery || selectedState !== 'all' || selectedGre !== 'all' || selectedWaiverType !== 'all') && (
               <button
@@ -380,7 +380,7 @@ Sincerely,
                       </span>
                       <button
                         onClick={() => handleCopy(uni.id, uni.waiverCodeOrInstruction)}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-emerald-700 transition-colors font-medium"
+                        className="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-emerald-700 transition-colors font-medium"
                       >
                         {copiedId === uni.id ? (
                           <>
@@ -424,7 +424,7 @@ Sincerely,
                 {/* Right Action Column */}
                 <div className="lg:w-60 flex flex-col justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200 lg:pl-6">
                   <div>
-                    <span className="text-xs text-slate-500 block mb-1">Standard Application Fee</span>
+                    <span className="text-xs text-slate-600 block mb-1">Standard Application Fee</span>
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-black text-slate-900">${uni.standardFee}</span>
                       <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
@@ -540,28 +540,28 @@ Sincerely,
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-emerald-700 mb-2">1. Attend Official Virtual Open Houses</h3>
-              <p className="text-slate-500 text-xs sm:text-sm">
+              <p className="text-slate-600 text-xs sm:text-sm">
                 Top universities (e.g. Northeastern, Purdue, Stevens, Case Western) host free 45-minute webinars every September through December. Attending generates an automated email containing a personalized 100% waiver promo code.
               </p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-emerald-700 mb-2">2. Direct Department Coordinator Request</h3>
-              <p className="text-slate-500 text-xs sm:text-sm">
+              <p className="text-slate-600 text-xs sm:text-sm">
                 Before submitting your portal, send a brief email to the Graduate Program Director: <em>&quot;Dear Prof. [Name], I am applying to the MS/PhD in [Program] with research interests in [Topic]. Does the department offer application fee waiver vouchers for prospective scholars? Attached is my CV.&quot;</em>
               </p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-emerald-700 mb-2">3. Prioritize Zero-Fee Public Institutions</h3>
-              <p className="text-slate-500 text-xs sm:text-sm">
+              <p className="text-slate-600 text-xs sm:text-sm">
                 Universities like Michigan Tech, University of Dayton, and Tulane Science & Engineering have permanent $0 application fees for international graduate applicants.
               </p>
             </div>
 
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-emerald-700 mb-2">4. Target STEM Graduate Assistantships (GTA/GRA)</h3>
-              <p className="text-slate-500 text-xs sm:text-sm">
+              <p className="text-slate-600 text-xs sm:text-sm">
                 Securing a Teaching or Research Assistantship automatically covers 100% of out-of-state tuition plus provides a monthly living stipend ($2,100 - $4,200/mo), converting your degree into a fully funded education.
               </p>
             </div>
@@ -619,21 +619,21 @@ Sincerely,
           <div className="space-y-4">
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-slate-900 mb-2">How do international students get US university application fee waivers for Fall 2026?</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 International applicants can secure $0 application fee waivers by: (1) Attending official virtual graduate info sessions or open houses, (2) Submitting promotional departmental codes, (3) Emailing graduate program directors directly with an academic CV, or (4) Applying to universities with permanent $0 application fees.
               </p>
             </div>
 
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-slate-900 mb-2">Are GRE scores waived for US Master&apos;s and PhD programs in 2026?</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Yes. Over 75% of top US STEM graduate programs have made GRE scores completely optional or permanently waived for Fall 2026 admissions, evaluating applicants on undergraduate GPA, research experience, and SOP strength.
               </p>
             </div>
 
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
               <h3 className="text-base font-bold text-slate-900 mb-2">What is a Graduate Teaching or Research Assistantship (GTA/GRA)?</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 A Graduate Assistantship provides 100% full tuition coverage (tuition remission) plus a monthly living stipend ($2,100 - $4,200/month) in exchange for 20 hours per week of teaching or laboratory research assistance.
               </p>
             </div>

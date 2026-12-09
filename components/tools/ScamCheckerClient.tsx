@@ -80,17 +80,18 @@ export default function ScamCheckerClient() {
         };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-      <div>
-        <div className="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-rose-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          Applicant Safety Tool
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      {/* Branded Executive Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-800">
+        <div className="inline-flex items-center gap-1.5 bg-rose-500/15 border border-rose-400/30 text-rose-200 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+          <ShieldAlert className="w-3.5 h-3.5 text-rose-300" />
+          Applicant Safety &amp; Fraud Verification Tool
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          US Job &amp; Visa Scam Red-Flag Checker
+        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+          How to Check If a US Job Offer Is Legit or Fake
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Check a suspicious US job offer, overseas recruiting agency, or visa sponsorship message in 30 seconds before sharing personal documents or paying any fee.
+        <p className="text-sm sm:text-base text-slate-200 mt-2.5 leading-relaxed">
+          Audit any US job offer letter, overseas recruiting agency, or H-1B / H-2A / H-2B visa message in 30 seconds before sharing passport documents or paying any fee.
         </p>
       </div>
 
@@ -160,12 +161,44 @@ export default function ScamCheckerClient() {
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'HowTo',
+              name: 'How to Check If a US Job Offer Is Legit or Fake',
+              step: [
+                {
+                  '@type': 'HowToStep',
+                  name: 'Verify the sender corporate domain',
+                  text: 'Confirm the email comes from the employer’s official domain rather than @gmail.com, @yahoo.com, or WhatsApp.',
+                },
+                {
+                  '@type': 'HowToStep',
+                  name: 'Confirm the role on the official careers portal',
+                  text: 'Search the job title or requisition ID directly on the company’s official website.',
+                },
+                {
+                  '@type': 'HowToStep',
+                  name: 'Check DOL / USCIS sponsorship history',
+                  text: 'Verify prior H-1B, H-2A, or H-2B filings on the US DOL FLAG portal or USCIS H-1B Employer Data Hub.',
+                },
+                {
+                  '@type': 'HowToStep',
+                  name: 'Enforce the zero-fee rule',
+                  text: 'Reject any offer asking for upfront visa, registration, or training fees—US law requires employers to pay petition fees.',
+                },
+              ],
+            }),
+          }}
+        />
         <h2 className="text-base font-bold text-[#0F172A]">
           How to Check If a Job Offer Letter Is Genuine or Fake
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
           If you are wondering <strong>how to check if a job offer is legit</strong> or <strong>how to check if an offer letter is real or fake</strong>, never rely on a PDF logo alone. Cross-check the company domain in our{' '}
-          <Link href="/tools/visa-checker" className="text-[#2563EB] font-semibold hover:underline">
+          <Link href="/tools/visa-checker" className="text-blue-700 font-semibold hover:underline">
             H-1B Sponsor Checker
           </Link>{' '}
           and official US government portals below:
@@ -173,7 +206,7 @@ export default function ScamCheckerClient() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <Link
             href="/tools/visa-checker"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-600 font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>Check Sponsor History</span>
             <span>→</span>
@@ -182,19 +215,19 @@ export default function ScamCheckerClient() {
             href="https://flag.dol.gov/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-600 font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>US DOL FLAG Portal</span>
-            <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+            <ExternalLink className="w-3.5 h-3.5 text-slate-600" />
           </a>
           <a
             href="https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#0284C7] font-semibold text-slate-900 flex items-center justify-between"
+            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-600 font-semibold text-slate-900 flex items-center justify-between"
           >
             <span>USCIS Scam Alerts</span>
-            <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+            <ExternalLink className="w-3.5 h-3.5 text-slate-600" />
           </a>
         </div>
       </div>

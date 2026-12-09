@@ -105,25 +105,42 @@ Registered Nurse (NCLEX-RN Licensed)`;
     <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
 
-        {/* Header Breadcrumbs & Banner */}
-        <div className="text-center space-y-4 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs font-semibold uppercase tracking-wider">
-            <Stethoscope className="w-4 h-4 text-rose-600" />
-            20 CFR § 656.5 Schedule A Group I Direct-Hire Hub
+        {/* Branded Executive Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-semibold uppercase tracking-wider">
+              <Stethoscope className="w-4 h-4 text-rose-300" />
+              20 CFR § 656.5 Schedule A Group I Direct-Hire Hub
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              Nurse Sponsorship Jobs &amp; EB-3 Schedule A Direct-Hire Directory
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Explore direct-hire US hospital systems sponsoring international Registered Nurses (RNs) for EB-3 Green Cards without individual PERM delays, plus 50-state NCLEX-RN license endorsement rules and CGFNS VisaScreen steps.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1 text-xs font-semibold">
+              <Link
+                href="/tools/scam-checker"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                Check Nursing Agency Offer Legitimacy
+              </Link>
+              <Link
+                href="/tools/visa-checker"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 transition-colors"
+              >
+                H-1B &amp; Healthcare Sponsor Checker &rarr;
+              </Link>
+            </div>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-            50-State Nursing License Endorsement <br className="hidden sm:inline" />
-            <span className="text-blue-700">
-              & Schedule A Direct-Hire Hospital Directory
-            </span>
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+        </div>
             Fast-track your US Registered Nurse career without predatory agency lock-ins. Compare state Board of Nursing (BON) endorsement rules, CGFNS CES requirements, and apply directly to top academic hospital networks sponsoring EB-3 Green Cards.
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto shadow-xs">
           {[
             { id: 'states', label: '50-State BON Endorsement Matrix', icon: MapPin },
             { id: 'hospitals', label: 'Direct-Hire Hospital Directory', icon: Building2 },
@@ -136,8 +153,8 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   activeTab === tab.id
-                    ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/20'
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#0F172A] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -151,135 +168,136 @@ Registered Nurse (NCLEX-RN Licensed)`;
         {activeTab === 'states' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             {/* Search & Filter Controls */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 <div className="relative flex-grow">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+                  <Search className="w-4 h-4 text-slate-600 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     placeholder="Search by state name or code (e.g. Texas, TX, California, New York)..."
                     value={searchState}
                     onChange={(e) => setSearchState(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-rose-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-[#1D4ED8]"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setCompactOnly(!compactOnly)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       compactOnly
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                        ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
                     }`}
                   >
-                    ★ Compact States (NLC)
+                    Compact States (NLC)
                   </button>
 
                   <button
                     onClick={() => setNoSSNOnly(!noSSNOnly)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       noSSNOnly
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                        ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
                     }`}
                   >
-                    ⚡ Initial No-SSN Friendly
+                    Initial No-SSN Friendly
                   </button>
 
                   <button
                     onClick={() => setHighSalaryOnly(!highSalaryOnly)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       highSalaryOnly
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-300'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                        ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
                     }`}
                   >
-                    💰 High Salary (&gt;$90k/yr)
+                    High Salary (&gt;$90k/yr)
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 pt-3">
-                <span>Showing <strong>{filteredStates.length}</strong> state boards of nursing</span>
-                <span className="text-slate-500">Data Source: BLS OEWS 2026 & National Council of State Boards of Nursing (NCSBN)</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 border-t border-slate-200 pt-3">
+                <span>Showing <strong className="text-slate-900">{filteredStates.length}</strong> state boards of nursing</span>
+                <span className="text-slate-600">Data Source: BLS OEWS 2026 &amp; National Council of State Boards of Nursing (NCSBN)</span>
               </div>
             </div>
 
-            {/* States Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* States Grid (Executive Framed Cards) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredStates.map((state) => (
                 <div
                   key={state.stateCode}
-                  className="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-200 transition-all shadow-xl group"
+                  className="usc-card-hover bg-white border border-slate-200 border-t-2 border-t-[#1D4ED8] rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between">
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-xl font-black text-slate-900">{state.stateName}</h3>
-                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">
+                          <h3 className="text-lg font-extrabold text-[#0F172A] tracking-tight">{state.stateName}</h3>
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold">
                             {state.stateCode}
                           </span>
                         </div>
-                        <div className="text-xs text-rose-600 font-bold mt-0.5">
-                          Avg: ${state.averageSalary.toLocaleString()} / yr (${state.hourlyWage.toFixed(2)}/hr)
+                        <div className="text-xs text-[#1D4ED8] font-bold mt-1">
+                          Avg: ${state.averageSalary.toLocaleString()}/yr (${state.hourlyWage.toFixed(2)}/hr)
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1">
+                      <div className="flex flex-col items-end gap-1 shrink-0">
                         {state.isCompact ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-700 border border-indigo-500/30">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200">
                             NLC Compact
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
                             Single State
                           </span>
                         )}
                         {state.allowsInitialNoSSN ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/30">
-                            No SSN Initial ✓
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            No SSN Initial
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200">
                             SSN Required
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                    <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2 text-xs">
                       <div>
-                        <span className="text-slate-500">Credential Evaluation: </span>
-                        <span className="text-slate-800 font-medium">{state.evaluationAgency}</span>
+                        <span className="text-slate-600 font-medium">Credential Evaluation: </span>
+                        <span className="text-slate-900 font-semibold">{state.evaluationAgency}</span>
                       </div>
                       <div>
-                        <span className="text-slate-500">Processing Timeline: </span>
-                        <span className="text-emerald-700 font-semibold">{state.processingTimeWeeks}</span>
+                        <span className="text-slate-600 font-medium">Processing Timeline: </span>
+                        <span className="text-emerald-800 font-semibold">{state.processingTimeWeeks}</span>
                       </div>
                       <div>
-                        <span className="text-slate-500">English Standard: </span>
-                        <span className="text-slate-600">{state.englishExemptionPolicy}</span>
+                        <span className="text-slate-600 font-medium">English Standard: </span>
+                        <span className="text-slate-800">{state.englishExemptionPolicy}</span>
                       </div>
                       {state.specialRules && (
-                        <div className="pt-1.5 border-t border-slate-200/60 text-slate-500 text-[11px] leading-relaxed">
-                          💡 {state.specialRules}
+                        <div className="pt-2 border-t border-slate-200 text-slate-700 text-xs leading-relaxed">
+                          <strong className="text-slate-900">Note:</strong> {state.specialRules}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <div className="bg-slate-50/90 px-5 sm:px-6 py-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-600 font-medium">Direct Endorsement</span>
                     <a
                       href={state.bonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-bold text-rose-600 hover:text-rose-300 flex items-center gap-1.5 group-hover:underline"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
-                      Official BON Portal <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Official BON Portal</span>
+                      <ExternalLink className="w-3 h-3" />
                     </a>
-                    <span className="text-[11px] text-slate-500">Direct Endorsement</span>
                   </div>
                 </div>
               ))}
@@ -294,7 +312,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
             <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 <div className="relative flex-grow">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+                  <Search className="w-4 h-4 text-slate-600 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     placeholder="Search by hospital name, unit (ICU, Oncology, Trauma), or city..."
@@ -305,7 +323,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500 shrink-0">State:</span>
+                  <span className="text-xs font-semibold text-slate-600 shrink-0">State:</span>
                   <select
                     value={selectedHospitalState}
                     onChange={(e) => setSelectedHospitalState(e.target.value)}
@@ -341,7 +359,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                         <h3 className="text-xl font-black text-slate-900 group-hover:text-rose-600 transition-colors">
                           {hospital.name}
                         </h3>
-                        <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                        <div className="text-xs text-slate-600 flex items-center gap-1.5 mt-1">
                           <MapPin className="w-3.5 h-3.5 text-rose-600" />
                           <span>{hospital.city}, {hospital.state}</span>
                         </div>
@@ -357,7 +375,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                       <span>{hospital.eb3SponsorshipTrack}</span>
                     </div>
 
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       <strong>System Type:</strong> {hospital.systemType}
                     </p>
 
@@ -404,7 +422,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
                     Direct-Hire Hospital Outreach Pitch (Citing Schedule A)
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Send this pre-formatted email to hospital nurse recruiters and Chief Nursing Officers (CNOs) explaining your direct PERM exemption.
                   </p>
                 </div>
@@ -481,7 +499,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 <h2 className="text-2xl font-bold text-slate-900 mt-1">
                   How EB-3 Schedule A Green Card Sponsorship Works (20 CFR § 656.5)
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   Unlike tech or engineering roles that require a 12–18 month DOL PERM labor market test, Professional Registered Nurses are pre-certified as a nationwide shortage occupation.
                 </p>
               </div>
@@ -490,7 +508,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-600 font-bold flex items-center justify-center">1</div>
                   <h4 className="font-bold text-slate-900 text-sm">Pass NCLEX-RN & Get CES</h4>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Pass the National Council Licensure Examination through a foreign-friendly state board (e.g. NY, IL, TX) and order your CGFNS Credentials Evaluation Service (CES) Professional Report.
                   </p>
                 </div>
@@ -498,7 +516,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-600 font-bold flex items-center justify-center">2</div>
                   <h4 className="font-bold text-slate-900 text-sm">Secure CGFNS VisaScreen</h4>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Complete your English proficiency test (IELTS 6.5 overall / OET Grade B / TOEFL 83) and obtain your Section 343 VisaScreen Healthcare Certificate (INA § 212(a)(5)(C)).
                   </p>
                 </div>
@@ -506,7 +524,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
                 <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-700 font-bold flex items-center justify-center">3</div>
                   <h4 className="font-bold text-slate-900 text-sm">Direct Form I-140 Filing</h4>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     The hospital posts an internal Notice of Filing for 10 consecutive business days and files Form I-140 directly with USCIS with an uncertified ETA-9089. No individual PERM delay.
                   </p>
                 </div>
@@ -581,14 +599,43 @@ Registered Nurse (NCLEX-RN Licensed)`;
             </div>
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
               <h3 className="text-sm font-bold text-[#0F172A]">Which resume format do US hospital nurse recruiters prefer?</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 Use a clean A4/Letter clinical format highlighting NCLEX-RN, unit acuity, patient ratios, and VisaScreen status—download our{' '}
-                <Link href="/resume-templates/registered-nurse-eb3-resume" className="text-[#2563EB] font-semibold hover:underline">
+                <Link href="/resume-templates/registered-nurse-eb3-resume" className="text-blue-700 font-semibold hover:underline">
                   Registered Nurse EB-3 Template
                 </Link>
                 .
               </p>
             </div>
+          </div>
+
+          <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+              Official US Immigration &amp; Nursing Licensure Sources
+            </h3>
+            <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li>
+                <a href="https://www.uscis.gov/policy-manual/volume-6-part-e-chapter-7" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  USCIS Policy Manual: Schedule A Designation (uscis.gov)
+                </a>{' '}
+                — Group I statutory exemption from individual DOL PERM certification.
+              </li>
+              <li>
+                <a href="https://www.dol.gov/agencies/eta/foreign-labor/programs/permanent" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  US DOL Permanent Labor Certification &amp; 20 CFR § 656.5 (dol.gov)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.cgfns.org/services/certification/visascreen-visa-credentials-assessment/" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  CGFNS VisaScreen® Credentials Assessment (cgfns.org)
+                </a>{' '}
+                &amp;{' '}
+                <a href="https://www.ncsbn.org/compacts/nurse-licensure-compact.page" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  NCSBN Nurse Licensure Compact (ncsbn.org)
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
 

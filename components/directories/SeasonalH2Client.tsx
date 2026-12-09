@@ -101,25 +101,39 @@ ${name}`;
     <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
 
-        {/* Header Breadcrumbs & Banner */}
-        <div className="text-center space-y-4 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider">
-            <Tractor className="w-4 h-4 text-amber-700" />
-            DOL 20 CFR § 655 Certified Seasonal Gateway
+        {/* Branded Executive Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-semibold uppercase tracking-wider">
+              <Tractor className="w-4 h-4 text-amber-300" />
+              DOL 20 CFR § 655 Certified Seasonal Gateway
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              H-2B &amp; H-2A Visa Sponsorship Jobs &amp; Seasonal Employer Directory
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Direct access to DOL-certified H-2A agricultural, H-2B hospitality, landscaping, seafood, and logistics/trucking employers. Track state harvest calendars, verify Adverse Effect Wage Rates (AEWR), and protect yourself from illegal recruitment fee scams.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1 text-xs font-semibold">
+              <Link
+                href="/tools/scam-checker"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 hover:bg-amber-300 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Verify H-2A/H-2B Job Offer (Zero-Fee Check)
+              </Link>
+              <Link
+                href="/tools/visa-checker"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
+              >
+                Search H-1B Sponsoring Companies &rarr;
+              </Link>
+            </div>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-            H-2A & H-2B Certified Seasonal Employers <br className="hidden sm:inline" />
-            <span className="text-emerald-700">
-              & US State Harvest Calendar Directory
-            </span>
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Direct access to verified agricultural, seafood processing, ski resort, and hospitality employers. Track peak crop harvest cycles by state, verify Adverse Effect Wage Rates ($15.50–$19.75/hr), and protect yourself from illegal recruiter fee scams.
-          </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-white border border-slate-200 rounded-2xl max-w-2xl mx-auto shadow-xs">
           {[
             { id: 'calendar', label: 'State Harvest & Seasonality Calendar', icon: Calendar },
             { id: 'employers', label: 'Certified Employer Directory', icon: Building2 },
@@ -132,8 +146,8 @@ ${name}`;
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   activeTab === tab.id
-                    ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#0F172A] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -147,71 +161,71 @@ ${name}`;
         {activeTab === 'calendar' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             {/* Search */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-xs">
               <div className="relative flex-grow">
-                <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+                <Search className="w-4 h-4 text-slate-600 absolute left-4 top-3.5" />
                 <input
                   type="text"
                   placeholder="Search by state or crop (e.g. Washington, Apples, California, Cherries, Alaska Salmon)..."
                   value={searchState}
                   onChange={(e) => setSearchState(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-[#1D4ED8]"
                 />
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-slate-600 font-medium">
                 Guaranteed Adverse Effect Wage Rate (AEWR) applies to all H-2A workers.
               </div>
             </div>
 
-            {/* Calendar Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Calendar Cards (Executive Framed) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredCalendar.map((item) => (
                 <div
                   key={item.stateCode}
-                  className="bg-white border border-slate-200 rounded-3xl p-6 flex flex-col justify-between hover:border-slate-200 transition-all shadow-xl group"
+                  className="usc-card-hover bg-white border border-slate-200 border-t-2 border-t-[#1D4ED8] rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between">
+                  <div className="p-5 sm:p-6 space-y-4">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-xl font-black text-slate-900">{item.stateName}</h3>
-                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">
+                          <h3 className="text-lg font-extrabold text-[#0F172A] tracking-tight">{item.stateName}</h3>
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold">
                             {item.stateCode}
                           </span>
                         </div>
-                        <div className="text-xs text-amber-700 font-bold mt-1">
-                          AEWR Min Wage: ${item.aewrRate.toFixed(2)} / hour
+                        <div className="text-xs text-[#1D4ED8] font-bold mt-1">
+                          AEWR Min Wage: ${item.aewrRate.toFixed(2)}/hr
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30">
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 shrink-0">
                         {item.peakMonths}
                       </span>
                     </div>
 
-                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                    <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2 text-xs">
                       <div>
-                        <span className="text-slate-500 font-semibold">Primary Crops / Industries:</span>
-                        <div className="flex flex-wrap gap-1.5 mt-1">
+                        <span className="text-slate-600 font-semibold">Primary Crops / Industries:</span>
+                        <div className="flex flex-wrap gap-1.5 mt-1.5">
                           {item.primaryCrops.map((crop, idx) => (
-                            <span key={idx} className="bg-white border border-slate-200 text-slate-600 px-2 py-0.5 rounded text-[11px]">
+                            <span key={idx} className="bg-white border border-slate-200 text-slate-800 px-2 py-0.5 rounded text-[11px] font-medium">
                               {crop}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div className="pt-2 border-t border-slate-200">
-                        <span className="text-slate-500">Application Filing Window: </span>
-                        <span className="text-emerald-700 font-semibold">{item.h2aFilingWindow}</span>
+                        <span className="text-slate-600 font-medium">Filing Window: </span>
+                        <span className="text-emerald-800 font-semibold">{item.h2aFilingWindow}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-                    <span className="flex items-center gap-1 text-emerald-700">
+                  <div className="bg-slate-50/90 px-5 sm:px-6 py-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-700">
+                    <span className="flex items-center gap-1.5 text-emerald-800 font-semibold">
                       <Home className="w-3.5 h-3.5" /> Free Housing Required
                     </span>
-                    <span>DOL Certified</span>
+                    <span className="font-medium text-slate-600">DOL Certified</span>
                   </div>
                 </div>
               ))}
@@ -226,7 +240,7 @@ ${name}`;
             <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 <div className="relative flex-grow">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+                  <Search className="w-4 h-4 text-slate-600 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     placeholder="Search by company name, crop/service, or city..."
@@ -275,7 +289,7 @@ ${name}`;
                             {emp.visaType}
                           </span>
                         </div>
-                        <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                        <div className="text-xs text-slate-600 flex items-center gap-1.5 mt-1">
                           <MapPin className="w-3.5 h-3.5 text-amber-700" />
                           <span>{emp.city}, {emp.state}</span>
                         </div>
@@ -288,10 +302,10 @@ ${name}`;
 
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
                       <div className="text-slate-600 font-semibold">Crops & Services: {emp.primaryCropOrService}</div>
-                      <div className="text-slate-500">Peak Season: <strong className="text-amber-700">{emp.peakSeasonMonths}</strong></div>
+                      <div className="text-slate-600">Peak Season: <strong className="text-amber-700">{emp.peakSeasonMonths}</strong></div>
                     </div>
 
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {emp.description}
                     </p>
 
@@ -301,7 +315,7 @@ ${name}`;
                           <Home className="w-3.5 h-3.5" /> 100% Free Housing (20 CFR § 655)
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-500 border border-slate-200 text-[11px]">
+                        <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 border border-slate-200 text-[11px]">
                           <Home className="w-3.5 h-3.5" /> Subsidized Housing Available
                         </span>
                       )}
@@ -312,7 +326,7 @@ ${name}`;
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-                    <span className="text-xs text-slate-500">Direct Employer Application</span>
+                    <span className="text-xs text-slate-600">Direct Employer Application</span>
                     <a
                       href={emp.officialCareersUrl}
                       target="_blank"
@@ -336,7 +350,7 @@ ${name}`;
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
                     Direct Seasonal Application Cover Letter
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Apply directly to farm and resort hiring teams to establish your candidacy without middleman fees.
                   </p>
                 </div>
@@ -413,7 +427,7 @@ ${name}`;
                 <h2 className="text-2xl font-bold text-slate-900 mt-1">
                   Your Legal Rights Under DOL 20 CFR § 655 (H-2A & H-2B)
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   US federal law provides strict statutory guarantees to temporary foreign workers. Never pay illegal recruitment fees.
                 </p>
               </div>
@@ -423,7 +437,7 @@ ${name}`;
                   <div className="flex items-center gap-2 text-rose-600 font-bold text-sm">
                     <AlertTriangle className="w-4 h-4" /> 1. ZERO Recruitment Fees (Strict Law)
                   </div>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Under <strong>20 CFR § 655.135(k)</strong>, employers and their agents are prohibited from seeking or receiving payment of ANY KIND from prospective workers for recruitment, job placement, or visa processing fees.
                   </p>
                 </div>
@@ -432,7 +446,7 @@ ${name}`;
                   <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                     <Home className="w-4 h-4" /> 2. 100% Free Housing (H-2A Agricultural)
                   </div>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Under <strong>20 CFR § 655.122(d)</strong>, H-2A employers MUST provide certified, inspected housing at zero cost to workers who are not reasonably able to return to their residence within the same day.
                   </p>
                 </div>
@@ -441,7 +455,7 @@ ${name}`;
                   <div className="flex items-center gap-2 text-indigo-600 font-bold text-sm">
                     <Plane className="w-4 h-4" /> 3. Inbound & Outbound Travel Reimbursement
                   </div>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Once you complete 50% of the contract period, the employer must reimburse all reasonable inbound travel and daily subsistence costs. Outbound transportation back home must be paid upon contract completion.
                   </p>
                 </div>
@@ -450,7 +464,7 @@ ${name}`;
                   <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
                     <Clock className="w-4 h-4" /> 4. The 3/4 Work Guarantee
                   </div>
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     Under <strong>20 CFR § 655.122(i)</strong>, the employer must offer you total work hours equal to at least three-fourths (75%) of the workdays in the overall contract period, even if weather disrupts harvest.
                   </p>
                 </div>
@@ -535,14 +549,40 @@ ${name}`;
             </div>
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
               <h3 className="text-sm font-bold text-[#0F172A]">What resume should seasonal workers and tradespeople use?</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 Keep it to 1 A4 page listing physical/equipment skills, safety record, and full-season availability—see our{' '}
-                <Link href="/resume-templates/skilled-trades-electrician-welder-h2b" className="text-[#2563EB] font-semibold hover:underline">
+                <Link href="/resume-templates/skilled-trades-electrician-welder-h2b" className="text-blue-700 font-semibold hover:underline">
                   Skilled Trades H-2B Template
                 </Link>
                 .
               </p>
             </div>
+          </div>
+
+          <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+              Official US Department of Labor &amp; USCIS Sources
+            </h3>
+            <ul className="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+              <li>
+                <a href="https://flag.dol.gov/" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  US DOL Foreign Labor Application Gateway (flag.dol.gov)
+                </a>{' '}
+                — Official H-2A &amp; H-2B job order disclosures and AEWR wage floors.
+              </li>
+              <li>
+                <a href="https://www.dol.gov/agencies/whd/immigration/h2a" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  DOL Wage &amp; Hour Division: H-2A &amp; H-2B Worker Protections (dol.gov)
+                </a>{' '}
+                — Prohibits recruitment fees under 20 CFR § 655.135(j) &amp; § 655.20(o).
+              </li>
+              <li>
+                <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-non-agricultural-workers/cap-count-for-h-2b-nonimmigrants" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-medium underline">
+                  USCIS H-2B Cap Count &amp; Filing Updates (uscis.gov)
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
 

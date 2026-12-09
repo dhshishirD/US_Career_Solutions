@@ -7,20 +7,44 @@ import { getActiveJobs } from '@/lib/jobs-repository';
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: 'Schedule A Nurse Green Card & EB-3 Visa Sponsorship Jobs Directory',
+  title: 'Nurse Sponsorship Jobs & EB-3 Schedule A Green Card Hospitals (2026)',
   description:
-    'Explore direct-hire US hospitals offering EB-3 visa sponsorship jobs and Schedule A nurse green card sponsorship for international Registered Nurses (RNs).',
+    'Browse direct-hire US hospitals offering nurse sponsorship jobs and EB-3 visa sponsorship jobs under Schedule A (20 CFR § 656.5)—plus 50-state RN endorsement and CGFNS VisaScreen steps.',
   keywords: [
-    'schedule a nurse green card',
-    'nurse green card sponsorship',
     'nurse sponsorship jobs',
     'eb3 visa sponsorship jobs',
+    'schedule a nurse green card',
+    'nurse green card sponsorship',
     'rn visa sponsorship',
-    'nursing agencies that offer sponsorship',
+    'direct hire nurse sponsorship usa',
   ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/jobs/nursing-schedule-a-directory',
   },
+  openGraph: {
+    title: 'Nurse Sponsorship Jobs & EB-3 Schedule A Green Card Hospitals (2026)',
+    description:
+      'Direct-hire US hospitals offering EB-3 Schedule A nurse green card sponsorship, plus 50-state RN license endorsement rules for international nurses.',
+    url: 'https://www.uscareersolutions.online/jobs/nursing-schedule-a-directory',
+    siteName: 'US Career Solutions',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nurse Sponsorship Jobs & EB-3 Schedule A Green Card Directory',
+    description:
+      'Explore direct-hire US hospitals offering EB-3 nurse visa sponsorship and 50-state RN endorsement pathways.',
+  },
+};
+
+const BREADCRUMB_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.uscareersolutions.online' },
+    { '@type': 'ListItem', position: 2, name: 'US Jobs', item: 'https://www.uscareersolutions.online/jobs' },
+    { '@type': 'ListItem', position: 3, name: 'Nurse Sponsorship Jobs (EB-3)', item: 'https://www.uscareersolutions.online/jobs/nursing-schedule-a-directory' },
+  ],
 };
 
 export default async function NursingScheduleADirectoryPage() {
@@ -29,6 +53,10 @@ export default async function NursingScheduleADirectoryPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }}
+      />
       <NursingScheduleAClient />
       <LiveTrackJobsSection
         jobs={liveJobs}

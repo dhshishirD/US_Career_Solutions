@@ -44,18 +44,21 @@ export default function CompareUniversitiesClient({ universities }: Props) {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-      <div className="max-w-3xl">
-        <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-          <Scale className="w-3.5 h-3.5" />
-          Side-by-Side Comparison
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      {/* Branded Executive Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+            <Scale className="w-3.5 h-3.5 text-blue-300" />
+            Side-by-Side US University Comparison
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Compare Universities in USA: Stipends, Tuition Waivers &amp; Living Costs
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+            Compare US colleges and R1 universities side by side on Graduate Assistantship (GRA/GTA) stipends, 100% tuition remission, application fee waivers, and local cost of living before finalizing your shortlist.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          Compare US Universities &amp; Graduate Stipends
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Compare GRA/GTA living stipends, full tuition waivers, application fee waivers, and living costs side by side before choosing where to apply.
-        </p>
       </div>
 
       {/* Selectors */}
@@ -95,7 +98,7 @@ export default function CompareUniversitiesClient({ universities }: Props) {
         <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
-              <th className="py-4 px-5 font-semibold text-slate-500 w-1/5">Criteria</th>
+              <th className="py-4 px-5 font-semibold text-slate-600 w-1/5">Criteria</th>
               <th className="py-4 px-5 font-bold text-slate-900 w-2/5">{uniA.name}</th>
               <th className="py-4 px-5 font-bold text-slate-900 w-2/5">{uniB.name}</th>
             </tr>
@@ -209,20 +212,65 @@ export default function CompareUniversitiesClient({ universities }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
             <h3 className="text-sm font-bold text-[#0F172A]">How do I compare universities in the USA for full funding?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               Compare three numbers side by side: 100% tuition remission via GRA/GTA assistantships, the monthly stipend vs. local rent, and available application fee or GRE waivers.
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
             <h3 className="text-sm font-bold text-[#0F172A]">Which US colleges offer $0 application fees?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               Many top US departments waive $75–$125 application fees via virtual open houses or need-based requests. Browse all 20 verified schools in our{' '}
-              <Link href="/scholarships/fee-waiver-directory" className="text-[#2563EB] font-semibold hover:underline">
+              <Link href="/scholarships/fee-waiver-directory" className="text-blue-700 font-semibold hover:underline">
                 Fee Waiver Directory
               </Link>
               .
             </p>
           </div>
+        </div>
+
+        {/* Crawlable Full Matrix for Search & AI Engines */}
+        <div className="pt-4 border-t border-slate-200 space-y-3">
+          <h3 className="text-base font-bold text-slate-900">
+            All {universities.length} US Universities Quick Comparison Matrix
+          </h3>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full text-left text-xs border-collapse min-w-[640px]">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th className="p-3 font-semibold">University</th>
+                  <th className="p-3 font-semibold">Location</th>
+                  <th className="p-3 font-semibold">Avg. Stipend</th>
+                  <th className="p-3 font-semibold">Tuition Coverage</th>
+                  <th className="p-3 font-semibold">App Fee Waiver</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                {universities.map((u) => (
+                  <tr key={u.slug} className="hover:bg-slate-50">
+                    <td className="p-3 font-bold text-slate-900">
+                      <Link href={`/scholarships/university/${u.slug}`} className="text-blue-700 hover:underline">
+                        {u.name}
+                      </Link>
+                    </td>
+                    <td className="p-3">{u.city}, {u.state}</td>
+                    <td className="p-3 font-semibold text-emerald-700">{u.averageAnnualStipend}</td>
+                    <td className="p-3">{u.tuitionWaiverType}</td>
+                    <td className="p-3">{u.applicationFee.amount} ({u.applicationFee.waiverAvailable ? 'Waiver Available' : 'Standard'})</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-600">
+            Official federal data references:{' '}
+            <a href="https://nces.ed.gov/collegenavigator/" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline font-medium">
+              NCES College Navigator (ed.gov)
+            </a>{' '}
+            &amp;{' '}
+            <a href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline font-medium">
+              US Dept. of Education College Scorecard (ed.gov)
+            </a>.
+          </p>
         </div>
       </section>
     </div>
