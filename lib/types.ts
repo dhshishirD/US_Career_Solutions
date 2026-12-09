@@ -50,6 +50,11 @@ export interface JobPosting {
   sourceUrl: string;
   atsType?: 'greenhouse' | 'lever' | 'ashby' | 'workday' | 'usajobs' | 'direct';
   postedDate: string; // ISO string
+  slug?: string;
+  sourceName?: string;
+  lastVerifiedAt?: string;
+  expiresAt?: string;
+  isActive?: boolean;
   isFeatured?: boolean;
 }
 

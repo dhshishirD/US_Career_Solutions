@@ -1,5 +1,6 @@
 import { JobPosting, VisaSponsorshipType } from './types';
 import { lookupCompanySponsorship } from './sponsorship-db';
+import { buildJobSlug } from './jobs-repository';
 
 interface RawExternalJob {
   id?: string | number;
@@ -31,15 +32,19 @@ export function detectVisaSponsorship(
   const text = `${title} ${description} ${location}`.toLowerCase();
   const sponsorRec = lookupCompanySponsorship(company);
 
+  if (text.includes('no sponsorship') || text.includes('must have existing work authorization') || text.includes('us citizen or green card only') || text.includes('security clearance required') || text.includes('us only') || text.includes('u.s. only') || text.includes('must reside in the us')) {
+    return { type: 'Requires US Auth', confidence: 'high' };
+  }
+
   if (text.includes('contractor') || text.includes('w-8ben') || text.includes('anywhere in the world') || text.includes('global remote') || text.includes('worldwide') || text.includes('anywhere')) {
     return { type: 'US Remote (Contractor/W-8BEN)', confidence: 'high' };
   }
 
-  if (text.includes('cap-exempt') || text.includes('university') || text.includes('school of medicine') || (sponsorRec && sponsorRec.capExempt)) {
-    return { type: 'Cap-Exempt H-1B', confidence: 'high' };
+  if (text.includes('schedule a') || (text.includes('nurse') && text.includes('green card')) || text.includes('nclex')) {
+    return { type: 'Schedule A EB-3 Nurse', confidence: 'high' };
   }
 
-  if (text.includes('schedule a') || (text.includes('nurse') && text.includes('green card')) || text.includes('nclex')) {
+  if (text.includes('cap-exempt') || text.includes('university') || text.includes('school of medicine') || (sponsorRec && sponsorRec.capExempt)) {
     return { type: 'Cap-Exempt H-1B', confidence: 'high' };
   }
 
@@ -51,15 +56,11 @@ export function detectVisaSponsorship(
     return { type: 'H-1B Sponsor', confidence: sponsorRec ? 'high' : 'medium' };
   }
 
-  if (text.includes('no sponsorship') || text.includes('must have existing work authorization') || text.includes('us citizen or green card only') || text.includes('security clearance required')) {
-    return { type: 'Requires US Auth', confidence: 'high' };
-  }
-
   if (sponsorRec) {
     return { type: 'H-1B Sponsor', confidence: 'medium' };
   }
 
-  return { type: 'US Remote (Contractor/W-8BEN)', confidence: 'medium' };
+  return { type: 'Requires US Auth', confidence: 'unverified' };
 }
 
 export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
@@ -99,8 +100,16 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
                         item.title.toLowerCase().includes('assistant');
         const experienceLevel = isEntry ? 'Entry Level / Junior' : undefined;
 
+        const id = `ext-${item.id || Math.random().toString(36).substring(2, 9)}`;
+        const postedDate = item.publication_date || new Date().toISOString();
+        const nowIso = new Date().toISOString();
+        const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+        if (visaType === 'Requires US Auth') continue;
+
         newlyFetched.push({
-          id: `ext-${item.id || Math.random().toString(36).substring(2, 9)}`,
+          id,
+          slug: buildJobSlug(item.title, cName, id),
           title: item.title,
           company: cName,
           location: loc,
@@ -117,9 +126,13 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
             'Reliable workspace and motivation for distributed global teamwork'
           ],
           skills: ['Communication', 'Remote Collaboration', 'Problem Solving'],
+          sourceName: 'Remotive',
           sourceUrl: item.url || 'https://remotive.com',
           atsType: 'direct',
-          postedDate: item.publication_date || new Date().toISOString(),
+          postedDate,
+          lastVerifiedAt: nowIso,
+          expiresAt,
+          isActive: true,
           isFeatured: false
         });
       }
@@ -147,8 +160,16 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
         const desc = item.jobDescription ? item.jobDescription.replace(/<[^>]*>?/gm, ' ').slice(0, 1000) : '';
         const { type: visaType, confidence } = detectVisaSponsorship(cName, item.title, desc, loc);
 
+        const id = `jobicy-${item.id || Math.random().toString(36).substring(2, 9)}`;
+        const postedDate = item.pubDate || new Date().toISOString();
+        const nowIso = new Date().toISOString();
+        const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+        if (visaType === 'Requires US Auth') continue;
+
         newlyFetched.push({
-          id: `jobicy-${item.id || Math.random().toString(36).substring(2, 9)}`,
+          id,
+          slug: buildJobSlug(item.title, cName, id),
           title: item.title,
           company: cName,
           location: loc,
@@ -165,9 +186,13 @@ export async function fetchLiveRemoteAndUSJobs(): Promise<JobPosting[]> {
             'Independent problem solving in asynchronous work environments'
           ],
           skills: ['Remote Work', 'English Fluency', 'Specialized Knowledge'],
+          sourceName: 'Jobicy',
           sourceUrl: item.url || item.urlApply || 'https://jobicy.com',
           atsType: 'direct',
-          postedDate: item.pubDate || new Date().toISOString(),
+          postedDate,
+          lastVerifiedAt: nowIso,
+          expiresAt,
+          isActive: true,
           isFeatured: false
         });
       }

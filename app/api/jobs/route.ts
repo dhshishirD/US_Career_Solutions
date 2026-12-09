@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getJobsList } from '@/lib/jobs-data';
+import { getActiveJobs } from '@/lib/jobs-repository';
 
 const STATE_SYNONYMS: Record<string, string[]> = {
   california: ['ca', 'california', 'san francisco', 'los angeles', 'silicon valley', 'mountain view', 'sunnyvale'],
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
   const remoteOnly = searchParams.get('remote') === 'true';
   const minSalary = Number(searchParams.get('minSalary')) || 0;
 
-  const allJobs = getJobsList();
+  const allJobs = await getActiveJobs();
 
   const filtered = allJobs.filter(job => {
     if (rawQ) {
