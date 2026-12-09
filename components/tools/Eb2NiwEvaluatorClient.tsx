@@ -232,20 +232,22 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       
-      {/* Page Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-          <Scale className="w-4 h-4 text-indigo-600" />
-          USCIS Matter of Dhanasar 3-Prong Statutory Engine
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <Scale className="w-3.5 h-3.5 text-blue-300" />
+            USCIS Matter of Dhanasar 3-Prong Statutory Engine
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            EB-2 NIW National Interest Waiver Eligibility Evaluator
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Evaluate your <strong className="text-white">EB-2 National Interest Waiver (Self-Petition Green Card)</strong> profile against the three Matter of Dhanasar prongs under <strong className="text-white">8 CFR § 204.5(k)(2)</strong> without needing PERM labor certification.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          EB-2 NIW Profile Evaluator & Citation Scorer
-        </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Test your direct <strong>National Interest Waiver (Self-Petition Green Card)</strong> approval probability without needing an employer sponsor or PERM labor certification under <strong>8 CFR § 204.5(k)(2)</strong>.
-        </p>
       </div>
 
       {/* Main Grid: Input Form (Left) + Real-Time Evaluation (Right) */}
@@ -260,7 +262,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                 <GraduationCap className="w-5 h-5 text-indigo-600" />
                 Step 1: Baseline Educational Threshold
               </h2>
-              <span className="text-xs text-slate-400 font-medium">8 CFR § 204.5(k)</span>
+              <span className="text-xs text-slate-600 font-medium">8 CFR § 204.5(k)</span>
             </div>
 
             {/* Degree Selector */}
@@ -318,7 +320,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                   onChange={(e) => setCitations(Number(e.target.value))}
                   className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-medium">
+                <div className="flex justify-between text-[10px] text-slate-600 mt-1 font-medium">
                   <span>0 (Emerging)</span>
                   <span>50 (Solid NIW)</span>
                   <span>150+ (High Approval)</span>
@@ -340,7 +342,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                     onChange={(e) => setPapers(Math.max(0, Number(e.target.value)))}
                     className="w-full text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
                   />
-                  <span className="text-[10px] text-slate-400">Journals & Conferences</span>
+                  <span className="text-[10px] text-slate-600">Journals & Conferences</span>
                 </div>
 
                 <div>
@@ -355,7 +357,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                     onChange={(e) => setFirstAuthorPapers(Math.max(0, Number(e.target.value)))}
                     className="w-full text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
                   />
-                  <span className="text-[10px] text-slate-400">Lead Investigator</span>
+                  <span className="text-[10px] text-slate-600">Lead Investigator</span>
                 </div>
 
                 <div>
@@ -370,7 +372,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                     onChange={(e) => setPeerReviews(Math.max(0, Number(e.target.value)))}
                     className="w-full text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
                   />
-                  <span className="text-[10px] text-slate-400">8 CFR § 204.5 Standing</span>
+                  <span className="text-[10px] text-slate-600">8 CFR § 204.5 Standing</span>
                 </div>
               </div>
 
@@ -385,7 +387,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                   />
                   <div>
                     <div className="text-xs font-bold text-slate-900">Supported by U.S. Federal Grants</div>
-                    <div className="text-[10px] text-slate-500">NSF, NIH, DARPA, DOE, or DoD funding</div>
+                    <div className="text-[10px] text-slate-600">NSF, NIH, DARPA, DOE, or DoD funding</div>
                   </div>
                 </label>
 
@@ -398,7 +400,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
                   />
                   <div>
                     <div className="text-xs font-bold text-slate-900">3+ Independent Reference Letters</div>
-                    <div className="text-[10px] text-slate-500">From prominent non-collaborators</div>
+                    <div className="text-[10px] text-slate-600">From prominent non-collaborators</div>
                   </div>
                 </label>
               </div>
@@ -574,7 +576,7 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-slate-600">
             Need to explore H-1B timeline options or Cap-Exempt institutions while preparing your self-petition?
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -592,10 +594,18 @@ The Petitioner respectfully requests that USCIS approve this Immigrant Petition 
             </Link>
             <Link
               href="/guides/h1b-to-green-card-perm-i140-timeline-audit-guide-2026"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="text-xs font-bold text-[#1D4ED8] hover:underline transition-colors"
             >
               H-1B to Green Card Timeline Guide →
             </Link>
+            <a
+              href="https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-[#1D4ED8] hover:underline"
+            >
+              USCIS Policy Manual: EB-2 NIW (uscis.gov) →
+            </a>
           </div>
           <script
             type="application/ld+json"

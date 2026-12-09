@@ -121,7 +121,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
         
         {/* Breadcrumb & Statutory Authority Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
-          <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <nav className="flex items-center gap-2 text-xs font-semibold text-slate-600">
             <Link href="/" className="hover:text-amber-700 transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
             <Link href="/tools" className="hover:text-amber-700 transition-colors">Tools</Link>
@@ -134,61 +134,67 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
           </div>
         </div>
 
-        {/* Hero Title */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-amber-500/10 border border-amber-500/30 text-amber-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            2026 Statutory Compliance & Waiver Simulator
+        {/* Branded Executive Navy Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-300/30 text-amber-200 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              2026 Statutory Compliance &amp; Waiver Simulator
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              J-1 Visa 2-Year Rule (212e) Waiver &amp; Advisory Engine
+            </h1>
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+              Determine if you are subject to the INA § 212(e) two-year home-country physical presence requirement, evaluate 5 statutory waiver pathways, and prepare your DOS Form DS-3035 checklist.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            J-1 Visa 2-Year Rule <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">(212e) Waiver</span> & Advisory Engine
-          </h1>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Determine if you are legally subject to the two-year home-country physical presence requirement, simulate your waiver approval probability across 5 statutory pathways, and generate your DOS Form DS-3035 filing package.
-          </p>
         </div>
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 border-b border-slate-200 pb-4">
           <button
+            type="button"
             onClick={() => setActiveTab('diagnostic')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
               activeTab === 'diagnostic'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                : 'bg-slate-100/70 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+                ? 'bg-[#0F172A] text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] border border-slate-200'
             }`}
           >
             <Scale className="w-4 h-4" />
             1. 212(e) Diagnostic
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('pathways')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
               activeTab === 'pathways'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                : 'bg-slate-100/70 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+                ? 'bg-[#0F172A] text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] border border-slate-200'
             }`}
           >
             <FileText className="w-4 h-4" />
             2. 5 Waiver Pathways
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('conrad')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
               activeTab === 'conrad'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                : 'bg-slate-100/70 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+                ? 'bg-[#0F172A] text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] border border-slate-200'
             }`}
           >
             <Stethoscope className="w-4 h-4" />
             3. Conrad 30 Directory
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('memo')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
               activeTab === 'memo'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                : 'bg-slate-100/70 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+                ? 'bg-[#0F172A] text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] border border-slate-200'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -217,7 +223,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                 <Scale className="w-5 h-5 text-amber-700" />
                 Section 212(e) Subjectivity Diagnostic
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Answer these 5 criteria to inspect the statutory triggers under INA § 212(e) and Department of State regulations.
               </p>
 
@@ -325,7 +331,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                 
                 {/* Result Header Badge */}
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                     Statutory Determination
                   </span>
                   <span className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase ${
@@ -384,7 +390,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
 
                 {/* Recommended Next Action */}
                 <div className="space-y-3">
-                  <div className="text-xs font-semibold text-slate-500">
+                  <div className="text-xs font-semibold text-slate-600">
                     Recommended Next Action:
                   </div>
                   {verdictType !== 'NOT_SUBJECT' ? (
@@ -430,7 +436,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                   className={`p-4 rounded-xl border text-left transition-all ${
                     selectedWaiver === w.id
                       ? 'bg-amber-500/10 border-amber-500 text-slate-900 shadow-lg shadow-amber-500/10'
-                      : 'bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                      : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800'
                   }`}
                 >
                   <div className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">
@@ -439,8 +445,8 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                   <div className="text-sm font-bold text-slate-900 truncate">
                     {w.shortName}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-slate-500" />
+                  <div className="text-[11px] text-slate-600 mt-2 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-slate-600" />
                     <span>{w.processingTime}</span>
                   </div>
                 </button>
@@ -467,11 +473,11 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
 
                     <div className="flex flex-wrap gap-3">
                       <div className="bg-white border border-slate-200 rounded-xl p-3 text-center min-w-[120px]">
-                        <div className="text-[11px] text-slate-500 uppercase font-semibold">Success Rate</div>
+                        <div className="text-[11px] text-slate-600 uppercase font-semibold">Success Rate</div>
                         <div className="text-lg font-black text-emerald-700">{currentWaiver.successRate}</div>
                       </div>
                       <div className="bg-white border border-slate-200 rounded-xl p-3 text-center min-w-[120px]">
-                        <div className="text-[11px] text-slate-500 uppercase font-semibold">Filing Fees</div>
+                        <div className="text-[11px] text-slate-600 uppercase font-semibold">Filing Fees</div>
                         <div className="text-sm font-bold text-amber-700">{currentWaiver.filingFee}</div>
                       </div>
                     </div>
@@ -514,7 +520,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                   <div className="bg-gradient-to-r from-amber-500/10 via-slate-50 to-amber-500/10 border border-amber-500/20 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <div className="text-sm font-bold text-slate-900">Ready to prepare this waiver filing packet?</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Generate a complete Form DS-3035 barcode checklist and agency address template.</div>
+                      <div className="text-xs text-slate-600 mt-0.5">Generate a complete Form DS-3035 barcode checklist and agency address template.</div>
                     </div>
                     <button
                       onClick={() => setActiveTab('memo')}
@@ -540,7 +546,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                     <Stethoscope className="w-5 h-5 text-amber-700" />
                     Conrad State 30 Program Physician Directory
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Each U.S. State Health Department receives 30 J-1 waiver allocations per fiscal year for physicians committing to 3 years in HPSA/MUA shortage areas.
                   </p>
                 </div>
@@ -576,7 +582,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                       <div><strong>HPSA Rule:</strong> {st.hpsaRequirement}</div>
                     </div>
 
-                    <div className="text-[11px] text-slate-500 border-t border-slate-200 pt-2 flex items-center justify-between">
+                    <div className="text-[11px] text-slate-600 border-t border-slate-200 pt-2 flex items-center justify-between">
                       <span>Agency: {st.contactAgency}</span>
                     </div>
                   </div>
@@ -595,7 +601,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                   <Download className="w-5 h-5 text-amber-700" />
                   Customized J-1 212(e) Action Memorandum & DS-3035 Checklist
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Copy or print this structured compliance plan for your immigration attorney, employer, or home country embassy.
                 </p>
               </div>
@@ -648,7 +654,7 @@ Generated via US Career Solutions J-1 Waiver Advisory Engine (https://www.uscare
                 <BookOpen className="w-6 h-6 text-amber-700" />
                 Comprehensive Guide to J-1 Visa Section 212(e) & Waivers
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Statutory analysis under Immigration and Nationality Act (INA) § 212(e), 22 CFR § 41.62, and DOS Waiver Review Division guidelines.
               </p>
             </div>

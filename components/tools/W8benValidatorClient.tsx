@@ -156,21 +156,20 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
     <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-10">
 
-        {/* Header Breadcrumbs & Banner */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            IRS Statutory Compliance Engine (IRC §§ 1441, 1442, 894 & 862)
+        {/* Branded Executive Navy Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+              IRS Statutory Compliance Engine (IRC §§ 1441, 1442, 894 &amp; 862)
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              IRS Form W-8BEN Validator &amp; Tax Treaty Rate Checker
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Verify your Foreign Tax ID (FTIN), check double taxation treaty withholding rates (0% vs 30%), prevent wrongful US client withholding, and generate an IRS Form W-8BEN compliance checklist.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900">
-            Form W-8BEN Compliance Validator <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-              & Tax Treaty Rate Calculator
-            </span>
-          </h1>
-          <p className="max-w-3xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
-            Verify your Foreign Tax ID (FTIN), determine your exact double taxation treaty rate (0% vs 30%), avoid wrongful US client tax withholding, and generate a 1-click IRS compliance pack.
-          </p>
         </div>
 
         {/* Step Indicator */}
@@ -189,7 +188,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                   ? 'bg-emerald-500/20 border-emerald-400 text-emerald-700 shadow-lg shadow-emerald-500/10'
                   : currentStep > item.step
                   ? 'bg-white border-slate-200 text-slate-600 hover:border-slate-600'
-                  : 'bg-white border-slate-200 text-slate-500 cursor-not-allowed'
+                  : 'bg-white border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
               <div className="flex items-center justify-center gap-1.5">
@@ -211,7 +210,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
               <div className="border-b border-slate-200 pb-4">
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Step 1 of 4</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Entity Type & Physical Work Location</h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   IRS rules distinguish between individuals (W-8BEN), corporations (W-8BEN-E), and US persons (W-9).
                 </p>
               </div>
@@ -232,7 +231,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     </option>
                   ))}
                 </select>
-                <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <Globe2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span>
                     <strong>Treaty Status:</strong> {activeCountry.treatyName}
@@ -273,12 +272,12 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                       className={`p-4 rounded-2xl border text-left transition-all ${
                         entityType === option.id
                           ? 'bg-emerald-500/10 border-emerald-500 text-white shadow-md'
-                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-200'
                       }`}
                     >
                       <div className="font-bold text-sm text-slate-900">{option.title}</div>
                       <div className="text-xs font-semibold text-emerald-700 mt-0.5">{option.sub}</div>
-                      <div className="text-xs text-slate-500 mt-2 leading-relaxed">{option.desc}</div>
+                      <div className="text-xs text-slate-600 mt-2 leading-relaxed">{option.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -296,14 +295,14 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     className={`p-4 rounded-2xl border text-left transition-all ${
                       physicalLocation === '100_outside'
                         ? 'bg-emerald-500/10 border-emerald-500 text-white'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-sm text-emerald-700">
                       <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                       100% Outside the USA
                     </div>
-                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                       You never step foot in the US while working on the contract. Classified as <strong>Foreign-Source Income (0% US Withholding under IRC § 862)</strong>.
                     </p>
                   </button>
@@ -314,14 +313,14 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     className={`p-4 rounded-2xl border text-left transition-all ${
                       physicalLocation === 'partially_inside'
                         ? 'bg-amber-500/10 border-amber-500 text-slate-900'
-                        : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-sm text-amber-700">
                       <AlertTriangle className="w-4 h-4 text-amber-700" />
                       Partially or Fully on US Soil
                     </div>
-                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                       Any work performed while physically inside the US is US-Sourced Income (IRC § 861) and requires Form 8233 or payroll withholding.
                     </p>
                   </button>
@@ -346,7 +345,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
               <div className="border-b border-slate-200 pb-4">
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Step 2 of 4</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Foreign Tax Identifying Number (FTIN) Verification</h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   IRS Form W-8BEN Box 6a requires an authentic Foreign Tax ID issued by your home country. Without it, US payers must withhold 30%.
                 </p>
               </div>
@@ -372,7 +371,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     <h3 className="text-sm font-bold text-slate-900">
                       Box 6a: {activeCountry.ftinName} ({activeCountry.name})
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Format rule: {activeCountry.ftinDescription}
                     </p>
                   </div>
@@ -410,7 +409,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                         <AlertTriangle className="w-4 h-4" /> {ftinValidationStatus.message}
                       </span>
                     ) : (
-                      <span className="text-slate-500">
+                      <span className="text-slate-600">
                         Type your national tax identification number to test validity.
                       </span>
                     )}
@@ -431,7 +430,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     />
                     <div className="text-xs text-slate-600">
                       <span className="font-semibold text-slate-800">Box 6b: Check if FTIN not legally required in your jurisdiction</span>
-                      <p className="text-slate-500 mt-0.5 leading-relaxed">
+                      <p className="text-slate-600 mt-0.5 leading-relaxed">
                         ⚠️ CAUTION: Only check if your country’s tax authority does not issue tax numbers. Checking this without statutory grounds triggers mandatory 30% IRS backup withholding.
                       </p>
                     </div>
@@ -444,7 +443,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                 <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                 <div className="text-xs text-slate-600 space-y-1">
                   <div className="font-bold text-blue-700">Do you need a US SSN or ITIN in Box 5?</div>
-                  <p className="text-slate-500 leading-relaxed">
+                  <p className="text-slate-600 leading-relaxed">
                     <strong>NO.</strong> Non-resident alien remote contractors do NOT need a US Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN) in Box 5. Providing your foreign home-country tax ID in <strong>Box 6a</strong> is 100% compliant under Treas. Reg. § 1.1441-1(e)(4)(iv).
                   </p>
                 </div>
@@ -475,7 +474,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
               <div className="border-b border-slate-200 pb-4">
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Step 3 of 4</span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Income Classification & Part II Treaty Claims</h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   Correct classification prevents erroneous royalty or ECI withholding by US payroll departments.
                 </p>
               </div>
@@ -513,12 +512,12 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                       className={`p-4 rounded-2xl border text-left transition-all ${
                         incomeType === item.id
                           ? 'bg-emerald-500/10 border-emerald-500 text-white'
-                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-200'
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-200'
                       }`}
                     >
                       <div className="font-bold text-sm text-slate-900">{item.title}</div>
                       <div className="text-xs font-bold text-emerald-700 mt-1">{item.rate}</div>
-                      <p className="text-xs text-slate-500 mt-2 leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-slate-600 mt-2 leading-relaxed">{item.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -539,24 +538,24 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                 <div className="text-xs text-slate-600 space-y-3 leading-relaxed">
                   <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-slate-500">Line 9 (Treaty Country):</span>
+                      <span className="font-mono text-slate-600">Line 9 (Treaty Country):</span>
                       <span className="font-bold text-slate-900">{activeCountry.name}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-slate-500">Line 10 (Article & Paragraph):</span>
+                      <span className="font-mono text-slate-600">Line 10 (Article & Paragraph):</span>
                       <span className="font-bold text-emerald-700">
                         {incomeType === 'services' ? activeCountry.serviceTreatyArticle : activeCountry.royaltyTreatyArticle}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-slate-500">Applicable Withholding Rate:</span>
+                      <span className="font-mono text-slate-600">Applicable Withholding Rate:</span>
                       <span className="font-bold text-emerald-700 text-sm">
                         {incomeType === 'services' ? '0%' : `${activeCountry.hasTreaty ? activeCountry.royaltyWithholdingRate : 30}%`}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-slate-500">
+                  <p className="text-slate-600">
                     <strong>Statutory Authority:</strong> Under <strong>IRC § 894(a)</strong>, provisions of the US tax treaty take precedence over standard statutory 30% withholding rules under IRC § 1441.
                   </p>
                 </div>
@@ -608,7 +607,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                   </div>
 
                   <div className="shrink-0 bg-slate-50 px-5 py-3.5 rounded-2xl border border-slate-200 text-center">
-                    <div className="text-xs text-slate-500">Effective Rate</div>
+                    <div className="text-xs text-slate-600">Effective Rate</div>
                     <div className="text-3xl font-black text-emerald-700">{withholdingResult.rate}%</div>
                   </div>
                 </div>
@@ -635,19 +634,19 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
                     <div className="font-mono text-emerald-700 font-bold">Line 1: Name of Individual</div>
                     <div className="text-slate-900 font-medium">{fullName.trim() || '[Your Full Legal Name]'}</div>
-                    <div className="text-slate-500">Must exactly match passport and bank account holder name.</div>
+                    <div className="text-slate-600">Must exactly match passport and bank account holder name.</div>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
                     <div className="font-mono text-emerald-700 font-bold">Line 2: Country of Citizenship</div>
                     <div className="text-slate-900 font-medium">{activeCountry.name}</div>
-                    <div className="text-slate-500">Do not abbreviate country names.</div>
+                    <div className="text-slate-600">Do not abbreviate country names.</div>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
                     <div className="font-mono text-emerald-700 font-bold">Line 3: Permanent Residence Address</div>
                     <div className="text-slate-900 font-medium">[Your Physical Address in {activeCountry.name}]</div>
-                    <div className="text-slate-500">Cannot be a P.O. Box or US address (must be outside the US).</div>
+                    <div className="text-slate-600">Cannot be a P.O. Box or US address (must be outside the US).</div>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
@@ -655,13 +654,13 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                     <div className="text-slate-900 font-mono font-bold">
                       {ftinNotRequired ? 'N/A (Box 6b checked)' : (ftinInput.trim() || `[Your ${activeCountry.ftinName}]`)}
                     </div>
-                    <div className="text-slate-500">{activeCountry.ftinName} issued by local tax department.</div>
+                    <div className="text-slate-600">{activeCountry.ftinName} issued by local tax department.</div>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
                     <div className="font-mono text-emerald-700 font-bold">Line 9: Treaty Country Claim</div>
                     <div className="text-slate-900 font-medium">{activeCountry.hasTreaty ? activeCountry.name : 'N/A'}</div>
-                    <div className="text-slate-500">Beneficial owner is a tax resident of treaty nation.</div>
+                    <div className="text-slate-600">Beneficial owner is a tax resident of treaty nation.</div>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
@@ -671,7 +670,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                         ? `${activeCountry.serviceTreatyArticle} - 0% Withholding`
                         : `${activeCountry.royaltyTreatyArticle}`}
                     </div>
-                    <div className="text-slate-500">Specific article specifying zero/reduced rate for remote earnings.</div>
+                    <div className="text-slate-600">Specific article specifying zero/reduced rate for remote earnings.</div>
                   </div>
                 </div>
               </div>
@@ -684,7 +683,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
                       <Sparkles className="w-4 h-4 text-emerald-700" />
                       1-Click US Client Cover Memo (Attach to Email)
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       Copy and send this statutory memo to your US client's Accounts Payable department along with your completed W-8BEN.
                     </p>
                   </div>
@@ -768,7 +767,7 @@ Form W-8BEN is valid for three full calendar years under Treas. Reg. § 1.1441-1
             W-8BEN Compliance & IRS Statutory FAQ
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-500 leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
             <div className="space-y-1.5">
               <h4 className="font-bold text-slate-800 text-sm">How long is Form W-8BEN valid?</h4>
               <p>

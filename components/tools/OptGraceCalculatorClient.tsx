@@ -86,23 +86,22 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 shadow-sm">
-          <Calendar className="w-4 h-4 text-indigo-600" />
-          Official 8 CFR § 214.2(f)(10) USCIS Rules
+      {/* Branded Executive Navy Hero */}
+      <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 text-blue-200 px-3.5 py-1 rounded-full text-xs font-semibold mb-4">
+            <Calendar className="w-3.5 h-3.5 text-blue-300" />
+            8 CFR § 214.2(f)(10) USCIS OPT &amp; SEVIS Rules
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            F-1 OPT, STEM OPT &amp; 60-Day Grace Period Calculator
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+            Compute your exact <strong className="text-white">60-day departure deadline</strong>, track your <strong className="text-white">90/150-day unemployment clock</strong>, and plan your SEVIS transfer or STEM OPT filing windows.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          F-1 OPT Grace Period & <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
-            SEVIS Transfer Timeline Calculator
-          </span>
-        </h1>
-        <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Never risk unlawful presence. Compute your exact <strong>60-day departure deadline</strong>, track your <strong>90/150-day unemployment clock</strong>, and calculate your Day 1 CPT SEVIS release windows.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
@@ -125,7 +124,7 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
               onChange={(e) => setEadEndDate(e.target.value)}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-            <p className="text-[11px] text-slate-500 mt-1">Found on "Card Expires" field of your Form I-766 EAD card.</p>
+            <p className="text-[11px] text-slate-600 mt-1">Found on "Card Expires" field of your Form I-766 EAD card.</p>
           </div>
 
           {/* OPT Type Selection */}
@@ -175,7 +174,7 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
               onChange={(e) => setUnemploymentDaysUsed(parseInt(e.target.value))}
               className="w-full accent-indigo-600 cursor-pointer"
             />
-            <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1">
+            <div className="flex items-center justify-between text-[11px] text-slate-600 mt-1">
               <span>0 Days</span>
               <span>Max: {optType === 'initial' ? '90 Days' : '150 Days'}</span>
             </div>
@@ -214,12 +213,12 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
               {/* Card 2: Remaining Unemployment Clock */}
               <div className="bg-white border-2 border-slate-200 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 flex items-center justify-between">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1 flex items-center justify-between">
                     <span>Unemployment Buffer</span>
                     <span className="text-[11px] font-bold text-indigo-600">{results.unemploymentPercentage}% Used</span>
                   </div>
                   <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-                    {results.remainingUnemploymentDays} <span className="text-base font-normal text-slate-500">Days Left</span>
+                    {results.remainingUnemploymentDays} <span className="text-base font-normal text-slate-600">Days Left</span>
                   </div>
                 </div>
                 
@@ -289,7 +288,7 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
                     <ShieldCheck className="w-5 h-5 text-emerald-400" />
                     7 Mandatory RFE Maintenance of Status Documents
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1">Keep these ready in case USCIS issues an RFE on your change of status.</p>
+                  <p className="text-xs text-slate-600 mt-1">Keep these ready in case USCIS issues an RFE on your change of status.</p>
                 </div>
 
                 <button

@@ -24,11 +24,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free US Visa, Salary & Immigration Compliance Tools | US Career Solutions',
-    description: 'Statutory immigration calculators, waiver advisors, and AI ATS scanners for international professionals.',
+    description: 'Statutory immigration calculators, waiver advisors, and ATS scanners for international professionals.',
     url: 'https://www.uscareersolutions.online/tools',
     siteName: 'US Career Solutions',
     type: 'website',
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free US Visa, Salary & Immigration Compliance Tools (2026)',
+    description: 'H-1B sponsor checker, US salary tax calculator, EB-1A/EB-2 NIW evaluators, and ATS scanner.',
+  },
 };
 
 const TOOLS = [

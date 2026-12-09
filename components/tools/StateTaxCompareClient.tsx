@@ -113,7 +113,7 @@ export default function StateTaxComparePage() {
 
       <div className="max-w-6xl mx-auto">
         {/* Navigation */}
-        <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8 font-medium">
+        <nav className="flex items-center gap-2 text-sm text-slate-600 mb-8 font-medium">
           <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
           <span>/</span>
           <Link href="/jobs" className="hover:text-slate-900 transition-colors">Jobs</Link>
@@ -123,29 +123,28 @@ export default function StateTaxComparePage() {
           <span className="text-blue-600">State Tax & Relocation Comparison</span>
         </nav>
 
-        {/* Hero Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 text-sm font-semibold mb-6">
-            <ArrowLeftRight className="w-4 h-4" />
-            <span>Interactive US Relocation & Tax Simulator</span>
+        {/* Branded Executive Navy Hero */}
+        <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-sm border border-slate-800">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-4">
+              <ArrowLeftRight className="w-3.5 h-3.5 text-blue-300" />
+              <span>Interactive US Relocation &amp; State Tax Simulator (2026)</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-3 leading-tight">
+              US State Income Tax &amp; Take-Home Salary Comparison Tool
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Compare net take-home pay, state tax rates (e.g., 0% in Texas vs 13.3% in California), median rent, and active H-1B sponsors side by side.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 mb-4">
-            US State Tax & Take-Home <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-              Salary Comparison Tool
-            </span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Compare actual net take-home pay, state tax rates (e.g. 0% in Texas vs 13.3% in California), median rent, and enterprise H-1B sponsors side-by-side.
-          </p>
         </div>
 
         {/* Controls Card */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 mb-10 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-10 shadow-xs">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
             {/* State A Select */}
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                 State A (Base Location)
               </label>
               <select
@@ -163,7 +162,7 @@ export default function StateTaxComparePage() {
 
             {/* State B Select */}
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                 State B (Comparison Location)
               </label>
               <select
@@ -181,11 +180,11 @@ export default function StateTaxComparePage() {
 
             {/* Annual Salary Input */}
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                 Annual Gross Salary ($ USD)
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-3.5 text-slate-500 font-bold">$</span>
+                <span className="absolute left-4 top-3.5 text-slate-600 font-bold">$</span>
                 <input
                   type="number"
                   step="5000"
@@ -220,34 +219,34 @@ export default function StateTaxComparePage() {
             </div>
 
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
-              <span className="text-xs text-slate-500 font-medium block">Net Annual Take-Home</span>
+              <span className="text-xs text-slate-600 font-medium block">Net Annual Take-Home</span>
               <span className="text-3xl sm:text-4xl font-black text-emerald-700">
                 ${Math.round(comparison.netA).toLocaleString()}
               </span>
-              <span className="text-xs text-slate-500 block mt-1">
+              <span className="text-xs text-slate-600 block mt-1">
                 ${Math.round(comparison.monthlyA).toLocaleString()} / month • {comparison.effectiveRateA}% Effective Tax
               </span>
             </div>
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Estimated State Income Tax</span>
+                <span className="text-slate-600">Estimated State Income Tax</span>
                 <span className="font-bold text-rose-600">
                   {comparison.taxA === 0 ? '$0 (Exempt)' : `-$${Math.round(comparison.taxA).toLocaleString()}`}
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Federal Tax + FICA</span>
+                <span className="text-slate-600">Federal Tax + FICA</span>
                 <span className="font-bold text-slate-600">
                   -${Math.round(comparison.fedTax + comparison.ficaTax).toLocaleString()}
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Median Monthly Rent</span>
+                <span className="text-slate-600">Median Monthly Rent</span>
                 <span className="font-bold text-slate-900">{stateA.stats.medianRent}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-slate-500">Top Tech Hub</span>
+                <span className="text-slate-600">Top Tech Hub</span>
                 <span className="font-bold text-blue-600">{stateA.keyHubs[0]}</span>
               </div>
             </div>
@@ -281,34 +280,34 @@ export default function StateTaxComparePage() {
             </div>
 
             <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
-              <span className="text-xs text-slate-500 font-medium block">Net Annual Take-Home</span>
+              <span className="text-xs text-slate-600 font-medium block">Net Annual Take-Home</span>
               <span className="text-3xl sm:text-4xl font-black text-emerald-700">
                 ${Math.round(comparison.netB).toLocaleString()}
               </span>
-              <span className="text-xs text-slate-500 block mt-1">
+              <span className="text-xs text-slate-600 block mt-1">
                 ${Math.round(comparison.monthlyB).toLocaleString()} / month • {comparison.effectiveRateB}% Effective Tax
               </span>
             </div>
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Estimated State Income Tax</span>
+                <span className="text-slate-600">Estimated State Income Tax</span>
                 <span className="font-bold text-rose-600">
                   {comparison.taxB === 0 ? '$0 (Exempt)' : `-$${Math.round(comparison.taxB).toLocaleString()}`}
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Federal Tax + FICA</span>
+                <span className="text-slate-600">Federal Tax + FICA</span>
                 <span className="font-bold text-slate-600">
                   -${Math.round(comparison.fedTax + comparison.ficaTax).toLocaleString()}
                 </span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-200">
-                <span className="text-slate-500">Median Monthly Rent</span>
+                <span className="text-slate-600">Median Monthly Rent</span>
                 <span className="font-bold text-slate-900">{stateB.stats.medianRent}</span>
               </div>
               <div className="flex justify-between py-2">
-                <span className="text-slate-500">Top Tech Hub</span>
+                <span className="text-slate-600">Top Tech Hub</span>
                 <span className="font-bold text-blue-600">{stateB.keyHubs[0]}</span>
               </div>
             </div>
@@ -338,20 +337,57 @@ export default function StateTaxComparePage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <div>
-                  <span className="text-xs text-slate-500 block font-medium">Net Take-Home Difference</span>
+                  <span className="text-xs text-slate-600 block font-medium">Net Take-Home Difference</span>
                   <span className={`text-lg font-bold ${comparison.netDifference >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
                     {comparison.netDifference >= 0 ? `+ $${Math.round(comparison.netDifference).toLocaleString()} / year in ${stateB.name}` : `- $${Math.round(Math.abs(comparison.netDifference)).toLocaleString()} / year in ${stateB.name}`}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500 block font-medium">Annual Rent Savings</span>
-                  <span className={`text-lg font-bold ${comparison.rentDifferenceAnnual <= 0 ? 'text-emerald-700' : 'text-slate-600'}`}>
+                  <span className="text-xs text-slate-600 block font-medium">Annual Rent Savings</span>
+                  <span className={`text-lg font-bold ${comparison.rentDifferenceAnnual <= 0 ? 'text-emerald-700' : 'text-slate-700'}`}>
                     {comparison.rentDifferenceAnnual < 0 ? `Save $${Math.round(Math.abs(comparison.rentDifferenceAnnual)).toLocaleString()} / yr in ${stateB.name}` : `+$${Math.round(comparison.rentDifferenceAnnual).toLocaleString()} / yr higher rent in ${stateB.name}`}
                   </span>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Official Sources & FAQ */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+          <h2 className="text-lg font-bold text-slate-900">State Tax &amp; Cost-of-Living Methodology</h2>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            This comparison pairs estimated state income tax rates with federal withholding and local rent benchmarks. For exact federal brackets, see{' '}
+            <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">
+              IRS Federal Tax Brackets (irs.gov)
+            </a>{' '}
+            and{' '}
+            <a href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer" className="text-[#1D4ED8] font-medium underline">
+              BLS Occupational Wage Statistics (bls.gov)
+            </a>, or run a full paycheck breakdown in our{' '}
+            <Link href="/tools/salary-tax-calculator" className="text-[#1D4ED8] font-semibold underline">
+              50-State Salary Tax Calculator
+            </Link>.
+          </p>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  {
+                    '@type': 'Question',
+                    name: 'Which US states have 0% state income tax for tech and healthcare workers?',
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: 'Texas, Washington, Florida, Nevada, Tennessee, South Dakota, Wyoming, Alaska, and New Hampshire do not levy a state wage income tax, though property and sales taxes still apply.',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
         </div>
       </div>
     </div>
