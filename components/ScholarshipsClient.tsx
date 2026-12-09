@@ -421,7 +421,6 @@ export default function ScholarshipsClient() {
                     Living Stipend: {item.stipendAmount}
                   </div>
                 )}
-                </div>
               </div>
 
               {/* Description */}
