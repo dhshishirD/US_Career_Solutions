@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { JobPosting, VisaSponsorshipType } from '@/lib/types';
 import { getMatchedKitForJob, getJobSlug } from '@/lib/job-matching';
+import OrgLogo from '@/components/OrgLogo';
 import DirectApplyModal from '@/components/DirectApplyModal';
 
 interface JobCardProps {
@@ -169,28 +170,30 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
   };
 
   return (
-    <div className="usc-card-hover bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 hover:border-[#0284C7]/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between relative">
-      <div>
-        {/* Top bar: Clean Category Text + Single Visa Pill + Actions */}
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              {job.category}
-            </span>
-            <span className="text-slate-300">·</span>
-            {getSponsorshipBadge(job.visaSponsorship)}
+    <div className="usc-card-hover bg-white rounded-2xl border border-slate-200 border-t-2 border-t-[#2563EB] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative">
+      <div className="p-5 sm:p-6 space-y-4">
+        {/* Top Organization Header + Verified Badge + Actions */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <OrgLogo name={job.company} url={job.sourceUrl} />
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-[#0F172A] truncate">{job.company}</div>
+              <div className="text-[11px] text-slate-500 truncate">
+                {job.category} · {timeAgo(job.postedDate)}
+              </div>
+            </div>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            <span className="text-[11px] text-slate-400 flex items-center gap-1 mr-1 whitespace-nowrap">
-              <Clock className="w-3 h-3" />
-              {timeAgo(job.postedDate)}
+            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#0284C7] whitespace-nowrap mr-1">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Verified {verifiedDate}
             </span>
 
             {/* Share Button */}
             <button
               onClick={() => setShowShareModal(!showShareModal)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-[#2563EB] hover:bg-blue-50 transition-colors"
               title="Share job on social media"
             >
               <Share2 className="w-4 h-4" />
@@ -199,11 +202,11 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
             {/* Bookmark Tracker Button */}
             <button
               onClick={toggleSave}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-50 transition-colors"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-[#2563EB] hover:bg-slate-50 transition-colors"
               title={saved ? 'Remove from tracker' : 'Save to tracker'}
             >
               {saved ? (
-                <BookmarkCheck className="w-4 h-4 text-blue-600 fill-blue-50" />
+                <BookmarkCheck className="w-4 h-4 text-[#2563EB] fill-blue-50" />
               ) : (
                 <Bookmark className="w-4 h-4" />
               )}
@@ -213,7 +216,7 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
 
         {/* Share Dropdown Box */}
         {showShareModal && (
-          <div className="mb-3 p-3 bg-slate-900 text-white rounded-xl shadow-xl flex items-center justify-between gap-3 text-xs animate-in fade-in duration-200">
+          <div className="p-3 bg-[#0F172A] text-white rounded-xl shadow-xl flex items-center justify-between gap-3 text-xs">
             <span className="font-bold text-slate-300">Share Job:</span>
             <div className="flex items-center gap-2">
               <a
@@ -254,99 +257,68 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
           </div>
         )}
 
-        {/* Title and Company */}
-        <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] leading-snug tracking-tight">
-          <Link href={`/jobs/${jobSlug}`} className="hover:text-[#2563EB] transition-colors">
-            {job.title}
-          </Link>
-        </h3>
-
-        <div className="flex items-center gap-x-2.5 gap-y-1 mt-2 text-xs sm:text-sm text-slate-600 flex-wrap">
-          <span className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
-            <Building2 className="w-3.5 h-3.5 text-slate-400" />
-            {job.company}
-          </span>
-          <span className="text-slate-300">·</span>
-          <span className="flex items-center gap-1 text-slate-500">
-            <MapPin className="w-3.5 h-3.5 text-slate-400" />
-            {job.location}
-          </span>
-          {job.salaryMin && (
-            <>
-              <span className="text-slate-300">·</span>
-              <span className="font-bold text-[#0284C7] whitespace-nowrap">
-                ${job.salaryMin.toLocaleString()} – ${job.salaryMax?.toLocaleString()}/yr
-              </span>
-            </>
-          )}
+        {/* Title & Description */}
+        <div>
+          <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] leading-snug tracking-tight">
+            <Link href={`/jobs/${jobSlug}`} className="hover:text-[#2563EB] transition-colors">
+              {job.title}
+            </Link>
+          </h3>
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
+            {job.description}
+          </p>
         </div>
 
-        {/* Trust & Freshness Line */}
-        <div className="mt-2.5 flex items-center gap-2 text-[11px] text-slate-500 flex-wrap">
-          <span className="inline-flex items-center gap-1 font-semibold text-[#0284C7]">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Verified {verifiedDate}
-          </span>
-          <span className="text-slate-300">·</span>
-          <span>Source: <strong className="text-slate-700">{sourceLabel}</strong></span>
-        </div>
-
-        {/* Short description */}
-        <p className="mt-3 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
-          {job.description}
-        </p>
-
-        {/* Skills tags (clean flat chips, no heavy borders) */}
-        {job.skills && job.skills.length > 0 && (
-          <div className="flex items-center gap-1.5 mt-3.5 flex-wrap">
-            {job.skills.slice(0, 4).map((skill, i) => (
-              <span
-                key={i}
-                className="text-[11px] font-medium bg-slate-100/90 text-slate-700 px-2.5 py-0.5 rounded-md"
-              >
-                {skill}
-              </span>
-            ))}
-            {job.skills.length > 4 && (
-              <span className="text-[11px] text-slate-400 pl-0.5">
-                +{job.skills.length - 4} more
-              </span>
-            )}
+        {/* Option B 3-Box Spec Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="bg-slate-50 rounded-xl px-3 py-2">
+            <div className="text-slate-400 font-medium">
+              {job.salaryMin ? 'Compensation' : 'Source'}
+            </div>
+            <div className="font-bold text-[#0F172A] mt-0.5 truncate">
+              {job.salaryMin
+                ? `$${job.salaryMin.toLocaleString()}–$${(job.salaryMax || job.salaryMin).toLocaleString()}`
+                : sourceLabel}
+            </div>
           </div>
-        )}
+
+          <div className="bg-slate-50 rounded-xl px-3 py-2">
+            <div className="text-slate-400 font-medium">Location</div>
+            <div className="font-semibold text-[#0F172A] mt-0.5 truncate">{job.location}</div>
+          </div>
+
+          <div className="bg-slate-50 rounded-xl px-3 py-2 col-span-2 sm:col-span-1">
+            <div className="text-slate-400 font-medium">Eligibility</div>
+            <div className="font-semibold text-[#2563EB] mt-0.5 truncate">{job.visaSponsorship}</div>
+          </div>
+        </div>
 
         {/* Expandable How-to-Apply Playbook */}
-        <div className="mt-4 pt-3 border-t border-slate-100">
+        <div className="pt-2 border-t border-slate-100">
           <button
             type="button"
             onClick={() => setShowPlaybook(!showPlaybook)}
-            className="flex items-center justify-between w-full text-xs font-bold text-slate-700 hover:text-blue-600 py-1"
+            className="flex items-center justify-between w-full text-xs font-semibold text-slate-600 hover:text-[#2563EB] py-1"
           >
             <span className="flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-              How to Apply & Win This Job (Success Checklist)
+              <Lightbulb className="w-3.5 h-3.5 text-[#F59E0B]" />
+              How to Apply &amp; Win This Job
             </span>
             {showPlaybook ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
 
           {showPlaybook && (
-            <div className="mt-2.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2.5">
+            <div className="mt-2 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
               <div className="flex items-start gap-2">
                 <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
                 <div>
-                  <strong>ATS Resume Match:</strong> Inject keywords: <span className="text-blue-600 font-semibold">{job.skills.slice(0, 3).join(', ')}</span>. Use our free AI scanner below.
+                  <strong>ATS Keywords:</strong> <span className="text-[#2563EB] font-semibold">{job.skills.slice(0, 3).join(', ')}</span>.
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
+                <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
                 <div>
-                  <strong>Cover Letter Tip:</strong> Highlight your experience in asynchronous communication and handling high-impact tasks independently.
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">3</span>
-                <div>
-                  <strong>Direct Recruiter Reachout:</strong> Send a 3-line note to {job.company}'s hiring manager on LinkedIn immediately after submitting.
+                  <strong>Prep Kit:</strong> Tailor your {matchedKit.resumeLabel} and attach the {matchedKit.coverLetterLabel}.
                 </div>
               </div>
             </div>
@@ -354,54 +326,43 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
         </div>
       </div>
 
-      {/* Action footer: Matched CV/Letter + Direct Official Apply */}
-      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      {/* Quiet Option B Action Footer */}
+      <div className="bg-slate-50/90 border-t border-slate-200/80 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div className="flex items-center gap-2.5 font-semibold text-slate-700 flex-wrap">
           <Link
             href={`/resume-templates/${matchedKit.resumeSlug}`}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F172A] bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
-            title="Open matching A4 Resume Template"
+            className="hover:text-[#2563EB] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
           >
-            <FileText className="w-3 h-3 text-[#2563EB]" />
+            <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
             {matchedKit.resumeLabel}
           </Link>
+          <span className="text-slate-300">|</span>
           <Link
             href={`/cover-letters/${matchedKit.coverLetterSlug}`}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F172A] bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap"
-            title="Open matching Cover Letter"
+            className="hover:text-[#2563EB] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
           >
-            <Mail className="w-3 h-3 text-[#0284C7]" />
+            <Mail className="w-3.5 h-3.5 text-[#0284C7]" />
             {matchedKit.coverLetterLabel}
           </Link>
+          <span className="text-slate-300">|</span>
           <Link
             href={`/tools/ats-scanner?jobTitle=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.company)}&desc=${encodeURIComponent(job.description)}`}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-[#0F172A] px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap"
-            title="Scan your resume against this job"
+            className="hover:text-[#2563EB] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
           >
-            <Sparkles className="w-3 h-3 text-[#F59E0B]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
             ATS
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 ml-auto">
-          <Link
-            href="/services"
-            className="text-[11px] font-semibold text-slate-500 hover:text-[#2563EB] transition-colors whitespace-nowrap"
-          >
-            1-on-1 Help
-          </Link>
-
-          <a
-            href={job.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] px-4 py-2 rounded-xl shadow-xs transition-all whitespace-nowrap"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>Direct Official Apply</span>
-            <ExternalLink className="w-3 h-3 opacity-85" />
-          </a>
-        </div>
+        <a
+          href={job.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E3A8A] text-white font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ml-auto"
+        >
+          <span>Direct Official Apply</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
       </div>
     </div>
   );
