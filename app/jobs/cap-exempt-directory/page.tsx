@@ -1,6 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import CapExemptClient from '@/components/directories/CapExemptClient';
+import LiveTrackJobsSection from '@/components/directories/LiveTrackJobsSection';
+import { getActiveJobs } from '@/lib/jobs-repository';
+
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: 'H-1B Cap-Exempt Employers & Jobs Directory (No Lottery)',
@@ -18,6 +22,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CapExemptDirectoryPage() {
-  return <CapExemptClient />;
+export default async function CapExemptDirectoryPage() {
+  const allJobs = await getActiveJobs(120);
+  const liveJobs = allJobs.filter((j) => j.visaSponsorship === 'Cap-Exempt H-1B');
+
+  return (
+    <>
+      <CapExemptClient />
+      <LiveTrackJobsSection
+        jobs={liveJobs}
+        trackTitle="Cap-Exempt H-1B"
+        trackSlug="cap-exempt-h1b"
+      />
+    </>
+  );
 }

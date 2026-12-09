@@ -1,6 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import NursingScheduleAClient from '@/components/directories/NursingScheduleAClient';
+import LiveTrackJobsSection from '@/components/directories/LiveTrackJobsSection';
+import { getActiveJobs } from '@/lib/jobs-repository';
+
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: 'Schedule A Nurse Green Card & EB-3 Visa Sponsorship Jobs Directory',
@@ -19,6 +23,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NursingScheduleADirectoryPage() {
-  return <NursingScheduleAClient />;
+export default async function NursingScheduleADirectoryPage() {
+  const allJobs = await getActiveJobs(120);
+  const liveJobs = allJobs.filter((j) => j.visaSponsorship === 'Schedule A EB-3 Nurse');
+
+  return (
+    <>
+      <NursingScheduleAClient />
+      <LiveTrackJobsSection
+        jobs={liveJobs}
+        trackTitle="Schedule A Nursing"
+        trackSlug="schedule-a-nursing"
+      />
+    </>
+  );
 }
