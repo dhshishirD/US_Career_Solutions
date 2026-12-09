@@ -9,8 +9,39 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.uscareersolutions.online/services',
   },
+  openGraph: {
+    title: '1-on-1 US Career, ATS Resume & Scholarship SOP Services',
+    description:
+      'Personalized US-format ATS resume tailoring, academic SOP editing, and 1-on-1 application guidance.',
+    url: 'https://www.uscareersolutions.online/services',
+    siteName: 'US Career Solutions',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '1-on-1 US Career, ATS Resume & Scholarship SOP Services',
+    description:
+      'US-format ATS resume tailoring and academic SOP editing starting from $10.',
+  },
+};
+
+const SERVICES_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.uscareersolutions.online' },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.uscareersolutions.online/services' },
+  ],
 };
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICES_SCHEMA) }}
+      />
+      <ServicesClient />
+    </>
+  );
 }

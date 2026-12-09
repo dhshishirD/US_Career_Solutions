@@ -9,8 +9,39 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.uscareersolutions.online/pricing',
   },
+  openGraph: {
+    title: 'Pricing Plans & Career Packages | US Career Solutions',
+    description:
+      'Transparent pricing for ATS resume tailoring, US job application support, and scholarship SOP reviews.',
+    url: 'https://www.uscareersolutions.online/pricing',
+    siteName: 'US Career Solutions',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Pricing Plans & Career Packages | US Career Solutions',
+    description:
+      'Transparent pricing for ATS resume tailoring and scholarship SOP reviews.',
+  },
+};
+
+const PRICING_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.uscareersolutions.online' },
+    { '@type': 'ListItem', position: 2, name: 'Pricing', item: 'https://www.uscareersolutions.online/pricing' },
+  ],
 };
 
 export default function PricingPage() {
-  return <PricingClient />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PRICING_SCHEMA) }}
+      />
+      <PricingClient />
+    </>
+  );
 }

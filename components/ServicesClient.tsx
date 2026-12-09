@@ -166,7 +166,7 @@ export default function ServicesPage() {
               <h2 className="text-lg font-bold text-slate-900 leading-snug">
                 {pkg.title}
               </h2>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                 {pkg.tagline}
               </p>
 
@@ -174,10 +174,10 @@ export default function ServicesPage() {
               <div className="mt-5 pb-5 border-b border-slate-100">
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl font-black text-slate-900">${pkg.priceUSD}</span>
-                  <span className="text-xs font-semibold text-slate-500 uppercase">USD</span>
+                  <span className="text-xs font-semibold text-slate-600 uppercase">USD</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-1 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-600 mt-1 font-medium">
+                  <Clock className="w-3.5 h-3.5 text-slate-600" />
                   {pkg.deliveryTime}
                 </div>
               </div>
@@ -265,7 +265,7 @@ export default function ServicesPage() {
 
             {/* Flexible Global Payment Badges */}
             <div className="pt-4 border-t border-slate-200">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">
                 Accepted Payment Methods (100% Secure in USD)
               </span>
               <div className="flex items-center gap-2 flex-wrap text-xs text-slate-700">
@@ -282,7 +282,7 @@ export default function ServicesPage() {
             <h3 className="text-lg font-bold text-slate-900 mb-1">
               Book Your Consultation
             </h3>
-            <p className="text-xs text-slate-500 mb-5">
+            <p className="text-xs text-slate-600 mb-5">
               Selected: <strong className="text-blue-600">{selectedPkg.title}</strong> (${selectedPkg.priceUSD} USD)
             </p>
 
@@ -386,7 +386,7 @@ export default function ServicesPage() {
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <p className="text-[11px] text-center text-slate-400">
+              <p className="text-[11px] text-center text-slate-600">
                 🔒 100% confidential. No spam. You will talk directly to our lead career specialist.
               </p>
             </form>
@@ -425,19 +425,19 @@ export default function ServicesPage() {
               </tr>
               <tr>
                 <td className="py-3.5 px-5 font-medium">1-Page US ATS Rewrite</td>
-                <td className="py-3.5 px-5 text-slate-400">DIY</td>
+                <td className="py-3.5 px-5 text-slate-600">DIY</td>
                 <td className="py-3.5 px-5 font-semibold text-emerald-700">Done-for-you (48h)</td>
                 <td className="py-3.5 px-5 font-semibold text-emerald-700">Done-for-you + LinkedIn</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-5 font-medium">Tailored Cover Letter / Cold Email</td>
-                <td className="py-3.5 px-5 text-slate-400">Templates only</td>
+                <td className="py-3.5 px-5 text-slate-600">Templates only</td>
                 <td className="py-3.5 px-5">Custom template</td>
                 <td className="py-3.5 px-5 font-semibold text-emerald-700">Custom + 15 target sponsors</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-5 font-medium">1-on-1 Strategy Call</td>
-                <td className="py-3.5 px-5 text-slate-400">—</td>
+                <td className="py-3.5 px-5 text-slate-600">—</td>
                 <td className="py-3.5 px-5">WhatsApp revisions</td>
                 <td className="py-3.5 px-5 font-semibold text-emerald-700">40-min live call + roadmap</td>
               </tr>
@@ -469,7 +469,7 @@ export default function ServicesPage() {
             <details key={i} className="group p-5">
               <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-sm text-slate-900">
                 <span>{faq.q}</span>
-                <ChevronDown className="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2" />
+                <ChevronDown className="w-4 h-4 text-slate-600 group-open:rotate-180 transition-transform shrink-0 ml-2" />
               </summary>
               <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">{faq.a}</p>
             </details>

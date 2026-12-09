@@ -46,8 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${state.name} Visa Sponsorship Jobs & Salary Guide 2026`,
       description: state.metaDescription,
       url: `https://www.uscareersolutions.online/jobs/states/${slug}`,
+      siteName: 'US Career Solutions',
       type: 'article',
-    }
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${state.name} Visa Sponsorship Jobs & Salary Guide 2026`,
+      description: state.metaDescription,
+    },
   };
 }
 

@@ -147,7 +147,7 @@ export default function PricingPage() {
 
               <div>
                 <h3 className="text-lg font-black text-slate-900">Free Explorer</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Foundational access for all candidates</p>
+                <p className="text-xs text-slate-600 mt-0.5">Foundational access for all candidates</p>
               </div>
 
               <div className="pt-2 border-t border-slate-100">
@@ -191,7 +191,7 @@ export default function PricingPage() {
                 <span>Start Free with Google</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <p className="text-[10px] text-slate-400 text-center mt-1.5 font-medium">
+              <p className="text-[10px] text-slate-600 text-center mt-1.5 font-medium">
                 No credit card required
               </p>
             </div>
@@ -215,7 +215,7 @@ export default function PricingPage() {
 
               <div>
                 <h3 className="text-lg font-black text-slate-900">Starter Pass</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Budget-friendly boost for serious applicants</p>
+                <p className="text-xs text-slate-600 mt-0.5">Budget-friendly boost for serious applicants</p>
               </div>
 
               <div className="pt-2 border-t border-slate-100">
@@ -260,7 +260,7 @@ export default function PricingPage() {
                 <span>Upgrade for {currency === 'USD' ? '$10' : '৳1,000'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-              <p className="text-[10px] text-slate-400 text-center mt-1.5 font-medium">
+              <p className="text-[10px] text-slate-600 text-center mt-1.5 font-medium">
                 Instant delivery to your dashboard
               </p>
             </div>
@@ -284,7 +284,7 @@ export default function PricingPage() {
 
               <div>
                 <h3 className="text-lg font-black text-slate-900">Fast-Track Pack</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Accelerate recruiter screens & reachouts</p>
+                <p className="text-xs text-slate-600 mt-0.5">Accelerate recruiter screens & reachouts</p>
               </div>
 
               <div className="pt-2 border-t border-slate-100">
@@ -329,7 +329,7 @@ export default function PricingPage() {
                 <span>Upgrade to Fast-Track</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-              <p className="text-[10px] text-slate-500 text-center mt-1.5 font-medium">
+              <p className="text-[10px] text-slate-600 text-center mt-1.5 font-medium">
                 Instant delivery to your dashboard
               </p>
             </div>
@@ -349,7 +349,7 @@ export default function PricingPage() {
 
               <div>
                 <h3 className="text-lg font-black text-slate-900">VIP Concierge</h3>
-                <p className="text-xs text-slate-500 mt-0.5">High volume, audit & dedicated advisory</p>
+                <p className="text-xs text-slate-600 mt-0.5">High volume, audit & dedicated advisory</p>
               </div>
 
               <div className="pt-2 border-t border-slate-100">
@@ -394,7 +394,7 @@ export default function PricingPage() {
                 <span>Get VIP Concierge</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-              <p className="text-[10px] text-slate-500 text-center mt-1.5 font-medium">
+              <p className="text-[10px] text-slate-600 text-center mt-1.5 font-medium">
                 Includes 1-on-1 strategy session
               </p>
             </div>
@@ -408,7 +408,7 @@ export default function PricingPage() {
             <h2 className="text-lg sm:text-xl font-black text-slate-900">
               Detailed Feature Comparison
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Compare package capabilities side-by-side
             </p>
           </div>
@@ -450,7 +450,7 @@ export default function PricingPage() {
                 </tr>
                 <tr>
                   <td className="p-4 sm:px-6 font-semibold text-slate-900">Recruiter Read Beacons</td>
-                  <td className="p-4 text-center text-slate-400">Standard</td>
+                  <td className="p-4 text-center text-slate-600">Standard</td>
                   <td className="p-4 text-center font-bold text-blue-700">Priority</td>
                   <td className="p-4 text-center font-bold text-purple-700">Instant Alert</td>
                 </tr>
@@ -493,7 +493,7 @@ export default function PricingPage() {
               <h3 className="text-base font-black text-slate-900">
                 U.S. Department of Labor (DOL) Compliance Guarantee
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Ethical, legally sound technology for global professionals
               </p>
             </div>
@@ -510,7 +510,7 @@ export default function PricingPage() {
             <h2 className="text-2xl font-black text-slate-900">
               Frequently Asked Questions
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Answers regarding billing, payment rails, and application credits
             </p>
           </div>
@@ -527,7 +527,7 @@ export default function PricingPage() {
                   {openFaq === idx ? (
                     <ChevronUp className="w-4 h-4 text-blue-600 shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-slate-600 shrink-0" />
                   )}
                 </button>
                 {openFaq === idx && (
