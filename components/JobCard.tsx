@@ -26,7 +26,7 @@ import {
   Mail
 } from 'lucide-react';
 import { JobPosting, VisaSponsorshipType } from '@/lib/types';
-import { getMatchedKitForJob } from '@/lib/job-matching';
+import { getMatchedKitForJob, getJobSlug } from '@/lib/job-matching';
 import DirectApplyModal from '@/components/DirectApplyModal';
 
 interface JobCardProps {
@@ -151,6 +151,7 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
   };
 
   const matchedKit = getMatchedKitForJob(job);
+  const jobSlug = getJobSlug(job);
   const verifiedDate = new Date(job.lastVerifiedAt || job.postedDate).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
@@ -255,7 +256,9 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
 
         {/* Title and Company */}
         <h3 className="text-base sm:text-[17px] font-bold text-[#0F172A] leading-snug tracking-tight">
-          {job.title}
+          <Link href={`/jobs/${jobSlug}`} className="hover:text-[#2563EB] transition-colors">
+            {job.title}
+          </Link>
         </h3>
 
         <div className="flex items-center gap-x-2.5 gap-y-1 mt-2 text-xs sm:text-sm text-slate-600 flex-wrap">

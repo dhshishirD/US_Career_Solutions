@@ -1,5 +1,19 @@
 import { JobPosting } from './types';
 
+export function getJobSlug(job: Pick<JobPosting, 'id' | 'title' | 'company' | 'slug'>): string {
+  if (job.slug) return job.slug;
+  const base = `${job.title}-${job.company}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 68);
+  const suffix = job.id
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+    .slice(-6);
+  return `${base}-${suffix || 'job'}`;
+}
+
 export interface MatchedApplicationKit {
   resumeSlug: string;
   resumeLabel: string;

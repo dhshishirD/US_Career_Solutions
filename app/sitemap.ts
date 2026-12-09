@@ -5,6 +5,9 @@ import { getJobsForState } from '@/lib/state-jobs';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
 import { US_COVER_LETTERS } from '@/lib/cover-letters-data';
+import { JOB_TRACKS } from '@/lib/job-tracks';
+import { INITIAL_JOBS } from '@/lib/jobs-data';
+import { getJobSlug } from '@/lib/job-matching';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.uscareersolutions.online';
@@ -298,5 +301,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes, ...coverLetterRoutes];
+  const jobTrackRoutes: MetadataRoute.Sitemap = JOB_TRACKS.map((t) => ({
+    url: `${baseUrl}/jobs/track/${t.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'daily',
+    priority: 0.92,
+  }));
+
+  const jobDetailRoutes: MetadataRoute.Sitemap = INITIAL_JOBS.map((j) => ({
+    url: `${baseUrl}/jobs/${getJobSlug(j)}`,
+    lastModified: j.postedDate || currentDate,
+    changeFrequency: 'daily',
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes, ...coverLetterRoutes, ...jobTrackRoutes, ...jobDetailRoutes];
 }
