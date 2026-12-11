@@ -153,12 +153,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/talent" className="hover:text-white transition-colors">
+                <Link href="/talent" rel="nofollow" className="hover:text-white transition-colors">
                   Talent Board
                 </Link>
               </li>
               <li>
-                <Link href="/recruiters" className="hover:text-white transition-colors">
+                <Link href="/recruiters" rel="nofollow" className="hover:text-white transition-colors">
                   For Recruiters
                 </Link>
               </li>
@@ -179,6 +179,31 @@ export default function Footer() {
               <li>
                 <Link href="/tools/salary-tax-calculator" className="hover:text-white transition-colors">
                   Salary &amp; Tax Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/lca-salary-search" className="hover:text-white transition-colors">
+                  H-1B LCA Salary Search
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/w8ben-validator" className="hover:text-white transition-colors">
+                  W-8BEN Tax Validator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/opt-grace-period-calculator" className="hover:text-white transition-colors">
+                  OPT Grace Period Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/j1-waiver-advisor" className="hover:text-white transition-colors">
+                  J-1 Waiver Advisor
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/state-tax-compare" className="hover:text-white transition-colors">
+                  US State Tax Compare
                 </Link>
               </li>
               <li>

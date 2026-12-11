@@ -52,7 +52,7 @@ export default function ResumeTemplatesPage() {
         name: 'Free US Resume Templates & American CV Library',
         url: 'https://www.uscareersolutions.online/resume-templates',
         description:
-          '26 free ATS-compliant US Letter resume and academic CV samples downloadable in Word (.docx) and PDF.',
+          `${US_RESUME_TEMPLATES.length} free ATS-compliant US Letter resume and academic CV samples downloadable in Word (.docx) and PDF.`,
         numberOfItems: US_RESUME_TEMPLATES.length,
         itemListElement: US_RESUME_TEMPLATES.map((tpl, idx) => ({
           '@type': 'ListItem',

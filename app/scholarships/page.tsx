@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import ScholarshipsClient from '@/components/ScholarshipsClient';
+import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 
 export const metadata: Metadata = {
   title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027)',
@@ -51,6 +53,8 @@ const FAQ_SCHEMA = {
 };
 
 export default function ScholarshipsPage() {
+  const universities = Object.values(UNIVERSITIES_SCHOLARSHIPS_DATA);
+
   return (
     <>
       <script
@@ -58,6 +62,27 @@ export default function ScholarshipsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
       />
       <ScholarshipsClient />
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            Browse All {universities.length} US University Funding &amp; Assistantship Guides
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Explore dedicated GRA/GTA tuition waiver details, minimum stipends, and application fee waiver policies by university:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {universities.map((uni) => (
+              <Link
+                key={uni.slug}
+                href={`/scholarships/university/${uni.slug}`}
+                className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors"
+              >
+                {uni.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

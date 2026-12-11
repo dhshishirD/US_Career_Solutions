@@ -334,6 +334,7 @@ export default async function StateDetailPage({ params }: Props) {
             </div>
             <Link 
               href={`/jobs?q=${encodeURIComponent(state.name)}`}
+              rel="nofollow"
               className="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
             >
               <span>Explore All Jobs</span>
@@ -352,6 +353,7 @@ export default async function StateDetailPage({ params }: Props) {
               <p className="text-slate-500 mb-4">Explore verified remote and enterprise sponsorship roles for {state.name}:</p>
               <Link 
                 href={`/jobs?q=${encodeURIComponent(state.name)}`}
+                rel="nofollow"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors"
               >
                 <Briefcase className="w-4 h-4" />

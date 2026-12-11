@@ -58,62 +58,62 @@ export default function GlassdoorDirectory() {
               </h4>
               <ul className="space-y-2 text-slate-400">
                 <li>
-                  <Link href="/jobs?q=Google" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Google" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Google US & Remote
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=OpenAI" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=OpenAI" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     OpenAI AI Evaluators
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Anthropic" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Anthropic" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Anthropic Safety & Research
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=DataAnnotation" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=DataAnnotation" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     DataAnnotation.tech (USD)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Outlier" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Outlier" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Outlier.ai AI Training
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Mayo%20Clinic" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Mayo%20Clinic" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Mayo Clinic Healthcare
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Johns%20Hopkins" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Johns%20Hopkins" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Johns Hopkins Medicine
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Amazon" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Amazon" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Amazon AWS & Tech
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Microsoft" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Microsoft" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Microsoft H-1B Roles
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Cleveland%20Clinic" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Cleveland%20Clinic" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Cleveland Clinic EB-3
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Automattic" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Automattic" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Automattic (W-8BEN)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Alignerr" className="hover:text-blue-400 transition-colors">
+                  <Link href="/jobs?q=Alignerr" rel="nofollow" className="hover:text-blue-400 transition-colors">
                     Alignerr AI Language Ops
                   </Link>
                 </li>
@@ -128,47 +128,47 @@ export default function GlassdoorDirectory() {
               </h4>
               <ul className="space-y-2 text-slate-400">
                 <li>
-                  <Link href="/jobs?q=California" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/california" className="hover:text-emerald-400 transition-colors">
                     California Tech & AI Hubs
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=New%20York" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/new-york" className="hover:text-emerald-400 transition-colors">
                     New York Finance & Tech
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Texas" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/texas" className="hover:text-emerald-400 transition-colors">
                     Texas (Austin & Dallas)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Washington" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/washington" className="hover:text-emerald-400 transition-colors">
                     Washington (Seattle Tech)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Massachusetts" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/massachusetts" className="hover:text-emerald-400 transition-colors">
                     Massachusetts (Boston Biotech)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Florida" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/florida" className="hover:text-emerald-400 transition-colors">
                     Florida Healthcare & Remote
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Illinois" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/illinois" className="hover:text-emerald-400 transition-colors">
                     Illinois (Chicago Metro)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=Georgia" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/georgia" className="hover:text-emerald-400 transition-colors">
                     Georgia (Atlanta Enterprise)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/jobs?q=North%20Carolina" className="hover:text-emerald-400 transition-colors">
+                  <Link href="/jobs/states/north-carolina" className="hover:text-emerald-400 transition-colors">
                     North Carolina (RTP Hub)
                   </Link>
                 </li>
@@ -203,8 +203,13 @@ export default function GlassdoorDirectory() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/learn?tab=salaries" className="hover:text-amber-400 transition-colors font-medium text-slate-300">
+                  <Link href="/tools/lca-salary-search" className="hover:text-amber-400 transition-colors font-medium text-slate-300">
                     DOL Level 2 Prevailing Wages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/guides/top-50-h1b-visa-sponsors-companies-list-2026" className="hover:text-amber-400 transition-colors">
+                    Top 50 H-1B Visa Sponsors (2026)
                   </Link>
                 </li>
                 <li>
@@ -258,47 +263,47 @@ export default function GlassdoorDirectory() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Stanford" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships/university/stanford-university" className="hover:text-purple-400 transition-colors">
                     Stanford Knight-Hennessy (100%)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Fulbright" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships?search=Fulbright" rel="nofollow" className="hover:text-purple-400 transition-colors">
                     Fulbright Foreign Student
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Berea" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships?search=Berea" rel="nofollow" className="hover:text-purple-400 transition-colors">
                     Berea College 100% Free Tuition
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Harvard" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships/university/harvard-university" className="hover:text-purple-400 transition-colors">
                     Harvard GSAS PhD Fellowships
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Purdue" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships/university/purdue-university" className="hover:text-purple-400 transition-colors">
                     Purdue GRA Research Assistantship
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Georgia%20Tech" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships/university/georgia-tech" className="hover:text-purple-400 transition-colors">
                     Georgia Tech GTA Tuition Waiver
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Yale" className="hover:text-purple-400 transition-colors">
-                    Yale University Need-Based Aid
+                  <Link href="/scholarships/university/uc-berkeley" className="hover:text-purple-400 transition-colors">
+                    UC Berkeley Graduate Funding
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=Princeton" className="hover:text-purple-400 transition-colors">
-                    Princeton Doctoral Fellowship
+                  <Link href="/scholarships/university/caltech" className="hover:text-purple-400 transition-colors">
+                    Caltech Graduate Fellowships
                   </Link>
                 </li>
                 <li>
-                  <Link href="/scholarships?search=MIT" className="hover:text-purple-400 transition-colors">
+                  <Link href="/scholarships/university/massachusetts-institute-of-technology" className="hover:text-purple-400 transition-colors">
                     MIT Presidential Fellowship
                   </Link>
                 </li>
