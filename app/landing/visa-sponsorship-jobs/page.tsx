@@ -5,6 +5,10 @@ import type { Metadata } from 'next';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 import JobCard from '@/components/JobCard';
 import ShareBar from '@/components/ShareBar';
+import { GUIDE_EDITORIAL_PACKS } from '@/lib/editorial-packs';
+import { EditorialPreviewsSection, EditorialDownloadsAndCta } from '@/components/EditorialTemplateShowcase';
+
+const VISA_PACK = GUIDE_EDITORIAL_PACKS['top-cap-exempt-h1b-sponsors-list-2026'];
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,11 +22,13 @@ export const metadata: Metadata = {
     siteName: "US Career Solutions",
     title: "Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)",
     description: "Browse US jobs with visa sponsorship: H-1B, cap-exempt university roles and Schedule A nursing. Each listing links to the employer's own page.",
+    images: [{ url: "https://www.uscareersolutions.online/images/guides/cap-exempt-h1b-ats-resume-templates-uscareersolutions.webp", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)",
     description: "Browse US jobs with visa sponsorship: H-1B, cap-exempt university roles and Schedule A nursing.",
+    images: ["https://www.uscareersolutions.online/images/guides/cap-exempt-h1b-ats-resume-templates-uscareersolutions.webp"],
   },
 };
 
@@ -54,6 +60,18 @@ export default function VisaSponsorshipJobsLandingPage() {
         }}
       />
       
+      {/* Branded 1200x630 Collage */}
+      <figure className="mb-10 border border-slate-200 overflow-hidden bg-slate-900">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={VISA_PACK.collageImage}
+          alt={VISA_PACK.collageCaption}
+          width={1200}
+          height={630}
+          className="w-full h-auto block"
+        />
+      </figure>
+
       {/* Branded Executive Navy Hero */}
       <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-sm border border-slate-800">
         <div className="max-w-3xl">
@@ -203,6 +221,9 @@ export default function VisaSponsorshipJobsLandingPage() {
           </a>
         </div>
       </div>
+
+      <EditorialPreviewsSection pack={VISA_PACK} />
+      <EditorialDownloadsAndCta pack={VISA_PACK} />
 
       <ShareBar
         title="Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)"

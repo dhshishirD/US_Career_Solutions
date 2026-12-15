@@ -15,6 +15,8 @@ import {
 import { MASTER_GUIDES, getGuideBySlug } from '@/lib/guides-data';
 import GuideInteractiveFeatures from './GuideInteractiveFeatures';
 import LiveCounterBadge from '@/components/LiveCounterBadge';
+import { GUIDE_EDITORIAL_PACKS } from '@/lib/editorial-packs';
+import { EditorialPreviewsSection, EditorialDownloadsAndCta } from '@/components/EditorialTemplateShowcase';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -36,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const editorialPack = GUIDE_EDITORIAL_PACKS[guide.slug];
+
   return {
     title: guide.title,
     description: guide.excerpt,
@@ -46,12 +50,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       url: `https://www.uscareersolutions.online/guides/${guide.slug}`,
       siteName: 'US Career Solutions',
-      publishedTime: guide.publishedDate
+      publishedTime: guide.publishedDate,
+      ...(editorialPack ? { images: [{ url: editorialPack.collageImage, width: 1200, height: 630, alt: editorialPack.collageCaption }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: guide.title,
       description: guide.excerpt,
+      ...(editorialPack ? { images: [editorialPack.collageImage] } : {}),
     },
     alternates: {
       canonical: `https://www.uscareersolutions.online/guides/${guide.slug}`,
@@ -67,11 +73,14 @@ export default async function GuideDetailPage({ params }: Props) {
     notFound();
   }
 
+  const editorialPack = GUIDE_EDITORIAL_PACKS[guide.slug];
+
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     'headline': guide.title,
     'description': guide.excerpt,
+    ...(editorialPack ? { 'image': [editorialPack.collageImage] } : {}),
     'datePublished': guide.publishedDate,
     'dateModified': guide.updatedDate,
     'keywords': guide.keywords.join(', '),
@@ -218,6 +227,20 @@ export default async function GuideDetailPage({ params }: Props) {
             </div>
           </div>
 
+          {/* Branded 1200x630 Collage as First Image for Social & Google Image Search */}
+          {editorialPack && (
+            <figure className="mb-8 border border-slate-200 overflow-hidden bg-slate-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={editorialPack.collageImage}
+                alt={editorialPack.collageCaption}
+                width={1200}
+                height={630}
+                className="w-full h-auto block"
+              />
+            </figure>
+          )}
+
           {/* Key Highlights Box */}
           <div className="mb-8 rounded-2xl bg-blue-50/60 border border-blue-200/80 p-5 sm:p-6">
             <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -270,6 +293,14 @@ export default async function GuideDetailPage({ params }: Props) {
               />
             );
           })()}
+
+          {/* Editorial Sample Previews + Grouped .docx Downloads & Service CTA */}
+          {editorialPack && (
+            <>
+              <EditorialPreviewsSection pack={editorialPack} />
+              <EditorialDownloadsAndCta pack={editorialPack} />
+            </>
+          )}
 
           {/* Embedded Interactive Tool CTA Card */}
           <div className="my-10 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">

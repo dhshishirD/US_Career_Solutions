@@ -5,6 +5,10 @@ import type { Metadata } from 'next';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 import JobCard from '@/components/JobCard';
 import ShareBar from '@/components/ShareBar';
+import { GUIDE_EDITORIAL_PACKS } from '@/lib/editorial-packs';
+import { EditorialPreviewsSection, EditorialDownloadsAndCta } from '@/components/EditorialTemplateShowcase';
+
+const REMOTE_PACK = GUIDE_EDITORIAL_PACKS['us-remote-jobs-w8ben'];
 
 export const metadata: Metadata = {
   alternates: {
@@ -24,11 +28,13 @@ export const metadata: Metadata = {
     siteName: "US Career Solutions",
     title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home",
     description: "Explore US remote contractor roles open to international applicants under IRS Form W-8BEN.",
+    images: [{ url: "https://www.uscareersolutions.online/images/landing/us-remote-w8ben-contractor-templates-uscareersolutions.webp", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "US Remote Jobs for Foreigners (W-8BEN) — Earn in USD",
     description: "Work for US companies remotely from abroad under IRS Form W-8BEN.",
+    images: ["https://www.uscareersolutions.online/images/landing/us-remote-w8ben-contractor-templates-uscareersolutions.webp"],
   },
 };
 
@@ -77,6 +83,18 @@ export default function USRemoteJobsLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(W8BEN_SCHEMA) }}
       />
       
+      {/* Branded 1200x630 Collage */}
+      <figure className="mb-10 border border-slate-200 overflow-hidden bg-slate-900">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={REMOTE_PACK.collageImage}
+          alt={REMOTE_PACK.collageCaption}
+          width={1200}
+          height={630}
+          className="w-full h-auto block"
+        />
+      </figure>
+
       {/* Branded Executive Navy Hero */}
       <div className="bg-gradient-to-br from-slate-900 via-[#0f172a] to-blue-950 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-sm border border-slate-800">
         <div className="max-w-3xl">
@@ -160,6 +178,9 @@ export default function USRemoteJobsLandingPage() {
           </Link>
         </div>
       </div>
+
+      <EditorialPreviewsSection pack={REMOTE_PACK} />
+      <EditorialDownloadsAndCta pack={REMOTE_PACK} />
 
       <ShareBar
         title="US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home (2026)"
