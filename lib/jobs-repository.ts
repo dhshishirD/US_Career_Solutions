@@ -1,6 +1,7 @@
 import { JobPosting } from './types';
 import { getJobsList } from './jobs-data';
 import { getAdminSupabase, getIngestSupabase } from './supabase-admin';
+import { stripHtml } from './ats-radar';
 
 export function buildJobSlug(title: string, company: string, id: string): string {
   const base = `${title}-${company}`
@@ -36,7 +37,7 @@ function mapDbRowToJob(row: Record<string, unknown>): JobPosting {
       'US Remote (Contractor/W-8BEN)',
     sponsorshipConfidence:
       (row.sponsorship_confidence as JobPosting['sponsorshipConfidence']) || 'medium',
-    description: String(row.description || ''),
+    description: stripHtml(String(row.description || '')),
     requirements: Array.isArray(row.requirements)
       ? (row.requirements as string[])
       : [],
