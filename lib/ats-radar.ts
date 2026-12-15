@@ -118,6 +118,28 @@ export function hasScamRedFlag(text: string): boolean {
   return SCAM_RED_FLAGS.some((flag) => lower.includes(flag));
 }
 
+const US_STATE_CODES =
+  'AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC';
+
+const NON_US_LOCATIONS_RX =
+  /\b(australia|sydney|melbourne|united kingdom|uk|london|manchester|canada|toronto|vancouver|montreal|germany|berlin|munich|france|paris|india|bengaluru|bangalore|mumbai|hyderabad|singapore|japan|tokyo|brazil|sao paulo|mexico|ireland|dublin|netherlands|amsterdam|poland|warsaw|krakow|spain|madrid|barcelona|israel|tel aviv|korea|seoul|china|beijing|shanghai|taiwan|apac|emea|latam|europe)\b/i;
+
+export function isUsOrGlobalRemoteLocation(location: string, title = ''): boolean {
+  const loc = location.trim();
+  const combined = `${loc} ${title}`;
+  if (/\b(worldwide|anywhere|global)\b/i.test(combined)) return true;
+
+  const hasUsSignal =
+    /\b(united states|usa|u\.s\.|u\.s\.a\.|us remote|remote - us|san francisco|new york|seattle|austin|boston|chicago|los angeles|atlanta|houston|denver|miami|san jose|palo alto|cambridge|baltimore|philadelphia|cleveland|rochester|ann arbor)\b/i.test(
+      loc
+    ) || new RegExp(`(?:,\\s*|\\s+)(?:${US_STATE_CODES})(?:\\b|\\s|\\)|$)`).test(loc);
+
+  if (hasUsSignal) return true;
+  if (NON_US_LOCATIONS_RX.test(combined)) return false;
+  if (/\bremote\b/i.test(loc)) return true;
+  return false;
+}
+
 function buildSlug(title: string, company: string, atsJobId: string): string {
   const base = `${title}-${company}`
     .toLowerCase()
@@ -582,7 +604,8 @@ export async function runAtsRadarBatch(options?: {
       const postings = await fetchCompanyAtsPostings(company);
       const validPostings = postings
         .filter((p) => isTrustedApplyUrl(p.official_apply_url, company.official_domain))
-        .filter((p) => !hasScamRedFlag(`${p.title} ${p.description_text}`));
+        .filter((p) => !hasScamRedFlag(`${p.title} ${p.description_text}`))
+        .filter((p) => isUsOrGlobalRemoteLocation(p.location, p.title));
 
       const currentIds = new Set(validPostings.map((p) => p.ats_job_id));
       const topPostings = validPostings.slice(0, maxJobsPerCompany);
