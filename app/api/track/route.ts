@@ -67,6 +67,25 @@ export async function POST(req: NextRequest) {
       country,
       is_new_visitor: isNewVisitor,
     });
+
+    if (eventType === 'pageview') {
+      await supabase.rpc('increment_site_counter', {
+        p_kind: 'view',
+        p_key: path,
+        p_delta: 1,
+      });
+    } else if (actionName) {
+      const lower = actionName.toLowerCase();
+      const counterKind =
+        lower.includes('download') || lower.includes('docx') || lower.includes('starter_pack')
+          ? 'download'
+          : 'tool';
+      await supabase.rpc('increment_site_counter', {
+        p_kind: counterKind,
+        p_key: actionName,
+        p_delta: 1,
+      });
+    }
   } catch {
     // Never fail user requests due to analytics
   }

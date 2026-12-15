@@ -4,6 +4,7 @@ import { Globe2, DollarSign, CheckCircle2, ShieldCheck, ArrowRight, Sparkles, Bu
 import type { Metadata } from 'next';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 import JobCard from '@/components/JobCard';
+import ShareBar from '@/components/ShareBar';
 
 export const metadata: Metadata = {
   alternates: {
@@ -160,6 +161,12 @@ export default function USRemoteJobsLandingPage() {
         </div>
       </div>
 
+      <ShareBar
+        title="US Remote Jobs for Foreigners (W-8BEN) — Earn in USD from Home (2026)"
+        url="https://www.uscareersolutions.online/landing/us-remote-jobs-w8ben"
+        subtitle="Share this W-8BEN remote USD jobs hub"
+        className="mt-8"
+      />
     </div>
   );
 }

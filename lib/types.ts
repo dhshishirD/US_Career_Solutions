@@ -48,7 +48,7 @@ export interface JobPosting {
   requirements: string[];
   skills: string[];
   sourceUrl: string;
-  atsType?: 'greenhouse' | 'lever' | 'ashby' | 'workday' | 'usajobs' | 'direct';
+  atsType?: 'greenhouse' | 'lever' | 'ashby' | 'workday' | 'icims' | 'custom_html' | 'usajobs' | 'direct';
   postedDate: string; // ISO string
   slug?: string;
   sourceName?: string;
@@ -56,6 +56,17 @@ export interface JobPosting {
   expiresAt?: string;
   isActive?: boolean;
   isFeatured?: boolean;
+  workMode?: 'Remote' | 'Hybrid' | 'Onsite' | 'Not stated';
+  salaryText?: string;
+  visaSponsorshipStated?: string;
+  h1bCapExempt?: boolean;
+  education?: string;
+  experienceYears?: string;
+  deadlineText?: string;
+  atsKeywords?: string[];
+  requiredDocuments?: string[];
+  aiSummaryHtml?: string;
+  reviewStatus?: 'pending' | 'active' | 'closed' | 'rejected';
 }
 
 export interface CompanySponsorshipRecord {

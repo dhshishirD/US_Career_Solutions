@@ -4,6 +4,7 @@ import { ShieldCheck, CheckCircle2, ArrowRight, Building2, Sparkles, HelpCircle 
 import type { Metadata } from 'next';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 import JobCard from '@/components/JobCard';
+import ShareBar from '@/components/ShareBar';
 
 export const metadata: Metadata = {
   alternates: {
@@ -203,6 +204,12 @@ export default function VisaSponsorshipJobsLandingPage() {
         </div>
       </div>
 
+      <ShareBar
+        title="Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)"
+        url="https://www.uscareersolutions.online/landing/visa-sponsorship-jobs"
+        subtitle="Share this US visa sponsorship jobs hub"
+        className="mt-8"
+      />
     </div>
   );
 }

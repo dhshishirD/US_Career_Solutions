@@ -1,12 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import ShareBar from '@/components/ShareBar';
 import { 
-  Share2, 
-  Check, 
-  Copy, 
-  Send, 
-  MessageCircle, 
   ThumbsUp, 
   ThumbsDown, 
   ChevronDown, 
@@ -28,7 +24,6 @@ interface Props {
 }
 
 export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }: Props) {
-  const [copied, setCopied] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [feedbackGiven, setFeedbackGiven] = useState<'yes' | 'no' | null>(null);
@@ -48,22 +43,6 @@ export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(guideUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleWhatsAppShare = () => {
-    const text = `🇺🇸 *${guideTitle}*\n\nRead this complete guide on US Career Solutions:\n👉 ${guideUrl}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-  };
-
-  const handleTelegramShare = () => {
-    const text = `🇺🇸 ${guideTitle}`;
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(guideUrl)}&text=${encodeURIComponent(text)}`, '_blank');
-  };
-
   return (
     <>
       {/* 1. Real-Time Reading Progress Bar */}
@@ -75,43 +54,12 @@ export default function GuideInteractiveFeatures({ guideTitle, guideSlug, faqs }
       </div>
 
       {/* 2. Interactive Share Bar */}
-      <div className="bg-slate-50 text-slate-900 rounded-2xl p-4 sm:p-5 my-8 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
-            <Share2 className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-sm font-bold text-slate-900">Found this guide helpful?</div>
-            <div className="text-xs text-slate-500">Share with fellow international job seekers &amp; students</div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <button
-            onClick={handleWhatsAppShare}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-95"
-          >
-            <MessageCircle className="w-4 h-4" />
-            WhatsApp
-          </button>
-
-          <button
-            onClick={handleTelegramShare}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-95"
-          >
-            <Send className="w-4 h-4" />
-            Telegram
-          </button>
-
-          <button
-            onClick={handleCopyLink}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-700 transition-all active:scale-95"
-          >
-            {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            {copied ? 'Copied!' : 'Copy Link'}
-          </button>
-        </div>
-      </div>
+      <ShareBar
+        title={guideTitle}
+        url={guideUrl}
+        subtitle="Share with fellow international job seekers & students"
+        className="my-8"
+      />
 
       {/* 3. Interactive FAQ Accordion Section (if available) */}
       {faqs && faqs.length > 0 && (

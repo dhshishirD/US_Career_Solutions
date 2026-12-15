@@ -19,6 +19,8 @@ import {
 import { getActiveJobs, getJobBySlug } from '@/lib/jobs-repository';
 import { getMatchedKitForJob } from '@/lib/job-matching';
 import OrgLogo from '@/components/OrgLogo';
+import LiveCounterBadge from '@/components/LiveCounterBadge';
+import ShareBar from '@/components/ShareBar';
 
 export const revalidate = 1800;
 
@@ -31,7 +33,7 @@ export async function generateMetadata({
   const job = await getJobBySlug(slug);
   if (!job) return {};
 
-  const title = `${job.title} at ${job.company} (${job.visaSponsorship})`;
+  const title = `${job.title} at ${job.company} — Salary Context, Visa & ATS Resume Guide (2026)`;
   const description = `Apply for ${job.title} at ${job.company} in ${job.location}. ${job.visaSponsorship} eligibility, verified ${new Date(
     job.lastVerifiedAt || job.postedDate
   ).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} from ${
@@ -140,6 +142,7 @@ export default async function JobDetailPage({
       description: job.description,
       datePosted: job.postedDate,
       validThrough: job.expiresAt,
+      directApply: true,
       employmentType: job.visaSponsorship === 'US Remote (Contractor/W-8BEN)' ? 'CONTRACTOR' : 'FULL_TIME',
       hiringOrganization: {
         '@type': 'Organization',
@@ -256,6 +259,57 @@ export default async function JobDetailPage({
                 {job.salaryPeriod === 'hour' ? 'USD/hr' : 'USD/yr'}
               </span>
             )}
+            <LiveCounterBadge kind="view" counterKey={`/jobs/${job.slug}`} />
+          </div>
+        </div>
+
+        {/* Verified Job Summary Table */}
+        <div className="rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="bg-slate-900 text-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center justify-between">
+            <span>Verified Job Fact Sheet</span>
+            <span className="text-slate-300 font-medium">Official Source Only</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs">
+            <div className="divide-y divide-slate-100">
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Employer</span>
+                <span className="font-bold text-slate-900 text-right">{job.company}</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Work Mode</span>
+                <span className="font-semibold text-slate-800 text-right">{job.workMode || (job.isRemote ? 'Remote' : 'Not stated')}</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Salary Stated</span>
+                <span className="font-semibold text-slate-800 text-right">
+                  {job.salaryMin
+                    ? `$${job.salaryMin.toLocaleString()}–$${(job.salaryMax || job.salaryMin).toLocaleString()}`
+                    : job.salaryText || 'Not stated in job posting'}
+                </span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Deadline</span>
+                <span className="font-semibold text-slate-800 text-right">{job.deadlineText || 'Not stated in job posting'}</span>
+              </div>
+            </div>
+            <div className="divide-y divide-slate-100">
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Visa / Route</span>
+                <span className="font-semibold text-blue-700 text-right">{job.visaSponsorshipStated || job.visaSponsorship}</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Education</span>
+                <span className="font-semibold text-slate-800 text-right">{job.education || 'Not stated in job posting'}</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">Experience</span>
+                <span className="font-semibold text-slate-800 text-right">{job.experienceYears || 'Not stated in job posting'}</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between gap-2">
+                <span className="text-slate-500 font-medium">ATS Platform</span>
+                <span className="font-semibold text-slate-800 uppercase text-right">{job.atsType || 'Direct Portal'}</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -332,16 +386,38 @@ export default async function JobDetailPage({
         {/* Safety & 1-on-1 Support */}
         <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
           <span>
-            Always verify offers and never pay placement fees.{' '}
-            <Link href="/tools/scam-checker" className="text-[#2563EB] font-semibold hover:underline">
-              Check an offer in Scam Checker →
+            Compare net take-home pay in{' '}
+            <Link href="/tools/salary-tax-calculator" className="text-[#2563EB] font-semibold hover:underline">
+              Salary &amp; Tax Calculator
+            </Link>{' '}
+            or check{' '}
+            <Link href="/tools/processing-times" className="text-[#2563EB] font-semibold hover:underline">
+              USCIS Processing Times
             </Link>
+            .
           </span>
-          <Link href="/services" className="font-semibold text-[#0F172A] hover:text-[#2563EB]">
-            Need 1-on-1 CV &amp; Application Help? →
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/services" className="font-semibold text-[#0F172A] hover:text-[#2563EB]">
+              ATS Resume Tailoring →
+            </Link>
+            <a
+              href={`https://wa.me/8801981505761?text=${encodeURIComponent(`Hi, I need help applying for ${job.title} at ${job.company}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+            >
+              WhatsApp Help
+            </a>
+          </div>
         </div>
       </div>
+
+      {/* Social Share Bar */}
+      <ShareBar
+        title={`${job.title} at ${job.company} (${job.visaSponsorship})`}
+        url={pageUrl}
+        subtitle="Share this verified US opportunity"
+      />
 
       {/* Job-Specific Application Playbook & SEO FAQs */}
       <section className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-xs space-y-6">

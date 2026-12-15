@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { MASTER_GUIDES, getGuideBySlug } from '@/lib/guides-data';
 import GuideInteractiveFeatures from './GuideInteractiveFeatures';
+import LiveCounterBadge from '@/components/LiveCounterBadge';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -193,6 +194,7 @@ export default async function GuideDetailPage({ params }: Props) {
                 </span>
                 <span>·</span>
                 <span>Updated {new Date(guide.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                <LiveCounterBadge kind="view" counterKey={`/guides/${guide.slug}`} />
               </div>
 
               <div className="flex items-center gap-2">

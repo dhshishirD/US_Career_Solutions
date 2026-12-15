@@ -298,6 +298,18 @@ export default function AdminClient() {
             </div>
             <div className="flex items-center gap-3">
               <Link
+                href="/admin/companies"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors"
+              >
+                Top-200 Companies
+              </Link>
+              <Link
+                href="/admin/jobs"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors"
+              >
+                AI Job Queue
+              </Link>
+              <Link
                 href="/"
                 className="inline-flex items-center gap-1 text-blue-100 hover:text-white transition-colors"
               >

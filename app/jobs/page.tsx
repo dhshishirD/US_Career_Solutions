@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import JobsClient from '@/components/JobsClient';
+import ShareBar from '@/components/ShareBar';
 
 export const metadata: Metadata = {
   title: 'US Visa Sponsorship Jobs & W-8BEN Remote USD Roles (2026)',
@@ -49,6 +50,13 @@ export default function JobsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JOBS_BREADCRUMB) }}
       />
       <JobsClient />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <ShareBar
+          title="US Visa Sponsorship Jobs & W-8BEN Remote USD Roles (2026)"
+          url="https://www.uscareersolutions.online/jobs"
+          subtitle="Share verified US visa sponsorship & remote USD jobs"
+        />
+      </div>
     </>
   );
 }

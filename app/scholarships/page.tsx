@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ScholarshipsClient from '@/components/ScholarshipsClient';
+import ShareBar from '@/components/ShareBar';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 
 export const metadata: Metadata = {
@@ -81,6 +82,13 @@ export default function ScholarshipsPage() {
               </Link>
             ))}
           </div>
+        </div>
+        <div className="mt-8">
+          <ShareBar
+            title="Fully Funded US Graduate Assistantships & Scholarships (2026–2027)"
+            url="https://www.uscareersolutions.online/scholarships"
+            subtitle="Share this funded US university assistantships directory"
+          />
         </div>
       </section>
     </>

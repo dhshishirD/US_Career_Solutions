@@ -43,11 +43,26 @@ function mapDbRowToJob(row: Record<string, unknown>): JobPosting {
     skills: Array.isArray(row.skills) ? (row.skills as string[]) : [],
     sourceName: row.source_name ? String(row.source_name) : 'Verified Portal',
     sourceUrl: String(row.source_url || 'https://www.uscareersolutions.online/jobs'),
-    atsType: 'direct',
+    atsType: (row.ats_type as JobPosting['atsType']) || 'direct',
     postedDate,
     lastVerifiedAt: row.last_verified_at ? String(row.last_verified_at) : postedDate,
     expiresAt,
     isActive: typeof row.is_active === 'boolean' ? row.is_active && !isExpired : !isExpired,
+    workMode: (row.work_mode as JobPosting['workMode']) || 'Not stated',
+    salaryText: row.salary_text ? String(row.salary_text) : 'Not stated in job posting',
+    visaSponsorshipStated: row.visa_sponsorship_stated
+      ? String(row.visa_sponsorship_stated)
+      : 'Not stated in job posting',
+    h1bCapExempt: Boolean(row.h1b_cap_exempt),
+    education: row.education ? String(row.education) : 'Not stated in job posting',
+    experienceYears: row.experience_years ? String(row.experience_years) : 'Not stated in job posting',
+    deadlineText: row.deadline_text ? String(row.deadline_text) : 'Not stated in job posting',
+    atsKeywords: Array.isArray(row.ats_keywords) ? (row.ats_keywords as string[]) : [],
+    requiredDocuments: Array.isArray(row.required_documents)
+      ? (row.required_documents as string[])
+      : [],
+    aiSummaryHtml: row.ai_summary_html ? String(row.ai_summary_html) : undefined,
+    reviewStatus: (row.review_status as JobPosting['reviewStatus']) || 'active',
   };
 }
 

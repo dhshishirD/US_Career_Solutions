@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { fetchLiveRemoteAndUSJobs } from '@/lib/ingestion';
-import { addOrUpdateJobs, getJobsList } from '@/lib/jobs-data';
-import { upsertVerifiedJobs } from '@/lib/jobs-repository';
+import { runAtsRadarBatch } from '@/lib/ats-radar';
+import { hasServiceRoleKey } from '@/lib/supabase-admin';
+import { getJobsList } from '@/lib/jobs-data';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
-  // Check authorization header if CRON_SECRET is configured in environment
   const authHeader = request.headers.get('authorization');
   const cronSecret = process.env.CRON_SECRET;
 
@@ -15,29 +14,28 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const fetched = await fetchLiveRemoteAndUSJobs();
-    if (fetched.length > 0) {
-      addOrUpdateJobs(fetched);
+    if (!hasServiceRoleKey()) {
+      return NextResponse.json({
+        success: false,
+        error: 'SUPABASE_SERVICE_ROLE_KEY is missing; cannot run ATS Radar.',
+        fallbackStaticJobs: getJobsList().length,
+      }, { status: 500 });
     }
 
-    const dbResult = await upsertVerifiedJobs(fetched);
-    const currentTotal = getJobsList().length;
+    const result = await runAtsRadarBatch({
+      batchSize: 15,
+      maxJobsPerCompany: 6,
+      autoPublish: true,
+    });
 
     return NextResponse.json({
       success: true,
-      message: `Sync completed. Ingested ${fetched.length} fresh jobs (${dbResult.mode}: persisted ${dbResult.persisted}, auto-expired ${dbResult.expiredCount}).`,
-      newlyIngested: fetched.length,
-      persistedToSupabase: dbResult.persisted,
-      autoExpired: dbResult.expiredCount,
-      persistenceMode: dbResult.mode,
-      totalActiveJobs: currentTotal,
-      executedAt: new Date().toISOString()
+      message: `ATS Radar scanned ${result.scannedCompanies} companies, ingested ${result.ingestedJobs} verified jobs, closed ${result.closedJobs} stale jobs.`,
+      ...result,
+      executedAt: new Date().toISOString(),
     });
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : 'Sync failed';
-    return NextResponse.json({
-      success: false,
-      error: msg
-    }, { status: 500 });
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }
