@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
   const { start, end } = getRangeBounds(range);
   const fiveMinsAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
 
-  const [eventsRes, liveRes, subsRes, postsRes] = await Promise.all([
+  const [eventsRes, liveRes, subsRes, postsRes, countersRes] = await Promise.all([
     supabase
       .from('site_events')
       .select(
@@ -76,6 +76,11 @@ export async function GET(req: NextRequest) {
       .select('id, type, author_name, title, likes_count, created_at')
       .order('created_at', { ascending: false })
       .limit(100),
+    supabase
+      .from('site_counters')
+      .select('kind, key, count')
+      .order('count', { ascending: false })
+      .limit(150),
   ]);
 
   const missingAnalyticsTable = Boolean(
@@ -283,6 +288,14 @@ export async function GET(req: NextRequest) {
     trackCounts: Array.from(trackMap.entries())
       .map(([track, count]) => ({ track, count }))
       .sort((a, b) => b.count - a.count),
+    countersBreakdown: (() => {
+      const rows = (countersRes.data || []) as { kind: string; key: string; count: number }[];
+      return {
+        views: rows.filter((r) => r.kind === 'view').slice(0, 12),
+        downloads: rows.filter((r) => r.kind === 'download').slice(0, 12),
+        tools: rows.filter((r) => r.kind === 'tool').slice(0, 12),
+      };
+    })(),
     subscribers,
     communityPosts,
   });

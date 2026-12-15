@@ -49,6 +49,11 @@ interface OverviewData {
   countries: { country: string; visitors: number }[];
   newVsReturning: { newVisitors: number; returningVisitors: number };
   trackCounts: { track: string; count: number }[];
+  countersBreakdown?: {
+    views: { key: string; count: number }[];
+    downloads: { key: string; count: number }[];
+    tools: { key: string; count: number }[];
+  };
   subscribers: { id: string; email: string; track: string; created_at: string }[];
   communityPosts: {
     id: string;
@@ -689,6 +694,56 @@ export default function AdminClient() {
                 />
               </div>
             </div>
+
+            {data.countersBreakdown && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                  <h2 className="text-sm font-bold text-slate-900 mb-3">All-Time Guide &amp; Page Views</h2>
+                  {data.countersBreakdown.views.length === 0 ? (
+                    <p className="text-xs text-slate-500">No counters yet.</p>
+                  ) : (
+                    data.countersBreakdown.views.map((c) => (
+                      <BarRow
+                        key={c.key}
+                        label={c.key}
+                        value={c.count}
+                        max={Math.max(data.countersBreakdown?.views[0]?.count || 1, 1)}
+                      />
+                    ))
+                  )}
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                  <h2 className="text-sm font-bold text-slate-900 mb-3">.docx Template Downloads</h2>
+                  {data.countersBreakdown.downloads.length === 0 ? (
+                    <p className="text-xs text-slate-500">No downloads recorded yet.</p>
+                  ) : (
+                    data.countersBreakdown.downloads.map((c) => (
+                      <BarRow
+                        key={c.key}
+                        label={c.key.replace(/^download_docx_/, '')}
+                        value={c.count}
+                        max={Math.max(data.countersBreakdown?.downloads[0]?.count || 1, 1)}
+                      />
+                    ))
+                  )}
+                </div>
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                  <h2 className="text-sm font-bold text-slate-900 mb-3">Tool &amp; Action Uses</h2>
+                  {data.countersBreakdown.tools.length === 0 ? (
+                    <p className="text-xs text-slate-500">No tool uses recorded yet.</p>
+                  ) : (
+                    data.countersBreakdown.tools.map((c) => (
+                      <BarRow
+                        key={c.key}
+                        label={c.key}
+                        value={c.count}
+                        max={Math.max(data.countersBreakdown?.tools[0]?.count || 1, 1)}
+                      />
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
           </>
         )}
 

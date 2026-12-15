@@ -125,4 +125,46 @@ export const GUIDE_EDITORIAL_PACKS: Record<string, GuideEditorialPack> = {
       },
     ],
   },
+  'pass-workday-greenhouse-ats-resume-2026': {
+    collageImage: 'https://www.uscareersolutions.online/images/guides/workday-greenhouse-ats-resume-templates-uscareersolutions.webp',
+    collageCaption: 'Workday & Greenhouse ATS-Compliant Single-Column US Resume Template — US Career Solutions',
+    serviceCtaTitle: 'Want Your Resume Rewritten to Pass Workday & Greenhouse?',
+    serviceCtaDesc: 'Our US resume specialists convert your CV into a single-column US Letter ATS format with quantified impact bullets.',
+    whatsappText: 'Hi, I read the Workday & Greenhouse ATS Resume Guide and want 1-on-1 ATS resume rewriting.',
+    templates: [
+      {
+        slug: 'workday-greenhouse-ats-resume',
+        title: 'Workday & Greenhouse US ATS Resume',
+        subtitle: 'Single-Column US Letter · No Tables/Columns · Quantified Impact Bullets',
+        previewImage: '/images/previews/workday-greenhouse-ats-resume.webp',
+        docxUrl: '/downloads/templates/workday-greenhouse-ats-resume.docx',
+        pagesLabel: '1 Page · US Letter',
+      },
+    ],
+  },
+  'eb2-niw-self-petition-green-card-guide-2026': {
+    collageImage: 'https://www.uscareersolutions.online/images/guides/eb2-niw-endeavor-recommendation-templates-uscareersolutions.webp',
+    collageCaption: 'EB-2 NIW Proposed Endeavor Dhanasar Summary & Independent Recommendation Letter — US Career Solutions',
+    serviceCtaTitle: 'Preparing an EB-2 NIW Self-Petition Package?',
+    serviceCtaDesc: 'Get 1-on-1 assistance structuring your Proposed Endeavor, Dhanasar 3-prong narrative, and expert recommendation drafts.',
+    whatsappText: 'Hi, I read the EB-2 NIW Guide and need help structuring my Proposed Endeavor and recommendation letters.',
+    templates: [
+      {
+        slug: 'eb2-niw-proposed-endeavor-statement',
+        title: 'EB-2 NIW Proposed Endeavor & Dhanasar Summary',
+        subtitle: '2-Page 3-Prong Framework · Substantial Merit, Well-Positioned & National Waiver',
+        previewImage: '/images/previews/eb2-niw-proposed-endeavor-statement.webp',
+        docxUrl: '/downloads/templates/eb2-niw-proposed-endeavor-statement.docx',
+        pagesLabel: '2 Pages · US Letter',
+      },
+      {
+        slug: 'eb2-niw-recommendation-letter-sample',
+        title: 'EB-2 NIW Independent Expert Recommendation Letter',
+        subtitle: '1-Page USCIS Form I-140 Supporting Endorsement Format',
+        previewImage: '/images/previews/eb2-niw-recommendation-letter-sample.webp',
+        docxUrl: '/downloads/templates/eb2-niw-recommendation-letter-sample.docx',
+        pagesLabel: '1 Page · US Letter',
+      },
+    ],
+  },
 };
