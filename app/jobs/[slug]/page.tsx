@@ -200,19 +200,34 @@ export default async function JobDetailPage({
 
       {/* Expired Banner (10-Year SEO Equity Preservation) */}
       {isExpired && (
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 flex items-start gap-3.5">
-          <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
-          <div className="space-y-1 text-xs sm:text-sm text-slate-700">
-            <div className="font-bold text-[#0F172A]">
-              Position Closed / Expired
+        <div className="rounded-2xl bg-rose-50 border border-rose-200 p-5 space-y-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs sm:text-sm text-slate-700">
+              <div className="font-bold text-rose-900 flex flex-wrap items-center gap-2">
+                <span>This Position Is Closed</span>
+                <span className="text-[11px] px-2 py-0.5 rounded bg-white border border-rose-200 text-rose-700">
+                  Closed · {(job.lastVerifiedAt || job.postedDate).slice(0, 10)}
+                </span>
+              </div>
+              <p>
+                This listing is kept live as an archive for ATS keywords, salary context, and CV preparation. Browse currently open roles below or set up free alerts.
+              </p>
             </div>
-            <p>
-              This listing passed its verification window and is no longer accepting new applications. Browse the similar active opportunities below or search all open roles on{' '}
-              <Link href="/jobs" className="text-[#2563EB] font-semibold hover:underline">
-                /jobs
-              </Link>
-              .
-            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 pl-8">
+            <Link
+              href="/jobs"
+              className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold"
+            >
+              Browse Currently Open Jobs
+            </Link>
+            <Link
+              href="/tools/ats-scanner"
+              className="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 text-xs font-bold"
+            >
+              Update Your ATS Resume
+            </Link>
           </div>
         </div>
       )}

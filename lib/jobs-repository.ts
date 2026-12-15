@@ -109,6 +109,23 @@ export async function getActiveJobs(limit = 150): Promise<JobPosting[]> {
   }
 }
 
+export async function getClosedJobs(limit = 12): Promise<JobPosting[]> {
+  try {
+    const supabase = getIngestSupabase();
+    const { data, error } = await supabase
+      .from('verified_jobs')
+      .select('*')
+      .or('is_active.eq.false,review_status.eq.closed')
+      .order('last_verified_at', { ascending: false })
+      .limit(limit);
+
+    if (error || !data) return [];
+    return data.map((row) => mapDbRowToJob(row as Record<string, unknown>));
+  } catch {
+    return [];
+  }
+}
+
 export async function getJobBySlug(slug: string): Promise<JobPosting | null> {
   try {
     const supabase = getIngestSupabase();

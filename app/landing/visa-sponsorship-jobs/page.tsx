@@ -7,6 +7,7 @@ import JobCard from '@/components/JobCard';
 import ShareBar from '@/components/ShareBar';
 import { GUIDE_EDITORIAL_PACKS } from '@/lib/editorial-packs';
 import { EditorialPreviewsSection, EditorialDownloadsAndCta } from '@/components/EditorialTemplateShowcase';
+import { TARGET_COMPANIES_SEED } from '@/lib/target-companies-seed';
 
 const VISA_PACK = GUIDE_EDITORIAL_PACKS['top-cap-exempt-h1b-sponsors-list-2026'];
 
@@ -224,6 +225,30 @@ export default function VisaSponsorshipJobsLandingPage() {
 
       <EditorialPreviewsSection pack={VISA_PACK} />
       <EditorialDownloadsAndCta pack={VISA_PACK} />
+
+      <section className="my-8 bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-extrabold text-slate-900">
+            Top Cap-Exempt Hospital &amp; University Hubs
+          </h2>
+          <Link href="/companies" className="text-xs font-bold text-blue-600 hover:underline">
+            View All 200 Companies →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          {TARGET_COMPANIES_SEED.filter((c) => c.sector === 'cap_exempt_hospital_uni')
+            .slice(0, 12)
+            .map((c) => (
+              <Link
+                key={c.slug}
+                href={`/companies/${c.slug}`}
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 hover:border-blue-400 font-semibold text-slate-800 hover:text-blue-700 truncate"
+              >
+                {c.name}
+              </Link>
+            ))}
+        </div>
+      </section>
 
       <ShareBar
         title="Visa Sponsorship Jobs in the USA: H-1B & Cap-Exempt (2026)"

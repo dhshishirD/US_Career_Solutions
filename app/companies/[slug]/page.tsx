@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
-  Building2,
   MapPin,
   ExternalLink,
   ShieldCheck,
@@ -11,13 +10,67 @@ import {
   ArrowRight,
   ChevronRight,
   Briefcase,
+  FileText,
+  CheckCircle2,
+  Download,
 } from 'lucide-react';
-import { TARGET_COMPANIES_SEED, SECTOR_LABELS } from '@/lib/target-companies-seed';
+import { TARGET_COMPANIES_SEED, SECTOR_LABELS, AtsPlatform } from '@/lib/target-companies-seed';
 import { getIngestSupabase } from '@/lib/supabase-admin';
 import LiveCounterBadge from '@/components/LiveCounterBadge';
 import ShareBar from '@/components/ShareBar';
 
 export const revalidate = 1800;
+
+const ATS_GUIDANCE: Record<AtsPlatform, { parserNote: string; tips: string[] }> = {
+  greenhouse: {
+    parserNote: 'Greenhouse parses single-column PDF/DOCX text cleanly and relies on recruiter keyword filtering + scorecard questions.',
+    tips: [
+      'Use a clean single-column US Letter resume (no multi-column tables or text boxes).',
+      'Mirror exact technical/clinical terms from the job description in your Skills and Experience bullets.',
+      'Answer Greenhouse custom sponsorship/location questions accurately and attach a tailored cover letter.',
+    ],
+  },
+  lever: {
+    parserNote: 'Lever links candidate profiles directly to structured skills tags and recruiter keyword search.',
+    tips: [
+      'Place core domain skills in a plain-text Skills section near the top of page 1.',
+      'Quantify production impact (latency, revenue, cost saved, users served) in every role.',
+      'Include direct GitHub, Portfolio, or Google Scholar URLs in the header.',
+    ],
+  },
+  ashby: {
+    parserNote: 'Ashby is widely used by high-growth AI & SaaS teams that screen for engineering ownership and async writing.',
+    tips: [
+      'Highlight high-ownership systems shipped end-to-end with measurable metrics.',
+      'Keep your resume to 1 concise page (2 pages only for staff/principal/research roles).',
+      'For remote roles, mention US time-zone overlap and W-8BEN readiness in your application note.',
+    ],
+  },
+  workday: {
+    parserNote: 'Workday is strict about standard section headings ("Summary", "Experience", "Education", "Skills") and date formats.',
+    tips: [
+      'Use standard Month YYYY – Month YYYY dates and avoid icons, graphics, or headers/footers.',
+      'Upload a clean .docx or text-based PDF so Workday auto-fills your work history without garbled fields.',
+      'Double-check parsed Workday fields before submitting—never leave empty required job titles.',
+    ],
+  },
+  icims: {
+    parserNote: 'iCIMS is common across US hospitals and research centers and scores keyword density against clinical/technical requirements.',
+    tips: [
+      'Include exact license, certification, or degree acronyms (e.g., RN, BSN, PhD, HIPAA, Epic EHR).',
+      'Avoid embedded tables or images; use standard bullet points.',
+      'Mention Cap-Exempt H-1B eligibility clearly in your cover letter when applying to non-profit hospitals.',
+    ],
+  },
+  custom_html: {
+    parserNote: 'This employer uses an enterprise career portal with structured screening and direct recruiter review.',
+    tips: [
+      'Submit a US-standard single-column ATS resume with zero photos or personal bio data.',
+      'Match the exact job title and top 5–6 skills in your Professional Summary.',
+      'Apply directly on the official employer portal and verify your confirmation email.',
+    ],
+  },
+};
 
 export async function generateStaticParams() {
   return TARGET_COMPANIES_SEED.map((c) => ({ slug: c.slug }));
@@ -33,7 +86,9 @@ export async function generateMetadata({
   if (!company) return {};
 
   const title = `${company.name} Jobs, Visa Sponsorship & ATS Resume Guide (2026)`;
-  const description = `Verified open roles, official ${company.ats_type.toUpperCase()} career portal, H-1B / Cap-Exempt status, and ATS resume checklist for ${company.name} (${company.hq_location}).`;
+  const description = `Verified open roles, official ${company.ats_type.toUpperCase()} career portal, ${
+    company.h1b_cap_exempt ? 'Cap-Exempt H-1B status' : company.remote_friendly ? 'Remote W-8BEN contractor fit' : 'visa sponsorship context'
+  }, and ATS resume checklist for ${company.name} (${company.hq_location}).`;
   const url = `https://www.uscareersolutions.online/companies/${company.slug}`;
 
   return {
@@ -78,9 +133,74 @@ export default async function CompanyHubPage({
   }
 
   const pageUrl = `https://www.uscareersolutions.online/companies/${company.slug}`;
+  const atsInfo = ATS_GUIDANCE[company.ats_type];
+  const relatedCompanies = TARGET_COMPANIES_SEED.filter(
+    (c) => c.sector === company.sector && c.slug !== company.slug
+  ).slice(0, 6);
+
+  const coverLetterDocx = company.h1b_cap_exempt
+    ? {
+        href: '/downloads/templates/cap-exempt-h1b-cover-letter.docx',
+        label: 'Cap-Exempt H-1B Cover Letter (.docx)',
+      }
+    : company.remote_friendly
+      ? {
+          href: '/downloads/templates/w8ben-remote-contractor-cover-letter.docx',
+          label: 'W-8BEN Remote Contractor Cover Letter (.docx)',
+        }
+      : {
+          href: '/downloads/templates/cap-exempt-h1b-cover-letter.docx',
+          label: 'US Visa Sponsorship Cover Letter (.docx)',
+        };
+
+  const faqs = [
+    {
+      q: `Does ${company.name} offer H-1B or Cap-Exempt visa sponsorship?`,
+      a: company.h1b_cap_exempt
+        ? `${company.name} is a non-profit hospital or research university eligible for Cap-Exempt H-1B sponsorship, meaning petitions can be filed year-round without the March H-1B lottery. Always confirm sponsorship terms on each specific posting.`
+        : company.remote_friendly
+          ? `${company.name} supports remote/distributed hiring and may engage international contractors under IRS Form W-8BEN or sponsor US-based visas depending on the role and entity.`
+          : `Visa sponsorship at ${company.name} depends on the specific department and role. Always check the official ${company.ats_type.toUpperCase()} job posting before applying.`,
+    },
+    {
+      q: `What ATS system does ${company.name} use?`,
+      a: `${company.name} uses ${company.ats_type.toUpperCase()} (${company.career_url}). ${atsInfo.parserNote}`,
+    },
+    {
+      q: `How do I apply safely to ${company.name}?`,
+      a: `Only apply through ${company.name}'s official domain (${company.official_domain}) or verified ${company.ats_type.toUpperCase()} board. Legitimate US employers never charge application or visa placement fees.`,
+    },
+  ];
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.uscareersolutions.online' },
+          { '@type': 'ListItem', position: 2, name: 'Top 200 Companies', item: 'https://www.uscareersolutions.online/companies' },
+          { '@type': 'ListItem', position: 3, name: company.name, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500">
         <Link href="/" className="hover:text-slate-900">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
@@ -192,6 +312,57 @@ export default async function CompanyHubPage({
           )}
         </div>
 
+        {/* ATS Parser & Visa Playbook */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
+              How to Pass {company.name}&apos;s {company.ats_type.toUpperCase()} ATS
+            </h2>
+            <p className="text-xs text-slate-600 leading-relaxed">{atsInfo.parserNote}</p>
+            <ul className="space-y-2 text-xs text-slate-700">
+              {atsInfo.tips.map((tip) => (
+                <li key={tip} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
+              Free US-Standard Templates for {company.name}
+            </h2>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Download our editable US Letter templates formatted for {company.ats_type.toUpperCase()} parsers:
+            </p>
+            <div className="space-y-2">
+              <a
+                href="/downloads/templates/us-ats-single-column-resume.docx"
+                download
+                className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-bold text-slate-900 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-700" />
+                  US ATS Single-Column Resume (.docx)
+                </span>
+                <Download className="w-3.5 h-3.5 text-slate-500" />
+              </a>
+              <a
+                href={coverLetterDocx.href}
+                download
+                className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-bold text-slate-900 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-700" />
+                  {coverLetterDocx.label}
+                </span>
+                <Download className="w-3.5 h-3.5 text-slate-500" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Service & Guide Links */}
         <div className="p-5 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-xs sm:text-sm text-slate-700">
@@ -213,7 +384,51 @@ export default async function CompanyHubPage({
             </Link>
           </div>
         </div>
+
+        {/* FAQs */}
+        <div className="pt-4 border-t border-slate-100 space-y-3">
+          <h2 className="text-base font-extrabold text-slate-900">
+            Frequently Asked Questions: {company.name}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {faqs.map((f) => (
+              <div key={f.q} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <h3 className="text-xs font-bold text-slate-900">{f.q}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {/* Related Companies in Same Sector */}
+      {relatedCompanies.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+              More {SECTOR_LABELS[company.sector]} Employers
+            </h2>
+            <Link href="/companies" className="text-xs font-bold text-blue-600 hover:underline">
+              All 200 Companies →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {relatedCompanies.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/companies/${rel.slug}`}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-2"
+              >
+                <div>
+                  <div className="font-bold text-xs sm:text-sm text-slate-900">{rel.name}</div>
+                  <div className="text-[11px] text-slate-500">{rel.hq_location}</div>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <ShareBar
         title={`${company.name} Jobs, Visa Sponsorship & ATS Resume Guide (2026)`}

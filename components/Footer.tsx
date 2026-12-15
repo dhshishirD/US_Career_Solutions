@@ -65,6 +65,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/companies" className="hover:text-white transition-colors">
+                  Top 200 US Employers
+                </Link>
+              </li>
+              <li>
                 <Link href="/jobs/cap-exempt-directory" className="hover:text-white transition-colors">
                   Cap-Exempt H-1B
                 </Link>

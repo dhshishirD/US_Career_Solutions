@@ -13,6 +13,7 @@ type NavLink = {
 
 const JOBS_LINKS: NavLink[] = [
   { href: '/jobs', label: 'All US & Remote Jobs', description: 'Search visa-sponsored & W-8BEN roles' },
+  { href: '/companies', label: 'Top 200 US Employers', description: 'Direct ATS radar & visa sponsorship hubs' },
   { href: '/jobs/cap-exempt-directory', label: 'Cap-Exempt H-1B', description: 'Universities & nonprofit research labs' },
   { href: '/jobs/nursing-schedule-a-directory', label: 'Nursing & Healthcare', description: 'Direct Schedule A EB-3 Green Card' },
   { href: '/jobs/seasonal-h2-directory', label: 'H-2A / H-2B Seasonal', description: 'Certified seasonal US employers' },
