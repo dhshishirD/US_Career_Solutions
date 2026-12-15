@@ -3,14 +3,43 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ScholarshipsClient from '@/components/ScholarshipsClient';
 import ShareBar from '@/components/ShareBar';
+import LiveCounterBadge from '@/components/LiveCounterBadge';
+import { GUIDE_EDITORIAL_PACKS } from '@/lib/editorial-packs';
+import { EditorialDownloadsAndCta } from '@/components/EditorialTemplateShowcase';
 import { UNIVERSITIES_SCHOLARSHIPS_DATA } from '@/lib/university-scholarships-data';
 
+const SCHOLARSHIP_PACK = GUIDE_EDITORIAL_PACKS['study-usa-zero-tuition-graduate-assistantship'];
+
 export const metadata: Metadata = {
-  title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027)',
+  title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027) | $0 Tuition + Stipend',
   description:
-    'Find 100% funded US university Graduate Research (GRA) & Teaching Assistantships (GTA) with full tuition waivers, monthly stipends, and $0 application fee waivers.',
+    'Find 100% funded US university Graduate Research (GRA) & Teaching Assistantships (GTA) with full tuition waivers, $1,800–$3,500/mo stipends, $0 fee waivers & free Academic CV .docx templates.',
   alternates: {
     canonical: 'https://www.uscareersolutions.online/scholarships',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://www.uscareersolutions.online/scholarships',
+    siteName: 'US Career Solutions',
+    title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027)',
+    description:
+      '100% funded US GRA & GTA assistantships with tuition waivers, monthly stipends, and free Academic CV, Cold Email & SOP .docx templates.',
+    images: [
+      {
+        url: 'https://www.uscareersolutions.online/images/guides/usa-graduate-assistantship-cv-templates-uscareersolutions.webp',
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027)',
+    description:
+      '100% funded US GRA & GTA assistantships + free Academic CV, Cold Email & SOP .docx templates.',
+    images: [
+      'https://www.uscareersolutions.online/images/guides/usa-graduate-assistantship-cv-templates-uscareersolutions.webp',
+    ],
   },
 };
 
@@ -63,7 +92,27 @@ export default function ScholarshipsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
       />
       <ScholarshipsClient />
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2 text-xs">
+            <Link
+              href="/guides/study-usa-zero-tuition-graduate-assistantship"
+              className="px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-bold hover:bg-blue-100"
+            >
+              Read Full Graduate Assistantship Guide →
+            </Link>
+            <Link
+              href="/guides/us-university-application-fee-waiver-list-2026"
+              className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold hover:bg-emerald-100"
+            >
+              2026 University Fee Waiver List →
+            </Link>
+          </div>
+          <LiveCounterBadge kind="view" counterKey="/scholarships" />
+        </div>
+
+        <EditorialDownloadsAndCta pack={SCHOLARSHIP_PACK} />
+
         <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
             Browse All {universities.length} US University Funding &amp; Assistantship Guides
