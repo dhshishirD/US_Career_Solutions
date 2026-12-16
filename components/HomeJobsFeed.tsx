@@ -53,7 +53,7 @@ export default function HomeJobsFeed({ initialJobs, totalCount }: Props) {
     <section className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             Featured Verified Openings
           </h2>
           <p className="text-sm text-slate-500 mt-1">

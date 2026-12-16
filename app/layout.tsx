@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -6,6 +7,19 @@ import Footer from "@/components/Footer";
 import AdSlot from "@/components/AdSlot";
 import SiteTracker from "@/components/SiteTracker";
 import FloatingMessageWidget from "@/components/FloatingMessageWidget";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uscareersolutions.online"),
@@ -100,7 +114,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className={`h-full ${inter.variable} ${sourceSerif.variable}`}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-6517318043008526" />
         <script

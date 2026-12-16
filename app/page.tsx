@@ -98,7 +98,7 @@ export default function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
         {/* 1. Editorial Hero & Instant Search */}
         <section className="text-center max-w-4xl mx-auto space-y-6">
-          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#0F172A] tracking-tight leading-[1.08]">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-[#0F172A] tracking-tight leading-[1.08]">
             Verified US Visa Jobs, Remote USD Roles &amp; Funded Scholarships
           </h1>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
               key={stat.label}
               className="usc-card-hover bg-white/90 rounded-2xl border border-slate-200/90 hover:border-[#0284C7]/40 hover:shadow-sm px-5 py-4 shadow-2xs"
             >
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-slate-900 tracking-tight">
                 {stat.value}
               </div>
               <div className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{stat.label}</div>
@@ -238,7 +238,7 @@ export default function HomePage() {
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                 Document Library · US Letter (8.5&quot; × 11&quot;)
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
                 43 US Letter Resume Templates &amp; 10 Cover Letters — Ready to Download
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -306,7 +306,7 @@ export default function HomePage() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Practical Career Tools
               </h2>
               <p className="text-sm text-slate-500 mt-1">
@@ -353,7 +353,7 @@ export default function HomePage() {
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 shadow-2xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 In-Depth Guides
               </h2>
               <Link
@@ -396,7 +396,7 @@ export default function HomePage() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Direct WhatsApp Support
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
                 Have a question about US jobs, visas, or your resume?
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
