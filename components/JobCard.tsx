@@ -160,8 +160,8 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
         day: 'numeric',
         year: 'numeric',
       })
-    : String(job.lastVerifiedAt || job.postedDate).slice(0, 10);
-  const postedAgoLabel = mounted ? timeAgo(job.postedDate) : String(job.postedDate).slice(0, 10);
+    : 'Recently';
+  const postedAgoLabel = mounted ? timeAgo(job.postedDate) : 'Active';
   const sourceLabel = job.sourceName || 'Official Portal';
 
   const shareUrl = `https://www.uscareersolutions.online/jobs`;
