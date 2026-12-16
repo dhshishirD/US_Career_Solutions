@@ -3,24 +3,24 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0284C7] text-white border-t border-[#1E40AF] mt-auto print:hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 pb-12">
+    <footer className="bg-[#0F172A] text-slate-200 border-t border-slate-800 mt-auto pb-16 sm:pb-12 print:hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-8 pb-12">
           {/* Brand */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-2 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/icon.svg"
                 alt="US Career Solutions"
                 width={30}
                 height={30}
-                className="w-7.5 h-7.5 rounded-lg border border-white/20 object-cover bg-[#0F172A]"
+                className="w-7.5 h-7.5 rounded-lg border border-slate-700 object-cover bg-[#0F172A]"
               />
               <span className="text-base font-bold text-white tracking-tight">
-                US<span className="text-[#FCD34D]">Career</span>Solutions
+                US<span className="text-blue-400">Career</span>Solutions
               </span>
             </Link>
-            <p className="text-sm text-blue-100 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, US Letter resume templates, and practical career tools.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-blue-100">
@@ -55,10 +55,10 @@ export default function Footer() {
 
           {/* Jobs & Directories */}
           <div>
-            <h4 className="text-xs font-semibold text-[#FCD34D] uppercase tracking-wider mb-3.5">
+            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3.5">
               Jobs &amp; Directories
             </h4>
-            <ul className="space-y-2.5 text-sm text-blue-100">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link href="/jobs" className="hover:text-white transition-colors">
                   All US &amp; Remote Jobs
@@ -99,10 +99,10 @@ export default function Footer() {
 
           {/* CVs & Letters */}
           <div>
-            <h4 className="text-xs font-semibold text-[#FCD34D] uppercase tracking-wider mb-3.5">
+            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3.5">
               CVs &amp; Letters
             </h4>
-            <ul className="space-y-2.5 text-sm text-blue-100">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link href="/resume-templates" className="hover:text-white transition-colors">
                   43 US Letter CV Templates
@@ -133,10 +133,10 @@ export default function Footer() {
 
           {/* Scholarships & Guides */}
           <div>
-            <h4 className="text-xs font-semibold text-[#FCD34D] uppercase tracking-wider mb-3.5">
+            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3.5">
               Scholarships &amp; Guides
             </h4>
-            <ul className="space-y-2.5 text-sm text-blue-100">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link href="/scholarships" className="hover:text-white transition-colors">
                   USA Scholarships &amp; GRA/GTA
@@ -172,10 +172,10 @@ export default function Footer() {
 
           {/* Tools & Plans */}
           <div>
-            <h4 className="text-xs font-semibold text-[#FCD34D] uppercase tracking-wider mb-3.5">
+            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3.5">
               Tools &amp; Plans
             </h4>
-            <ul className="space-y-2.5 text-sm text-blue-100">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
                 <Link href="/tools" className="hover:text-white transition-colors">
                   All 14 Free Tools
@@ -231,22 +231,22 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-100">
+        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} US Career Solutions. Independent career &amp; scholarship platform.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/about" className="hover:text-[#FCD34D] transition-colors">
+            <Link href="/about" className="hover:text-white transition-colors">
               About
             </Link>
-            <Link href="/contact" className="hover:text-[#FCD34D] transition-colors">
+            <Link href="/contact" className="hover:text-white transition-colors">
               Contact
             </Link>
-            <Link href="/disclaimer" className="hover:text-[#FCD34D] transition-colors">
+            <Link href="/disclaimer" className="hover:text-white transition-colors">
               Disclaimer
             </Link>
-            <Link href="/privacy" className="hover:text-[#FCD34D] transition-colors">
+            <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-[#FCD34D] transition-colors">
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms
             </Link>
           </div>

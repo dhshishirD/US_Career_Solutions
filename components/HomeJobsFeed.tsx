@@ -42,7 +42,10 @@ export default function HomeJobsFeed({ initialJobs, totalCount }: Props) {
       if (selectedTag === 'remote') {
         return j.isRemote || j.visaSponsorship === 'US Remote (Contractor/W-8BEN)';
       }
-      return true;
+      return (
+        j.visaSponsorship !== 'U.S. Citizen / GC (Direct Hire)' &&
+        j.visaSponsorship !== ('Requires US Auth' as typeof j.visaSponsorship)
+      );
     })
     .slice(0, 6);
 
@@ -58,7 +61,7 @@ export default function HomeJobsFeed({ initialJobs, totalCount }: Props) {
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+        <div className="flex flex-wrap items-center gap-1.5">
           {TABS.map((tab) => (
             <button
               key={tab.id}

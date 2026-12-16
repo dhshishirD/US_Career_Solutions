@@ -70,7 +70,7 @@ export default function FloatingMessageWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 z-50">
       {open ? (
         <div className="w-[340px] sm:w-[370px] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
           <div className="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
@@ -171,10 +171,11 @@ export default function FloatingMessageWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl border border-slate-700 transition-colors"
+          aria-label="Message US Career Solutions"
+          className="inline-flex items-center gap-2 px-3.5 py-3 sm:px-4 rounded-full bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-bold shadow-lg border border-slate-700/80 transition-colors"
         >
           <MessageCircle className="w-4 h-4 text-emerald-400" />
-          <span>Message Us</span>
+          <span className="hidden sm:inline">Message Us</span>
         </button>
       )}
     </div>

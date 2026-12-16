@@ -180,7 +180,7 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
   };
 
   return (
-    <div className="usc-card-hover bg-white rounded-2xl border border-slate-200 border-t-2 border-t-[#2563EB] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative">
+    <div className="usc-card-hover bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between relative">
       <div className="p-5 sm:p-6 space-y-4">
         {/* Top Organization Header + Verified Badge + Actions */}
         <div className="flex items-start justify-between gap-3">

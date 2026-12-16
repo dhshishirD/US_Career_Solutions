@@ -11,6 +11,14 @@ const BOARD_DOMAINS = new Set([
   'weworkremotely.com',
   'remoteok.com',
   'glassdoor.com',
+  'greenhouse.io',
+  'lever.co',
+  'ashbyhq.com',
+  'workday.com',
+  'myworkdayjobs.com',
+  'icims.com',
+  'smartrecruiters.com',
+  'bamboohr.com',
 ]);
 
 function extractOfficialDomain(name: string, url?: string): string | null {
@@ -43,6 +51,16 @@ function extractOfficialDomain(name: string, url?: string): string | null {
   if (lower.includes('amazon')) return 'amazon.com';
   if (lower.includes('meta')) return 'meta.com';
   if (lower.includes('apple')) return 'apple.com';
+  if (lower.includes('spacex')) return 'spacex.com';
+  if (lower.includes('twilio')) return 'twilio.com';
+  if (lower.includes('coinbase')) return 'coinbase.com';
+  if (lower.includes('reddit')) return 'reddit.com';
+  if (lower.includes('stripe')) return 'stripe.com';
+  if (lower.includes('openai')) return 'openai.com';
+  if (lower.includes('anthropic')) return 'anthropic.com';
+  if (lower.includes('databricks')) return 'databricks.com';
+  if (lower.includes('affirm')) return 'affirm.com';
+  if (lower.includes('discord')) return 'discord.com';
 
   return null;
 }
@@ -91,6 +109,11 @@ export default function OrgLogo({
         src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
         alt={`${name} logo`}
         onError={() => setImgFailed(true)}
+        onLoad={(e) => {
+          if (e.currentTarget.naturalWidth <= 16) {
+            setImgFailed(true);
+          }
+        }}
         className="w-full h-full object-contain rounded-md"
         loading="lazy"
       />

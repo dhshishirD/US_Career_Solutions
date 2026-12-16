@@ -331,7 +331,7 @@ export default function Navbar() {
             <Link
               href="/jobs"
               onClick={closeAll}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white text-sm font-semibold shadow-sm transition-all"
+              className="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-sm font-semibold shadow-2xs transition-colors"
             >
               Find Jobs
             </Link>
