@@ -2,10 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Download, FileText, ArrowRight, MessageCircle } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
 import { GuideEditorialPack } from '@/lib/editorial-packs';
 import { trackAction } from '@/lib/track-client';
 import LiveCounterBadge from '@/components/LiveCounterBadge';
+import OpenInquiryButton from '@/components/OpenInquiryButton';
 
 export function EditorialPreviewsSection({ pack }: { pack: GuideEditorialPack }) {
   return (
@@ -120,21 +121,16 @@ export function EditorialDownloadsAndCta({ pack }: { pack: GuideEditorialPack })
         </div>
 
         <div className="space-y-2.5">
-          <a
-            href={`https://wa.me/8801981505761?text=${encodeURIComponent(pack.whatsappText)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackAction('whatsapp_service_cta')}
+          <OpenInquiryButton
+            topic={pack.whatsappText}
+            label="Message Us (Get WhatsApp Reply)"
             className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Chat on WhatsApp (+880 1981-505761)
-          </a>
+          />
           <Link
-            href="/services"
+            href="/tools/ats-scanner"
             className="w-full py-3 px-4 bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors"
           >
-            View CV &amp; SOP Packages <ArrowRight className="w-4 h-4" />
+            Test Your Resume in Free ATS Scanner →
           </Link>
         </div>
       </div>

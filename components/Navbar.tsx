@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { getCurrentUser, GoogleUserProfile } from '@/lib/user-vault';
+import { openInquiryWidget } from '@/components/FloatingMessageWidget';
 
 type NavLink = {
   href: string;
@@ -282,13 +283,16 @@ export default function Navbar() {
               Community
             </Link>
 
-            <Link
-              href="/services"
-              onClick={closeAll}
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
+                openInquiryWidget();
+              }}
               className="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors"
             >
-              Services
-            </Link>
+              Message Us
+            </button>
           </nav>
 
           {/* Desktop Right Actions */}
@@ -489,13 +493,16 @@ export default function Navbar() {
               >
                 Community
               </Link>
-              <Link
-                href="/services"
-                onClick={closeAll}
-                className="block py-2.5 text-sm font-semibold text-slate-900"
+              <button
+                type="button"
+                onClick={() => {
+                  closeAll();
+                  openInquiryWidget();
+                }}
+                className="block w-full text-left py-2.5 text-sm font-semibold text-slate-900"
               >
-                Services
-              </Link>
+                Message Us
+              </button>
               <Link
                 href="/pricing"
                 onClick={closeAll}

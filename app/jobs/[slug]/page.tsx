@@ -21,6 +21,7 @@ import { getMatchedKitForJob } from '@/lib/job-matching';
 import OrgLogo from '@/components/OrgLogo';
 import LiveCounterBadge from '@/components/LiveCounterBadge';
 import ShareBar from '@/components/ShareBar';
+import OpenInquiryButton from '@/components/OpenInquiryButton';
 
 export const revalidate = 1800;
 
@@ -412,17 +413,10 @@ export default async function JobDetailPage({
             .
           </span>
           <div className="flex items-center gap-3">
-            <Link href="/services" className="font-semibold text-[#0F172A] hover:text-[#2563EB]">
-              ATS Resume Tailoring →
-            </Link>
-            <a
-              href={`https://wa.me/8801981505761?text=${encodeURIComponent(`Hi, I need help applying for ${job.title} at ${job.company}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
-            >
-              WhatsApp Help
-            </a>
+            <OpenInquiryButton
+              topic={`I need help applying for ${job.title} at ${job.company}`}
+              label="Message Us (WhatsApp Reply)"
+            />
           </div>
         </div>
       </div>

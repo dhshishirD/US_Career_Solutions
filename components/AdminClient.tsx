@@ -315,6 +315,12 @@ export default function AdminClient() {
                 AI Job Queue
               </Link>
               <Link
+                href="/admin/inquiries"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/30 hover:bg-emerald-500/40 text-white font-semibold transition-colors"
+              >
+                Inquiries
+              </Link>
+              <Link
                 href="/"
                 className="inline-flex items-center gap-1 text-blue-100 hover:text-white transition-colors"
               >

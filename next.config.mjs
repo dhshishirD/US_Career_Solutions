@@ -33,6 +33,11 @@ const nextConfig = {
         destination: '/tools/w8ben-validator',
         permanent: true,
       },
+      {
+        source: '/services',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
 };

@@ -124,8 +124,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
-                  1-on-1 CV Rewrite
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Message Us on WhatsApp
                 </Link>
               </li>
             </ul>

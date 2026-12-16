@@ -18,6 +18,7 @@ import { TARGET_COMPANIES_SEED, SECTOR_LABELS, AtsPlatform } from '@/lib/target-
 import { getIngestSupabase } from '@/lib/supabase-admin';
 import LiveCounterBadge from '@/components/LiveCounterBadge';
 import ShareBar from '@/components/ShareBar';
+import OpenInquiryButton from '@/components/OpenInquiryButton';
 
 export const revalidate = 1800;
 
@@ -376,12 +377,10 @@ export default async function CompanyHubPage({
             >
               Free ATS Scanner
             </Link>
-            <Link
-              href="/services"
-              className="px-4 py-2 rounded-xl bg-blue-700 text-white text-xs font-bold hover:bg-blue-800"
-            >
-              Hire CV Expert
-            </Link>
+            <OpenInquiryButton
+              topic={`I am applying to ${company.name} and need help with my US ATS resume.`}
+              label="Message Us (WhatsApp Reply)"
+            />
           </div>
         </div>
 

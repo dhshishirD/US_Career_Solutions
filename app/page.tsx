@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import OpenInquiryButton from '@/components/OpenInquiryButton';
 import {
   Briefcase,
   GraduationCap,
@@ -394,31 +395,28 @@ export default function HomePage() {
           <div className="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0284C7] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-lg">
             <div className="space-y-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#FCD34D]">
-                1-on-1 Career Support
+                Direct WhatsApp Support
               </span>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Need help with your US resume or application?
+                Have a question about US jobs, visas, or your resume?
               </h2>
               <p className="text-sm text-blue-100 leading-relaxed">
-                Get a tailored US-format ATS CV, targeted job strategy, or scholarship SOP review starting from $10.
+                Send your question and WhatsApp number right here—our team will reply to you directly on WhatsApp.
               </p>
             </div>
 
             <div className="mt-6 flex flex-col gap-2.5">
+              <OpenInquiryButton
+                topic="Hi, I have a question about US jobs / resume / visa pathways."
+                label="Message Us (Get WhatsApp Reply)"
+                className="w-full py-2.5 px-4 rounded-xl bg-white text-[#0F172A] hover:bg-slate-100 text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+              />
               <Link
-                href="/services"
-                className="w-full py-2.5 px-4 rounded-xl bg-white text-[#0F172A] hover:bg-slate-100 text-sm font-bold text-center transition-colors"
-              >
-                Explore 1-on-1 Services
-              </Link>
-              <a
-                href="https://wa.me/8801981505761?text=Hi%20US%20Career%20Solutions%2C%20I%20need%20help%20with%20my%20US%20application"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/tools/ats-scanner"
                 className="w-full py-2.5 px-4 rounded-xl bg-white/10 border border-white/25 hover:bg-white/20 text-white text-sm font-medium text-center transition-colors"
               >
-                Chat on WhatsApp
-              </a>
+                Try Free ATS Resume Scanner
+              </Link>
             </div>
           </div>
         </section>
