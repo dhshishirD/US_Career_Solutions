@@ -5,7 +5,7 @@ import { US_COVER_LETTERS } from '@/lib/cover-letters-data';
 export const metadata: Metadata = {
   title: '10 Free US Cover Letters & Application Letter Templates (.docx & .txt)',
   description:
-    'Download 10 free A4 US cover letters & application letters (.docx & .txt) for Software Engineers, Remote USD (W-8BEN), F-1 OPT, Schedule A RNs, H-2A/H-2B trades, GRA/GTA professors, SOPs, and EB-2 NIW petitions.',
+    'Download 10 free US Letter cover letters & application letters (.docx & .txt) for Software Engineers, Remote USD (W-8BEN), F-1 OPT, Schedule A RNs, H-2A/H-2B trades, GRA/GTA professors, SOPs, and EB-2 NIW petitions.',
   keywords: [
     'us cover letter template',
     'remote usd w8ben cover letter',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '10 Free US Cover Letters & Application Letter Templates (.docx & .txt)',
     description:
-      'Download 10 free A4 US cover letters & application letters (.docx & .txt) for US jobs, Remote USD, F-1 OPT, Nursing, H-2A/H-2B, GRA/GTA & EB-2 NIW.',
+      'Download 10 free US Letter cover letters & application letters (.docx & .txt) for US jobs, Remote USD, F-1 OPT, Nursing, H-2A/H-2B, GRA/GTA & EB-2 NIW.',
     url: 'https://www.uscareersolutions.online/cover-letters',
     siteName: 'US Career Solutions',
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '10 Free US Cover Letters & Application Letter Templates',
     description:
-      'Download 10 free A4 US cover letters (.docx & .txt) for US jobs, Remote USD, F-1 OPT, Nursing & GRA/GTA.',
+      'Download 10 free US Letter cover letters (.docx & .txt) for US jobs, Remote USD, F-1 OPT, Nursing & GRA/GTA.',
   },
 };
 
@@ -42,7 +42,7 @@ export default function CoverLettersPage() {
         name: 'Free US Cover Letters & Application Letter Templates',
         url: 'https://www.uscareersolutions.online/cover-letters',
         description:
-          `${US_COVER_LETTERS.length} free A4 US cover letters and application letters (.docx & .txt) for US jobs, Remote USD (W-8BEN), F-1 OPT, Nursing, H-2A/H-2B, GRA/GTA & EB-2 NIW.`,
+          `${US_COVER_LETTERS.length} free US Letter cover letters and application letters (.docx & .txt) for US jobs, Remote USD (W-8BEN), F-1 OPT, Nursing, H-2A/H-2B, GRA/GTA & EB-2 NIW.`,
         numberOfItems: US_COVER_LETTERS.length,
         itemListElement: US_COVER_LETTERS.map((cl, idx) => ({
           '@type': 'ListItem',

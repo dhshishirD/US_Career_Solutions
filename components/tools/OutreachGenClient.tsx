@@ -469,7 +469,7 @@ export default function OutreachGenPage() {
           Pair Your Outreach Message With a Matching CV &amp; Cover Letter
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Attach a clean A4 PDF or Word document from our{' '}
+          Attach a clean US Letter PDF or Word document from our{' '}
           <a href="/resume-templates" className="text-[#2563EB] font-semibold hover:underline">
             43 US Resume Templates
           </a>{' '}

@@ -300,7 +300,7 @@ export default function RecruitersPage() {
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
           Whether you are a Cap-Exempt research institution, a healthcare system sponsoring Schedule A RNs, or a startup hiring W-8BEN remote USD contractors, candidates on US Career Solutions prepare with{' '}
           <Link href="/resume-templates" className="text-[#2563EB] font-semibold hover:underline">
-            43 A4 US ATS Resume Templates
+            43 US Letter ATS Resume Templates
           </Link>{' '}
           and verified{' '}
           <Link href="/tools/w8ben-validator" className="text-[#2563EB] font-semibold hover:underline">

@@ -597,7 +597,7 @@ Registered Nurse (NCLEX-RN Licensed)`;
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
               <h3 className="text-sm font-bold text-[#0F172A]">Which resume format do US hospital nurse recruiters prefer?</h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Use a clean A4/Letter clinical format highlighting NCLEX-RN, unit acuity, patient ratios, and VisaScreen status—download our{' '}
+                Use a clean US Letter clinical format highlighting NCLEX-RN, unit acuity, patient ratios, and VisaScreen status—download our{' '}
                 <Link href="/resume-templates/registered-nurse-eb3-resume" className="text-blue-700 font-semibold hover:underline">
                   Registered Nurse EB-3 Template
                 </Link>

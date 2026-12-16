@@ -22,7 +22,7 @@ import { MASTER_GUIDES } from '@/lib/guides-data';
 export const metadata: Metadata = {
   title: 'US Career Solutions — Verified US Visa Jobs, Remote Roles, US Letter CVs & Scholarships',
   description:
-    'Find verified US visa-sponsored jobs, W-8BEN remote USD contracts, funded graduate assistantships, 43 A4 US resume templates, 10 cover letters, and free ATS & prevailing wage tools.',
+    'Find verified US visa-sponsored jobs, W-8BEN remote USD contracts, funded graduate assistantships, 43 US Letter resume templates, 10 cover letters, and free ATS & prevailing wage tools.',
   alternates: {
     canonical: 'https://www.uscareersolutions.online',
   },
@@ -59,25 +59,25 @@ const STUDIO_HIGHLIGHTS = [
   {
     badge: 'Tech & ATS',
     title: 'Software Engineer US ATS',
-    meta: 'A4 · .docx / .txt / .tex / PDF',
+    meta: 'US Letter · .docx / .txt / .tex / PDF',
     href: '/resume-templates/software-engineer-ats',
   },
   {
     badge: 'Remote USD',
     title: 'W-8BEN Remote Contractor Letter',
-    meta: 'A4 · .docx / .txt / PDF',
+    meta: 'US Letter · .docx / .txt / PDF',
     href: '/cover-letters/remote-usd-contractor-w8ben-cover-letter',
   },
   {
     badge: 'Healthcare',
     title: 'Registered Nurse (Schedule A)',
-    meta: 'A4 · .docx / .txt / PDF',
+    meta: 'US Letter · .docx / .txt / PDF',
     href: '/resume-templates/registered-nurse-eb3-resume',
   },
   {
     badge: 'Academic & NIW',
     title: 'GRA/GTA & EB-2 NIW Petition CV',
-    meta: 'A4 2-Page · .docx / .tex / PDF',
+    meta: 'US Letter 2-Page · .docx / .tex / PDF',
     href: '/resume-templates/eb2-niw-eb1a-petition-cv',
   },
 ];

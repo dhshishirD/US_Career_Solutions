@@ -164,7 +164,13 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
   const postedAgoLabel = mounted ? timeAgo(job.postedDate) : 'Active';
   const sourceLabel = job.sourceName || 'Official Portal';
 
-  const shareUrl = `https://www.uscareersolutions.online/jobs`;
+  const shareUrl = `https://www.uscareersolutions.online/jobs/${jobSlug}`;
+  const isOptOrNewGrad =
+    job.visaSponsorship === 'OPT/CPT Friendly' ||
+    (job.visaSponsorship !== 'U.S. Citizen / GC (Direct Hire)' &&
+      /\b(opt|cpt|stem opt|intern|co-op|new grad|university grad)\b/i.test(
+        `${job.title} ${job.description}`
+      ));
   const shareText = `Verified U.S. Opportunity: ${job.title} at ${job.company} (${job.salaryMin ? `$${job.salaryMin.toLocaleString()}/yr` : 'Competitive USD'}) — Apply on US Career Solutions:`;
 
   const handleCopyLink = () => {
@@ -293,7 +299,21 @@ export default function JobCard({ job, onSaveToggle, isInitiallySaved = false }:
 
           <div className="bg-slate-50 rounded-xl px-3 py-2 col-span-2 sm:col-span-1">
             <div className="text-slate-400 font-medium">Eligibility</div>
-            <div className="font-semibold text-[#2563EB] mt-0.5 truncate">{job.visaSponsorship}</div>
+            <div
+              className={`font-semibold mt-0.5 truncate ${
+                job.visaSponsorship === 'Requires US Auth' || job.visaSponsorship === 'U.S. Citizen / GC (Direct Hire)'
+                  ? 'text-amber-700'
+                  : 'text-[#2563EB]'
+              }`}
+              title={
+                isOptOrNewGrad && job.visaSponsorship !== 'OPT/CPT Friendly'
+                  ? `${job.visaSponsorship} · OPT/New Grad Friendly`
+                  : job.visaSponsorship
+              }
+            >
+              {job.visaSponsorship}
+              {isOptOrNewGrad && job.visaSponsorship !== 'OPT/CPT Friendly' ? ' · OPT/Intern' : ''}
+            </div>
           </div>
         </div>
       </div>

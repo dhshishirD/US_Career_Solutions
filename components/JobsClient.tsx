@@ -130,7 +130,7 @@ function JobsContent() {
               Verified US &amp; Remote USD Jobs
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Dated, source-verified openings auto-expired after 30 days—each paired with a matching A4 CV &amp; Cover Letter.
+              Dated, source-verified openings auto-expired after 30 days—each paired with a matching US Letter CV &amp; Cover Letter.
             </p>
           </div>
 

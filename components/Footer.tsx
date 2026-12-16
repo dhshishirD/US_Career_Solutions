@@ -21,7 +21,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-blue-100 max-w-sm leading-relaxed">
-              Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, A4 resume templates, and practical career tools.
+              Verified US visa-sponsored jobs, remote USD contractor roles, fully funded university scholarships, US Letter resume templates, and practical career tools.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-blue-100">
               <a
@@ -105,7 +105,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-blue-100">
               <li>
                 <Link href="/resume-templates" className="hover:text-white transition-colors">
-                  43 A4 US CV Templates
+                  43 US Letter CV Templates
                 </Link>
               </li>
               <li>

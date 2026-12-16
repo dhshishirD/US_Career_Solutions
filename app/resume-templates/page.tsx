@@ -3,7 +3,7 @@ import ResumeTemplatesClient from '@/components/ResumeTemplatesClient';
 import { US_RESUME_TEMPLATES } from '@/lib/us-resume-templates';
 
 export const metadata: Metadata = {
-  title: '43 Free US Resume Templates & A4 / 2-Page Senior CV Formats (.docx & PDF)',
+  title: '43 Free US Resume Templates & US Letter / 2-Page Senior CV Formats (.docx & PDF)',
   description:
     'Download 43 free US resume & academic CV templates (.docx & PDF) across 10 distinct styles — Classic ATS, Creative 2-Column, Photo, Dark Sidebar, Editorial Gold, H-2A/H-2B Trades, EB-2 NIW, Teacher, Nurse, and Jake’s CS Resume.',
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.uscareersolutions.online/resume-templates',
   },
   openGraph: {
-    title: '43 Free US Resume Templates & A4 / 2-Page Senior CV Formats (.docx & PDF)',
+    title: '43 Free US Resume Templates & US Letter / 2-Page Senior CV Formats (.docx & PDF)',
     description:
       'Preview 43 distinct US resume styles (ATS, Creative 2-Column, Photo, Executive, Academic Serif) and download editable .docx or PDF free.',
     url: 'https://www.uscareersolutions.online/resume-templates',

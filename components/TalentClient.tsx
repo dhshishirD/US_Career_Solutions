@@ -469,7 +469,7 @@ export default function TalentPage() {
         <span className="text-slate-600">Stand out to US recruiters with an ATS-ready CV &amp; Cover Letter:</span>
         <div className="flex flex-wrap gap-3">
           <a href="/resume-templates" className="text-[#2563EB] hover:underline">
-            43 A4 US CV Templates (.docx / .txt) →
+            43 US Letter CV Templates (.docx / .txt) →
           </a>
           <a href="/cover-letters" className="text-[#2563EB] hover:underline">
             10 Cover &amp; Application Letters →

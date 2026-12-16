@@ -351,7 +351,7 @@ Generated via US Career Solutions: https://www.uscareersolutions.online/tools/op
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
           Preparing your OPT job search or Cap-Exempt transition? Pair your timeline with our{' '}
           <a href="/resume-templates/f1-opt-new-grad-resume" className="text-[#2563EB] font-semibold hover:underline">
-            F-1 / OPT New Grad A4 Resume
+            F-1 / OPT New Grad US Letter Resume
           </a>
           ,{' '}
           <a href="/cover-letters/f1-opt-cap-exempt-h1b-cover-letter" className="text-[#2563EB] font-semibold hover:underline">

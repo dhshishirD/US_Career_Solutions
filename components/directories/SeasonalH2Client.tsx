@@ -550,7 +550,7 @@ ${name}`;
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-1">
               <h3 className="text-sm font-bold text-[#0F172A]">What resume should seasonal workers and tradespeople use?</h3>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Keep it to 1 A4 page listing physical/equipment skills, safety record, and full-season availability—see our{' '}
+                Keep it to 1 US Letter page listing physical/equipment skills, safety record, and full-season availability—see our{' '}
                 <Link href="/resume-templates/skilled-trades-electrician-welder-h2b" className="text-blue-700 font-semibold hover:underline">
                   Skilled Trades H-2B Template
                 </Link>

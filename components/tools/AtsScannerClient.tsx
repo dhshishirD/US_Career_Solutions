@@ -704,10 +704,10 @@ function ATSScannerContent() {
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
-            <span className="text-slate-700">Need a clean, ATS-parseable A4 resume or plain-text export?</span>
+            <span className="text-slate-700">Need a clean, ATS-parseable US Letter resume or plain-text export?</span>
             <div className="flex flex-wrap gap-3">
               <a href="/resume-templates" className="text-[#1D4ED8] hover:underline">
-                43 A4 US Resume Templates (.docx / .txt / .tex) →
+                43 US Letter Resume Templates (.docx / .txt / .tex) →
               </a>
               <a href="/cover-letters" className="text-[#1D4ED8] hover:underline">
                 10 Matching Cover Letters →

@@ -82,7 +82,7 @@ export default function CoverLettersClient() {
               Free US Cover Letters &amp; Application Letter Templates (.docx &amp; .txt)
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Download A4 Word (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">.docx</code>) or
+              Download US Letter Word (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">.docx</code>) or
               plain-text (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">.txt</code>) letters for
               US tech jobs, Remote USD (W-8BEN), Schedule A Nursing, H-2A/H-2B trades, GRA/GTA professors, SOPs, and EB-2 NIW petitions.
             </p>

@@ -76,7 +76,7 @@ export default function ResumeTemplatesClient() {
               {US_RESUME_TEMPLATES.length} Free US Resume Templates &amp; American CV Formats (.docx &amp; PDF)
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              ATS-friendly A4 US resumes, Jake&apos;s CS style, USAJOBS federal formats, Creative 2-Column,
+              ATS-friendly US Letter resumes, Jake&apos;s CS style, USAJOBS federal formats, Creative 2-Column,
               Optional-Photo, and Ivy-League Academic CVs. Hover any card to preview or download editable Word (
               <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded font-mono">.docx</code>) and{' '}
               <strong>PDF</strong> free.
@@ -385,7 +385,7 @@ export default function ResumeTemplatesClient() {
                     trackAction('resume_template_download_tex', `/resume-templates/${quickPreview.slug}`)
                   }
                   className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-1"
-                  title="Overleaf / LaTeX A4 (.tex)"
+                  title="Overleaf / LaTeX US Letter (.tex)"
                 >
                   .tex
                 </a>
