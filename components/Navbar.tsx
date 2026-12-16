@@ -29,7 +29,7 @@ const SCHOLARSHIP_LINKS: NavLink[] = [
 ];
 
 const RESUME_LETTER_LINKS: NavLink[] = [
-  { href: '/resume-templates', label: 'US CV Library (43 Free)', description: 'A4 .docx, .txt, LaTeX .tex & PDF formats' },
+  { href: '/resume-templates', label: 'US CV Library (43 Free)', description: 'US Letter .docx, .txt, LaTeX .tex & PDF formats' },
   { href: '/cover-letters', label: 'Cover & Application Letters (10)', description: 'Tech, W-8BEN, OPT, RN, H-2A, GRA & EB-2 NIW' },
   { href: '/tools/ats-scanner', label: 'ATS Resume Scanner', description: 'Score match rate & missing US keywords' },
   { href: '/tools/outreach-gen', label: 'Recruiter & Professor Outreach', description: 'AI cold emails & LinkedIn messages' },
@@ -320,7 +320,7 @@ export default function Navbar() {
               </Link>
             ) : (
               <Link
-                href="/apply/choose-plan"
+                href="/account"
                 onClick={closeAll}
                 className="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors"
               >
@@ -523,7 +523,7 @@ export default function Navbar() {
                 </Link>
               ) : (
                 <Link
-                  href="/apply/choose-plan"
+                  href="/account"
                   onClick={closeAll}
                   className="py-2.5 px-3 rounded-lg border border-slate-200 text-center text-sm font-semibold text-slate-700"
                 >

@@ -20,7 +20,7 @@ import { INITIAL_JOBS } from '@/lib/jobs-data';
 import { MASTER_GUIDES } from '@/lib/guides-data';
 
 export const metadata: Metadata = {
-  title: 'US Career Solutions — Verified US Visa Jobs, Remote Roles, A4 CVs & Scholarships',
+  title: 'US Career Solutions — Verified US Visa Jobs, Remote Roles, US Letter CVs & Scholarships',
   description:
     'Find verified US visa-sponsored jobs, W-8BEN remote USD contracts, funded graduate assistantships, 43 A4 US resume templates, 10 cover letters, and free ATS & prevailing wage tools.',
   alternates: {
@@ -103,7 +103,7 @@ export default function HomePage() {
           </h1>
 
           <p className="usc-fade-up usc-delay-1 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Direct employer directories, university funding databases, A4 ATS resume templates, and practical career tools built for international professionals and students.
+            Direct employer directories, university funding databases, US Letter ATS resume templates, and practical career tools built for international professionals, US grads, and students.
           </p>
 
           <div className="usc-fade-up usc-delay-2">
@@ -121,7 +121,7 @@ export default function HomePage() {
               href="/resume-templates"
               className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 text-slate-700 hover:text-slate-900 font-medium shadow-2xs transition-all"
             >
-              43 A4 CV Templates
+              43 US Letter CV Templates
             </Link>
             <Link
               href="/cover-letters"
@@ -147,7 +147,7 @@ export default function HomePage() {
         {/* 1b. Platform Scope Strip */}
         <section className="usc-fade-up usc-delay-3 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { value: '43', label: 'A4 US CV Templates', sub: '.docx · .txt · .tex · PDF' },
+            { value: '43', label: 'US Letter CV Templates', sub: '.docx · .txt · .tex · PDF' },
             { value: '10', label: 'Cover & App Letters', sub: 'Jobs, GRA, OPT & EB-2 NIW' },
             { value: '14', label: 'Free Career Tools', sub: 'ATS, LCA, Tax & Evaluators' },
             { value: '50', label: 'US State Benchmarks', sub: 'Prevailing wage & tax data' },
@@ -237,13 +237,13 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FCD34D] text-xs font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-                A4 Document Studio
+                US Letter Document Studio
               </div>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-                43 A4 US Resume Templates &amp; 10 Cover Letters — Ready to Download
+                43 US Letter Resume Templates &amp; 10 Cover Letters — Ready to Download
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Every template is formatted in crisp A4 proportions and downloadable in editable Word (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.docx</code>), plain-text ATS (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.txt</code>), Overleaf LaTeX (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.tex</code>), and Print-to-PDF.
+                Every template is formatted in crisp US Letter (8.5&quot; × 11&quot;) proportions and downloadable in editable Word (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.docx</code>), plain-text ATS (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.txt</code>), Overleaf LaTeX (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded font-mono">.tex</code>), and Print-to-PDF.
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-200 pt-1">
@@ -263,7 +263,7 @@ export default function HomePage() {
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0284C7] hover:from-[#1D4ED8] hover:to-[#0369A1] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm transition-all"
                 >
                   <FileText className="w-4 h-4" />
-                  Browse 43 A4 CVs
+                  Browse 43 US Letter CVs
                 </Link>
                 <Link
                   href="/cover-letters"

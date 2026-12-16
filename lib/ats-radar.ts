@@ -298,13 +298,18 @@ export async function fetchCompanyAtsPostings(company: TargetCompanyRow): Promis
   return results;
 }
 
-const KEYWORD_CATALOG = [
-  'TypeScript', 'JavaScript', 'React', 'Next.js', 'Python', 'Go', 'Java', 'C++', 'Rust',
+const TECH_KEYWORDS = [
+  'TypeScript', 'JavaScript', 'React', 'Next.js', 'Python', 'Golang', 'Java', 'C++', 'Rust',
   'AWS', 'GCP', 'Azure', 'Kubernetes', 'Docker', 'Terraform', 'PostgreSQL', 'SQL', 'Snowflake',
   'Databricks', 'PyTorch', 'TensorFlow', 'LLM', 'Machine Learning', 'Distributed Systems',
-  'REST API', 'GraphQL', 'CI/CD', 'Clinical Research', 'Epic EHR', 'HIPAA', 'Biostatistics',
-  'Financial Modeling', 'Quantitative Research', 'Risk Management', 'Product Management',
-  'B2B SaaS', 'Security', 'Compliance', 'Data Engineering',
+  'REST API', 'GraphQL', 'CI/CD', 'Data Engineering',
+];
+
+const GENERAL_KEYWORDS = [
+  'Enterprise Sales', 'Account Management', 'B2B SaaS', 'CRM', 'Pipeline Management',
+  'Stakeholder Management', 'Cross-Functional Leadership', 'Clinical Research', 'Epic EHR',
+  'HIPAA', 'Biostatistics', 'Financial Modeling', 'Quantitative Research', 'Risk Management',
+  'Product Management', 'Security', 'Compliance', 'Project Management',
 ];
 
 function inferCategory(sector: CompanySector, title: string): JobCategory {
@@ -356,14 +361,33 @@ function deterministicExtract(company: TargetCompanyRow, raw: RawAtsPosting): Ai
   }
 
   let visa_sponsorship_stated = 'Not stated in job posting';
+  const isUsPersonOnly =
+    /\b(itar|export control|u\.s\. person|us person|u\.s\. citizen|us citizen|lawful permanent resident|security clearance)\b/i.test(
+      lower
+    );
+  const isUsOnlyRemote =
+    /\b(remote\s*[-–—]\s*us|remote\s*[-–—]\s*usa|us remote only|u\.s\. only|us only|must reside in the u\.?s\.?)\b/i.test(
+      lower
+    );
+  const isGlobalW8ben =
+    /\b(worldwide|anywhere in the world|global remote|work from anywhere|w-8ben|w8ben|international contractor)\b/i.test(
+      lower
+    );
+
   let visa_type: VisaSponsorshipType = company.h1b_cap_exempt
     ? 'Cap-Exempt H-1B'
-    : company.remote_friendly && work_mode === 'Remote'
+    : work_mode === 'Remote' && isGlobalW8ben && !isUsOnlyRemote
       ? 'US Remote (Contractor/W-8BEN)'
       : 'H-1B Sponsor';
 
-  if (/will not sponsor|unable to sponsor|no sponsorship|must be authorized to work in the u\.?s\.? without sponsorship/i.test(lower)) {
+  if (isUsPersonOnly) {
+    visa_sponsorship_stated = 'U.S. Person / Citizen or Permanent Resident required (ITAR / Export Control)';
+    visa_type = 'U.S. Citizen / GC (Direct Hire)';
+  } else if (/will not sponsor|unable to sponsor|no sponsorship|must be authorized to work in the u\.?s\.? without sponsorship/i.test(lower)) {
     visa_sponsorship_stated = 'No visa sponsorship stated in posting';
+    visa_type = 'Requires US Auth';
+  } else if (isUsOnlyRemote && work_mode === 'Remote') {
+    visa_sponsorship_stated = 'US-based remote only (requires US work authorization)';
     visa_type = 'Requires US Auth';
   } else if (/visa sponsorship|h-1b|h1b|sponsor work authorization/i.test(lower)) {
     visa_sponsorship_stated = 'Visa sponsorship mentioned in posting';
@@ -382,9 +406,16 @@ function deterministicExtract(company: TargetCompanyRow, raw: RawAtsPosting): Ai
   const deadlineMatch = combined.match(/(?:apply by|deadline|closing date)[:\s]+([A-Za-z]+\s+\d{1,2},?\s+\d{4})/i);
   const deadline = deadlineMatch ? deadlineMatch[1] : 'Not stated in job posting';
 
-  const ats_keywords = KEYWORD_CATALOG.filter((kw) =>
-    lower.includes(kw.toLowerCase())
-  ).slice(0, 10);
+  const category = inferCategory(company.sector, raw.title);
+  const isTechRole =
+    category === 'Software & Tech' ||
+    category === 'Engineering' ||
+    category === 'Data, AI Training & Annotation';
+
+  const catalog = isTechRole ? [...TECH_KEYWORDS, ...GENERAL_KEYWORDS] : GENERAL_KEYWORDS;
+  const ats_keywords = catalog
+    .filter((kw) => new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(combined))
+    .slice(0, 10);
 
   const required_documents = ['ATS-Compliant US Resume (PDF or DOCX)'];
   if (/cover letter/i.test(lower)) required_documents.push('Tailored Cover Letter');
@@ -413,7 +444,7 @@ function deterministicExtract(company: TargetCompanyRow, raw: RawAtsPosting): Ai
     official_apply_url: raw.official_apply_url,
     ats_keywords,
     required_documents,
-    category: inferCategory(company.sector, raw.title),
+    category,
     ai_summary_html,
   };
 }

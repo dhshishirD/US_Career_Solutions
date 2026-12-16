@@ -17,8 +17,8 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Free US Visa, Salary & Immigration Compliance Tools (2026) | US Career Solutions',
-  description: 'Access our suite of free statutory immigration diagnostic tools: J-1 2-Year Rule Waiver Advisor, US Paycheck & Tax Calculator, ATS Resume Scanner, EB-2 NIW Evaluator, and LCA Prevailing Wage Search.',
+  title: 'Free US Visa, Salary & Immigration Compliance Tools (2026)',
+  description: 'Access our suite of 14 free statutory immigration diagnostic tools: J-1 2-Year Rule Waiver Advisor, US Paycheck & Tax Calculator, ATS Resume Scanner, EB-2 NIW Evaluator, W-8BEN Validator, and LCA Prevailing Wage Search.',
   alternates: {
     canonical: 'https://www.uscareersolutions.online/tools',
   },
@@ -40,7 +40,7 @@ const TOOLS = [
   {
     title: 'EB-1A & O-1A Extraordinary Ability Scorer',
     path: '/tools/eb1a-o1-evaluator',
-    badge: '8 CFR § 204.5(h) HIGH-CPC',
+    badge: '8 CFR § 204.5(h)',
     badgeColor: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
     description: '10-criterion diagnostic engine built on 8 CFR § 204.5(h)(3) & § 214.2(o). Audit Kazarian two-step merits risk and export a 1-click legal action filing memo.',
     icon: Award,
@@ -60,7 +60,7 @@ const TOOLS = [
   {
     title: 'J-1 Visa 2-Year Rule (212e) Waiver Advisor',
     path: '/tools/j1-waiver-advisor',
-    badge: 'HIGH-CPC IMMIGRATION TOOL',
+    badge: 'INA § 212(e) WAIVER',
     badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
     description: 'Diagnose whether INA § 212(e) applies to your DS-2019, evaluate all 5 waiver bases (No Objection, IGA, Conrad 30), and generate a Form DS-3035 filing plan.',
     icon: Compass,
@@ -116,6 +116,66 @@ const TOOLS = [
     icon: DollarSign,
     iconBg: 'bg-rose-500/10 text-rose-600 border-rose-500/20',
     features: ['OEWS Level 1-4 Wage Schedules', 'State AEWR Farm Benchmarks', 'H-1B Wage Compliance Check', 'Direct Sponsor Transparency']
+  },
+  {
+    title: 'IRS Form W-8BEN Treaty & Payout Validator',
+    path: '/tools/w8ben-validator',
+    badge: 'IRS FORM W-8BEN',
+    badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+    description: 'Verify 0% US tax withholding eligibility, tax treaty articles by country, and Wise/Deel remote USD payout compliance.',
+    icon: ShieldCheck,
+    iconBg: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+    features: ['Country Tax Treaty Lookup', '0% Withholding Check', 'Contractor Compliance Guide', 'Invoice Readiness']
+  },
+  {
+    title: 'H-1B & Cap-Exempt Sponsor Checker',
+    path: '/tools/visa-checker',
+    badge: 'SPONSOR VERIFIER',
+    badgeColor: 'bg-blue-500/10 text-blue-700 border-blue-500/20',
+    description: 'Check whether a US employer has historical H-1B filings or qualifies as a Cap-Exempt hospital or university sponsor.',
+    icon: Search,
+    iconBg: 'bg-blue-500/10 text-blue-700 border-blue-500/20',
+    features: ['Cap-Exempt Classification', 'Historical LCA Volume', 'Approval Rate Benchmark', 'Direct ATS Links']
+  },
+  {
+    title: '50-State Take-Home & Cost Comparison',
+    path: '/tools/state-tax-compare',
+    badge: '50-STATE DATA',
+    badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20',
+    description: 'Compare net salary after state income tax and living costs across California, Texas, New York, Washington, and more.',
+    icon: Calculator,
+    iconBg: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20',
+    features: ['Side-by-Side State Tax', 'No-Income-Tax States', 'Net Monthly Take-Home', 'Offer Comparison']
+  },
+  {
+    title: 'Recruiter & Professor Outreach Generator',
+    path: '/tools/outreach-gen',
+    badge: 'EMAIL SCRIPTS',
+    badgeColor: 'bg-purple-500/10 text-purple-700 border-purple-500/20',
+    description: 'Generate concise, high-response cold emails for US hiring managers, Cap-Exempt recruiters, and R1 university professors.',
+    icon: Sparkles,
+    iconBg: 'bg-purple-500/10 text-purple-700 border-purple-500/20',
+    features: ['Professor GRA/GTA Pitch', 'Recruiter Follow-Up', 'W-8BEN Contractor Note', 'Under-200-Word Format']
+  },
+  {
+    title: 'US University Funding & Fee Waiver Comparator',
+    path: '/tools/compare-universities',
+    badge: 'R1 UNIVERSITIES',
+    badgeColor: 'bg-sky-500/10 text-sky-700 border-sky-500/20',
+    description: 'Compare GRA/GTA stipends, tuition waivers, GRE requirements, and $0 application fee policies across top US universities.',
+    icon: Compass,
+    iconBg: 'bg-sky-500/10 text-sky-700 border-sky-500/20',
+    features: ['Stipend Comparison', 'Tuition Waiver Rules', 'Fee Waiver Policies', 'Priority Deadlines']
+  },
+  {
+    title: 'Graduate Scholarship & Assistantship Predictor',
+    path: '/tools/scholarship-predictor',
+    badge: 'FUNDING MATCHER',
+    badgeColor: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+    description: 'Estimate your competitiveness for funded US Master’s and Ph.D. assistantships based on GPA, test scores, and research output.',
+    icon: Award,
+    iconBg: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+    features: ['GRA/GTA Readiness Score', 'Target School Tiering', 'Funding Gap Analysis', 'SOP Checklist']
   }
 ];
 

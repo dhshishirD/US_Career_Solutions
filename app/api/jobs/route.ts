@@ -82,9 +82,19 @@ export async function GET(request: NextRequest) {
           return false;
         }
       } else if (sponsorship === 'U.S. Citizen / GC (Direct Hire)' || sponsorship.toLowerCase().includes('citizen')) {
-        if (job.visaSponsorship === 'US Remote (Contractor/W-8BEN)') {
+        if (
+          job.visaSponsorship !== 'U.S. Citizen / GC (Direct Hire)' &&
+          job.visaSponsorship !== 'Requires US Auth'
+        ) {
           return false;
         }
+      } else if (sponsorship === 'OPT/CPT Friendly') {
+        const hasOptSignal =
+          job.visaSponsorship === 'OPT/CPT Friendly' ||
+          /\b(opt|cpt|stem opt|intern|co-op|new grad|university grad|entry)\b/i.test(
+            `${job.title} ${job.description}`
+          );
+        if (!hasOptSignal) return false;
       } else if (job.visaSponsorship !== sponsorship) {
         return false;
       }
