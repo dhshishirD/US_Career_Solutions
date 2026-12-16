@@ -15,7 +15,8 @@ import {
   Globe2, 
   X,
   AlertCircle,
-  MapPin
+  MapPin,
+  BookmarkCheck
 } from 'lucide-react';
 import JobCard from '@/components/JobCard';
 import { JobPosting, VisaSponsorshipType, JobCategory } from '@/lib/types';
@@ -43,6 +44,21 @@ function JobsContent() {
   const [visibleCount, setVisibleCount] = useState(12);
   const [isLoading, setIsLoading] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [savedCount, setSavedCount] = useState(0);
+
+  const refreshSavedCount = () => {
+    try {
+      const stored = localStorage.getItem('tracked_applications');
+      const apps = stored ? JSON.parse(stored) : [];
+      setSavedCount(Array.isArray(apps) ? apps.length : 0);
+    } catch {
+      setSavedCount(0);
+    }
+  };
+
+  useEffect(() => {
+    refreshSavedCount();
+  }, []);
 
   // Sync state whenever URL query params change (e.g. from Trending Directory links)
   const applySearchParams = (params: URLSearchParams) => {
@@ -134,14 +150,25 @@ function JobsContent() {
             </p>
           </div>
 
-          <button
-            onClick={handleManualSync}
-            className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F172A] transition-all shrink-0 self-start md:self-center"
-            title="Fetch latest job postings from live feeds"
-          >
-            <RotateCw className="w-3.5 h-3.5 text-[#2563EB]" />
-            Sync Fresh Jobs
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0 self-start md:self-center">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1E3A8A] transition-all"
+              title="Open your saved jobs & application tracker"
+            >
+              <BookmarkCheck className="w-3.5 h-3.5 text-[#2563EB]" />
+              <span>Saved{savedCount > 0 ? ` (${savedCount})` : ''}</span>
+            </Link>
+
+            <button
+              onClick={handleManualSync}
+              className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#0F172A] transition-all"
+              title="Fetch latest job postings from live feeds"
+            >
+              <RotateCw className="w-3.5 h-3.5 text-[#2563EB]" />
+              Sync Fresh Jobs
+            </button>
+          </div>
         </div>
 
         {/* Search + Track Filter Tabs */}
@@ -167,13 +194,14 @@ function JobsContent() {
         <div className="flex flex-wrap items-center gap-2">
           {[
             { label: 'All Verified Roles', value: 'all' },
+            { label: 'US Citizen / Direct Hire', value: 'U.S. Citizen / GC (Direct Hire)' },
             { label: 'Remote USD (W-8BEN)', value: 'US Remote (Contractor/W-8BEN)' },
             { label: 'Cap-Exempt H-1B', value: 'Cap-Exempt H-1B' },
             { label: 'Schedule A Nurse (EB-3)', value: 'Schedule A EB-3 Nurse' },
             { label: 'OPT / STEM OPT', value: 'OPT/CPT Friendly' },
             { label: 'H-2A / H-2B Seasonal', value: 'H2_SEASONAL' },
           ].map((tab) => {
-            const active = selectedSponsorship === tab.value;
+            const active = selectedSponsorship === tab.value && (tab.value !== 'all' || minSalary === 0);
             return (
               <button
                 key={tab.value}
@@ -181,6 +209,7 @@ function JobsContent() {
                 onClick={() => {
                   setSelectedSponsorship(tab.value);
                   setSelectedCategory('all');
+                  if (tab.value === 'all') setMinSalary(0);
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
                   active
@@ -192,6 +221,19 @@ function JobsContent() {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setMinSalary(minSalary >= 140000 ? 0 : 140000);
+            }}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+              minSalary >= 140000
+                ? 'bg-[#0F172A] text-white shadow-2xs'
+                : 'bg-amber-50 border border-amber-200 text-amber-900 hover:border-amber-400'
+            }`}
+          >
+            $140k+ Senior
+          </button>
         </div>
 
         {/* Compact Track Hubs & State Radar Strip */}
@@ -410,7 +452,7 @@ function JobsContent() {
           ) : jobs.length > 0 ? (
             <div className="space-y-4">
               {jobs.slice(0, visibleCount).map(job => (
-                <JobCard key={job.id} job={job} />
+                <JobCard key={job.id} job={job} onSaveToggle={() => refreshSavedCount()} />
               ))}
               {jobs.length > visibleCount && (
                 <div className="pt-2 text-center">

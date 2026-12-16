@@ -213,7 +213,7 @@ export const US_COVER_LETTERS: UsCoverLetterTemplate[] = [
     signatureName: '[Your Full Name]',
     tips: [
       'Always reference 1 specific paper from the professor’s lab—generic mass emails are ignored.',
-      'Keep the email under 180 words and attach your Academic CV as a clean A4 PDF.',
+      'Keep the email under 180 words and attach your Academic CV as a clean US Letter PDF.',
     ],
     relatedResumeSlug: 'graduate-research-assistant-cv',
   },
@@ -244,7 +244,7 @@ export const US_COVER_LETTERS: UsCoverLetterTemplate[] = [
     closing: 'Sincerely,',
     signatureName: '[Your Full Name]',
     tips: [
-      'Target 750–950 words (approx. 1.5–2 A4 pages, 11pt font) unless the university specifies a tighter limit.',
+      'Target 750–950 words (approx. 1.5–2 US Letter pages, 11pt font) unless the university specifies a tighter limit.',
     ],
     relatedResumeSlug: 'graduate-research-assistant-cv',
   },
