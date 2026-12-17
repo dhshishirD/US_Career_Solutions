@@ -14,6 +14,14 @@ export const metadata: Metadata = {
   title: 'Fully Funded US Graduate Assistantships & Scholarships (2026–2027) | $0 Tuition + Stipend',
   description:
     'Find 100% funded US university Graduate Research (GRA) & Teaching Assistantships (GTA) with full tuition waivers, $1,800–$3,500/mo stipends, $0 fee waivers & free Academic CV .docx templates.',
+  keywords: [
+    'fully funded graduate assistantship in usa for international students 2026',
+    'us universities with application fee waiver for international students 2026',
+    'ms in computer science full funding usa without gre',
+    'how to email a professor for graduate assistantship sample',
+    'graduate research assistantship usa international students',
+    'tuition waiver graduate school usa',
+  ],
   alternates: {
     canonical: 'https://www.uscareersolutions.online/scholarships',
   },
@@ -79,6 +87,30 @@ const FAQ_SCHEMA = {
         text: 'Under F-1 visa rules, international students may work up to 20 hours per week on campus while classes are in session. Standard half-time (50% FTE) graduate assistantships are structured around 20 hours per week.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'How do I email a professor for a graduate assistantship in the USA?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Send a short, personalized email referencing one recent paper from the professor’s lab, summarizing 2–3 relevant research skills or projects, attaching a 1–2 page US Academic CV, and asking if they are recruiting funded GRA students for the upcoming intake.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I get an MS in Computer Science with full funding in the USA without GRE?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Many US public research universities have made the GRE optional or waived it for Fall 2026 MS/PhD Computer Science admissions. Thesis-track MS and PhD applicants can still qualify for GRA or GTA tuition waivers and stipends based on GPA, research fit, and faculty funding.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Which US universities offer application fee waivers for international students in 2026?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Universities such as Purdue, University of Michigan, Northeastern, University of Rochester, and Case Western offer application fee waivers through virtual info sessions, departmental hardship requests, or STEM recruitment programs. Browse our Fall 2026 Fee Waiver Directory for full eligibility details.',
+      },
+    },
   ],
 };
 
@@ -107,6 +139,24 @@ export default function ScholarshipsPage() {
             >
               2026 University Fee Waiver List →
             </Link>
+            <Link
+              href="/scholarships/fee-waiver-directory"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-bold hover:bg-slate-200"
+            >
+              Fee Waiver Directory →
+            </Link>
+            <Link
+              href="/tools/scholarship-predictor"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-bold hover:bg-slate-200"
+            >
+              Scholarship &amp; Funding Predictor →
+            </Link>
+            <Link
+              href="/tools/outreach-gen"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-bold hover:bg-slate-200"
+            >
+              Professor Cold Email Generator →
+            </Link>
           </div>
           <LiveCounterBadge kind="view" counterKey="/scholarships" />
         </div>
@@ -132,6 +182,28 @@ export default function ScholarshipsPage() {
             ))}
           </div>
         </div>
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            Frequently Asked Questions: US Graduate Assistantships &amp; Fee Waivers (2026)
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {FAQ_SCHEMA.mainEntity.map((item) => (
+              <div key={item.name} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">{item.name}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.acceptedAnswer.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="pt-2 flex flex-wrap gap-3 text-xs font-bold">
+            <Link href="/cover-letters" className="text-blue-700 hover:underline">
+              SOP &amp; Fee Waiver Cover Letter Templates (.docx) →
+            </Link>
+            <Link href="/resume-templates" className="text-blue-700 hover:underline">
+              US Academic CV &amp; ATS Resume Templates (.docx) →
+            </Link>
+          </div>
+        </div>
+
         <div className="mt-8">
           <ShareBar
             title="Fully Funded US Graduate Assistantships & Scholarships (2026–2027)"

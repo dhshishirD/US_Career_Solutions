@@ -86,15 +86,35 @@ export async function generateMetadata({
   const company = TARGET_COMPANIES_SEED.find((c) => c.slug === slug);
   if (!company) return {};
 
-  const title = `${company.name} Jobs, Visa Sponsorship & ATS Resume Guide (2026)`;
-  const description = `Verified open roles, official ${company.ats_type.toUpperCase()} career portal, ${
-    company.h1b_cap_exempt ? 'Cap-Exempt H-1B status' : company.remote_friendly ? 'Remote W-8BEN contractor fit' : 'visa sponsorship context'
-  }, and ATS resume checklist for ${company.name} (${company.hq_location}).`;
+  const atsUpper = company.ats_type.toUpperCase();
+  const sponsorshipTag = company.h1b_cap_exempt
+    ? 'Cap-Exempt H-1B Visa Sponsorship'
+    : company.remote_friendly
+      ? 'Remote W-8BEN & Visa Sponsorship'
+      : 'H-1B Visa Sponsorship';
+
+  const title = `${company.name} H-1B Sponsorship, Salary & ${atsUpper} ATS Resume Guide (2026)`;
+  const description = `${company.name} (${company.hq_location}) verified jobs, ${sponsorshipTag}, ${company.median_salary_band} salary band, and ${atsUpper} ATS resume tips & templates.`;
   const url = `https://www.uscareersolutions.online/companies/${company.slug}`;
+
+  const keywords = [
+    `${company.name} h1b visa sponsorship`,
+    `${company.name} salary guide 2026`,
+    `${company.name} ${company.ats_type} ats resume tips`,
+    `${company.name} careers`,
+    `${company.name} ats keywords`,
+    ...(company.h1b_cap_exempt
+      ? [`${company.name} cap exempt h1b jobs`, 'cap exempt hospitals in usa', 'h1b without lottery']
+      : []),
+    ...(company.remote_friendly
+      ? [`${company.name} remote jobs worldwide`, `${company.name} w8ben contractor salary`, 'us remote jobs w8ben 2026']
+      : []),
+  ];
 
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: url },
     openGraph: { title, description, url, type: 'website', siteName: 'US Career Solutions' },
   };
@@ -154,22 +174,31 @@ export default async function CompanyHubPage({
           label: 'US Visa Sponsorship Cover Letter (.docx)',
         };
 
+  const atsUpper = company.ats_type.toUpperCase();
   const faqs = [
     {
       q: `Does ${company.name} offer H-1B or Cap-Exempt visa sponsorship?`,
       a: company.h1b_cap_exempt
         ? `${company.name} is a non-profit hospital or research university eligible for Cap-Exempt H-1B sponsorship, meaning petitions can be filed year-round without the March H-1B lottery. Always confirm sponsorship terms on each specific posting.`
         : company.remote_friendly
-          ? `${company.name} supports remote/distributed hiring and may engage international contractors under IRS Form W-8BEN or sponsor US-based visas depending on the role and entity.`
-          : `Visa sponsorship at ${company.name} depends on the specific department and role. Always check the official ${company.ats_type.toUpperCase()} job posting before applying.`,
+          ? `${company.name} supports remote/distributed hiring (${company.visa_sponsorship_history}) and may engage international contractors under IRS Form W-8BEN or sponsor US-based visas depending on the role and entity.`
+          : `${company.visa_sponsorship_history}. Visa sponsorship at ${company.name} depends on the specific department and role—always check the official ${atsUpper} job posting before applying.`,
     },
     {
-      q: `What ATS system does ${company.name} use?`,
-      a: `${company.name} uses ${company.ats_type.toUpperCase()} (${company.career_url}). ${atsInfo.parserNote}`,
+      q: `What ATS system does ${company.name} use and how do I pass it?`,
+      a: `${company.name} uses ${atsUpper} (${company.career_url}). ${atsInfo.parserNote}`,
+    },
+    {
+      q: `What is the typical salary band at ${company.name}?`,
+      a: `Based on our ${company.hq_location} employer radar, ${company.name} roles typically fall within the ${company.median_salary_band} compensation band depending on level, location, and department. Confirm exact pay ranges on the official ${atsUpper} posting.`,
+    },
+    {
+      q: `What resume format works best for ${company.name} (${atsUpper})?`,
+      a: `Use a clean single-column US Letter (8.5 × 11 in) resume in .docx or text-based .pdf with zero photos, tables, or graphics, and mirror exact skills from the ${company.name} job description.`,
     },
     {
       q: `How do I apply safely to ${company.name}?`,
-      a: `Only apply through ${company.name}'s official domain (${company.official_domain}) or verified ${company.ats_type.toUpperCase()} board. Legitimate US employers never charge application or visa placement fees.`,
+      a: `Only apply through ${company.name}'s official domain (${company.official_domain}) or verified ${atsUpper} board. Legitimate US employers never charge application or visa placement fees.`,
     },
   ];
 
@@ -273,7 +302,7 @@ export default async function CompanyHubPage({
         <div className="space-y-4">
           <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-blue-600" />
-            Verified Open Roles at {company.name}
+            Verified Open Roles, Salary &amp; Visa Sponsorship at {company.name}
           </h2>
 
           {activeJobs.length === 0 ? (
@@ -317,7 +346,7 @@ export default async function CompanyHubPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
-              How to Pass {company.name}&apos;s {company.ats_type.toUpperCase()} ATS
+              {company.name} {atsUpper} ATS Resume Tips &amp; Keyword Checklist
             </h2>
             <p className="text-xs text-slate-600 leading-relaxed">{atsInfo.parserNote}</p>
             <ul className="space-y-2 text-xs text-slate-700">
@@ -332,7 +361,7 @@ export default async function CompanyHubPage({
 
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
-              Free US-Standard Templates for {company.name}
+              Free US Letter ATS Resume &amp; Cover Letter Templates for {company.name}
             </h2>
             <p className="text-xs text-slate-600 leading-relaxed">
               Download our editable US Letter templates formatted for {company.ats_type.toUpperCase()} parsers:
@@ -387,9 +416,9 @@ export default async function CompanyHubPage({
         {/* FAQs */}
         <div className="pt-4 border-t border-slate-100 space-y-3">
           <h2 className="text-base font-extrabold text-slate-900">
-            Frequently Asked Questions: {company.name}
+            Frequently Asked Questions: {company.name} Visa Sponsorship, Salary &amp; ATS
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {faqs.map((f) => (
               <div key={f.q} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <h3 className="text-xs font-bold text-slate-900">{f.q}</h3>
@@ -430,7 +459,7 @@ export default async function CompanyHubPage({
       )}
 
       <ShareBar
-        title={`${company.name} Jobs, Visa Sponsorship & ATS Resume Guide (2026)`}
+        title={`${company.name} H-1B Sponsorship, Salary & ${atsUpper} ATS Resume Guide (2026)`}
         url={pageUrl}
         subtitle={`Share ${company.name} career intelligence`}
       />

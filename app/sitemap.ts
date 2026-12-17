@@ -8,8 +8,13 @@ import { US_COVER_LETTERS } from '@/lib/cover-letters-data';
 import { JOB_TRACKS } from '@/lib/job-tracks';
 import { INITIAL_JOBS } from '@/lib/jobs-data';
 import { getJobSlug } from '@/lib/job-matching';
+import { TARGET_COMPANIES_SEED } from '@/lib/target-companies-seed';
+import { getIngestSupabase } from '@/lib/supabase-admin';
+import { buildJobSlug } from '@/lib/jobs-repository';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 1800;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.uscareersolutions.online';
   const currentDate = new Date().toISOString();
 
@@ -284,12 +289,72 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.92,
   }));
 
-  const jobDetailRoutes: MetadataRoute.Sitemap = INITIAL_JOBS.map((j) => ({
-    url: `${baseUrl}/jobs/${getJobSlug(j)}`,
-    lastModified: j.postedDate || currentDate,
-    changeFrequency: 'daily',
-    priority: 0.85,
-  }));
+  const companyRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/companies`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    ...TARGET_COMPANIES_SEED.map((company) => ({
+      url: `${baseUrl}/companies/${company.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'daily' as const,
+      priority: 0.88,
+    })),
+  ];
 
-  return [...staticRoutes, ...guideRoutes, ...stateRoutes, ...universityRoutes, ...resumeTemplateRoutes, ...coverLetterRoutes, ...jobTrackRoutes, ...jobDetailRoutes];
+  const jobMap = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  try {
+    const supabase = getIngestSupabase();
+    const { data, error } = await supabase
+      .from('verified_jobs')
+      .select('id, slug, title, company, posted_at, last_verified_at, is_active')
+      .order('posted_at', { ascending: false })
+      .limit(2000);
+
+    if (!error && data) {
+      for (const row of data) {
+        const slug = String(
+          row.slug || buildJobSlug(String(row.title || 'role'), String(row.company || 'employer'), String(row.id))
+        );
+        const isActive = row.is_active !== false;
+        jobMap.set(slug, {
+          url: `${baseUrl}/jobs/${slug}`,
+          lastModified: String(row.last_verified_at || row.posted_at || currentDate),
+          changeFrequency: isActive ? 'daily' : 'weekly',
+          priority: isActive ? 0.85 : 0.72,
+        });
+      }
+    }
+  } catch {
+    // Fall back to static seed jobs if Supabase is unavailable at build/runtime
+  }
+
+  for (const j of INITIAL_JOBS) {
+    const slug = getJobSlug(j);
+    if (!jobMap.has(slug)) {
+      jobMap.set(slug, {
+        url: `${baseUrl}/jobs/${slug}`,
+        lastModified: j.postedDate || currentDate,
+        changeFrequency: 'daily',
+        priority: 0.85,
+      });
+    }
+  }
+
+  const jobDetailRoutes: MetadataRoute.Sitemap = Array.from(jobMap.values());
+
+  return [
+    ...staticRoutes,
+    ...guideRoutes,
+    ...stateRoutes,
+    ...universityRoutes,
+    ...resumeTemplateRoutes,
+    ...coverLetterRoutes,
+    ...jobTrackRoutes,
+    ...companyRoutes,
+    ...jobDetailRoutes,
+  ];
 }
